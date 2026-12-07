@@ -344,22 +344,44 @@ function loadUserData(user) {
     const oldData = localStorage.getItem("myFinanceTransactions");
     const migratedTo = localStorage.getItem("myFinanceMigratedToUid");
 
-    if (oldData && !migratedTo) {
-      transactions = JSON.parse(oldData);
-      localStorage.setItem(userKey, JSON.stringify(transactions));
-      localStorage.setItem("myFinanceMigratedToUid", user.uid);
-    } else {
-      transactions = [];
-    }
-  }
+   if (oldData && !migratedTo) {
+  transactions = JSON.parse(oldData);
+
+  localStorage.setItem(userKey, JSON.stringify(transactions));
+  localStorage.setItem("myFinanceMigratedToUid", user.uid);
+} else {
+  transactions = [];
 }
 
-function saveData() {
+}
+
+async function saveData() {
   if (!currentUser) return;
+
+  const userKey = "myFinanceTransactions_" + currentUser.uid;
+
+  // Save in LocalStorage
   localStorage.setItem(
-    "myFinanceTransactions_" + currentUser.uid,
+    userKey,
     JSON.stringify(transactions)
   );
+
+  // Save in Firebase Firestore
+  try {
+    await setDoc(
+      doc(db, "users", currentUser.uid, "finance", "transactions"),
+      {
+        transactions: transactions,
+        updatedAt: new Date().toISOString()
+      }
+    );
+
+    console.log("Data saved to Firestore successfully");
+
+  } catch (error) {
+    console.error("Firestore Save Error:", error);
+    alert("Cloud Save Error: " + error.message);
+  }
 }
 
 const money = amount => "Rs. " + amount.toLocaleString("en-IN", {
