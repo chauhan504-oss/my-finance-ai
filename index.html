@@ -194,16 +194,26 @@ form{grid-template-columns:1fr}
 </div>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup,
-  RecaptchaVerifier, signInWithPhoneNumber,
-  onAuthStateChanged, signOut
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
   getFirestore,
   collection,
   addDoc,
   getDocs,
+  getDoc,
+  setDoc,
   deleteDoc,
   doc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -217,12 +227,8 @@ const firebaseConfig = {
   appId: "1:39524936687:web:ba32913f73759b18ac641a",
   measurementId: "G-XRKKEGQFTF"
 };
-  projectId: "my-finance-ai-d0b92",
-  storageBucket: "my-finance-ai-d0b92.firebasestorage.app",
-  messagingSenderId: "39524936687",
-  appId: "1:39524936687:web:ba32913f73759b18ac641a",
-  measurementId: "G-XRKKEGQFTF"
-};
+
+
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
