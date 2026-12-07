@@ -1,19 +1,244 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FINANCE AI - Dashboard</title>
 
-    <title>MY FINANCE AI</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
+body {
+    background: #f4f6fa;
+    color: #202b40;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #17243a;
+    color: white;
+    position: fixed;
+    padding: 28px 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #e5b957;
+    margin-bottom: 45px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd3df;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #293c59;
+    color: #e5b957;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.header p {
+    color: #7c8798;
+    margin-top: 8px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.card p {
+    color: #7c8798;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    font-size: 27px;
+}
+
+.income { color: #159b70; }
+.expense { color: #e45b5b; }
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px 10px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+}
+
+th {
+    color: #7c8798;
+}
+
+.ai-box {
+    background: #17243a;
+    color: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+.ai-box h2 {
+    color: #e5b957;
+    margin-bottom: 10px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .section {
+        overflow-x: auto;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>MY FINANCE AI</h1>
+<aside class="sidebar">
+    <div class="logo">✦ MY FINANCE AI</div>
 
-    <h3>Your Money. Your Intelligence.</h3>
+    <a href="#" class="active">▦ Dashboard</a>
+    <a href="#">↗ Income</a>
+    <a href="#">↙ Expenses</a>
+    <a href="#">⇄ Transactions</a>
+    <a href="#">▤ Reports</a>
+    <a href="#">♙ Customers</a>
+    <a href="#">⚙ Settings</a>
+</aside>
 
-    <p>Welcome to MY FINANCE AI</p>
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your financial workspace.</p>
+        </div>
+        <strong>MY FINANCE AI</strong>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Balance</p>
+            <h2>Rs. 0.00</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Income</p>
+            <h2 class="income">Rs. 0.00</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 class="expense">Rs. 0.00</h2>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Recent Transactions</h2>
+
+        <table>
+            <tr>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>No transactions yet</td>
+                <td>--</td>
+                <td>--</td>
+                <td>Rs. 0.00</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="ai-box">
+        <h2>✦ AI Financial Assistant</h2>
+        <p>Your intelligent financial assistant is coming soon!</p>
+        <p>Manage your money smarter with MY FINANCE AI.</p>
+    </div>
+
+</main>
 
 </body>
 </html>
