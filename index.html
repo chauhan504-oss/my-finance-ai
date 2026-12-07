@@ -543,20 +543,28 @@ form.addEventListener("submit", event => {
 
 document.getElementById("date").value = new Date().toLocaleDateString("en-CA");
 
+
 // Check login status
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   if (user) {
     currentUser = user;
-    loadUserData(user);
-    accountMode = localStorage.getItem("myFinanceAccountMode_" + user.uid) || "both";
+
+    // Wait until user data is loaded
+    await loadUserData(user);
+
+    accountMode = localStorage.getItem(
+      "myFinanceAccountMode_" + user.uid
+    ) || "both";
+
     showAccountChoice();
+
   } else {
     currentUser = null;
     transactions = [];
     showLogin();
   }
 });
-</script>
+
 
 </body>
 </html>
