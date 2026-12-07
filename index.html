@@ -6,452 +6,495 @@
 <title>MY FINANCE AI</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f3f5f9;
-    color: #202b40;
-}
-
-.sidebar {
-    width: 245px;
-    height: 100vh;
-    position: fixed;
-    background: #17243a;
-    color: white;
-    padding: 28px 18px;
-}
-
-.logo {
-    color: #e5b957;
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 35px;
-}
-
-.sidebar a {
-    display: block;
-    padding: 14px;
-    margin-bottom: 8px;
-    color: #cbd3df;
-    text-decoration: none;
-    border-radius: 8px;
-}
-
-.sidebar a.active,
-.sidebar a:hover {
-    background: #293c59;
-    color: #e5b957;
-}
-
-.main {
-    margin-left: 245px;
-    padding: 30px;
-}
-
-.header {
-    margin-bottom: 30px;
-}
-
-.header h1 {
-    font-size: 28px;
-}
-
-.header p {
-    color: #7c8798;
-    margin-top: 8px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.card, .section {
-    background: white;
-    padding: 23px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.card p {
-    color: #7c8798;
-    margin-bottom: 15px;
-}
-
-.card h2 {
-    font-size: 25px;
-}
-
-.income { color: #159b70; }
-.expense { color: #e45b5b; }
-
-.section {
-    margin-top: 25px;
-}
-
-.section h2 {
-    margin-bottom: 20px;
-}
-
-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #dce1e9;
-    border-radius: 7px;
-    background: white;
-    font-size: 14px;
-}
-
-button {
-    padding: 13px 20px;
-    background: #17243a;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-button:hover {
-    background: #293c59;
-}
-
-.submit-btn {
-    background: #159b70;
-}
-
-.submit-btn:hover {
-    background: #117b59;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-th, td {
-    padding: 15px 10px;
-    text-align: left;
-    border-bottom: 1px solid #edf0f4;
-}
-
-th {
-    color: #7c8798;
-}
-
-.delete-btn {
-    background: #e45b5b;
-    padding: 8px 12px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-.empty {
-    color: #8993a3;
-    text-align: center;
-    padding: 25px;
-}
-
-@media(max-width: 800px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
-
-    .sidebar a {
-        display: inline-block;
-        padding: 9px;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 18px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    form {
-        grid-template-columns: 1fr;
-    }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f5f9;color:#202b40}
+button{padding:13px 20px;background:#17243a;color:white;border:0;border-radius:7px;cursor:pointer;font-size:14px}
+button:hover{background:#293c59}
+input,select{width:100%;padding:13px;border:1px solid #dce1e9;border-radius:7px;background:white;font-size:14px}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#17243a,#304b70)}
+.login-card{background:white;padding:35px;border-radius:16px;width:100%;max-width:430px;text-align:center;box-shadow:0 10px 35px #0002}
+.brand{color:#c39432;font-size:26px;font-weight:bold;margin-bottom:8px}
+.tagline{color:#7c8798;margin-bottom:28px;font-size:14px}
+.login-card h2{margin-bottom:20px}
+.login-btn{width:100%;margin:7px 0;background:white;color:#26364e;border:1px solid #dce1e9}
+.login-btn:hover{background:#f3f5f9}
+.login-card input{margin:7px 0}
+.login-note{font-size:12px;color:#8993a3;margin-top:15px}
+.error{color:#d94343;font-size:13px;margin:10px 0}
+#otpArea{display:none}
+#accountPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:#f3f5f9}
+.account-card{background:white;padding:35px;border-radius:16px;width:100%;max-width:520px;text-align:center}
+.account-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.account-option{background:#f5f7fa;color:#17243a;border:1px solid #dce1e9;padding:22px 10px}
+.account-option strong{display:block;margin-bottom:8px}
+.account-option span{font-size:12px;color:#718096}
+#appPage{display:none}
+.sidebar{width:245px;height:100vh;position:fixed;background:#17243a;color:white;padding:28px 18px}
+.logo{color:#e5b957;font-size:21px;font-weight:bold;margin-bottom:35px}
+.sidebar a{display:block;padding:14px;margin-bottom:8px;color:#cbd3df;text-decoration:none;border-radius:8px}
+.sidebar a.active,.sidebar a:hover{background:#293c59;color:#e5b957}
+.main{margin-left:245px;padding:30px}
+.header{margin-bottom:30px}
+.header h1{font-size:28px}
+.header p{color:#7c8798;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.section{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 12px #00000008}
+.card p{color:#7c8798;margin-bottom:15px}
+.card h2{font-size:25px}
+.income{color:#159b70}.expense{color:#e45b5b}
+.section{margin-top:25px}
+.section h2{margin-bottom:20px}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.submit-btn{background:#159b70}
+.submit-btn:hover{background:#117b59}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:15px 10px;text-align:left;border-bottom:1px solid #edf0f4}
+th{color:#7c8798}
+.delete-btn{background:#e45b5b;padding:8px 12px}
+.table-wrap{overflow-x:auto}
+.empty{color:#8993a3;text-align:center;padding:25px}
+.top-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.small-btn{padding:9px 13px;font-size:12px}
+@media(max-width:800px){
+.sidebar{position:relative;width:100%;height:auto}
+.sidebar a{display:inline-block;padding:9px}
+.main{margin-left:0;padding:18px}
+.cards{grid-template-columns:1fr}
+form{grid-template-columns:1fr}
+.account-options{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
-    <div class="logo">✦ MY FINANCE AI</div>
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="brand">✦ MY FINANCE AI</div>
+    <p class="tagline">Your Money. Your Intelligence.</p>
+    <h2>Welcome Back!</h2>
+    <p style="color:#7c8798;font-size:14px;margin-bottom:15px">Login to manage your finances</p>
 
-    <a href="#" class="active">▦ Dashboard</a>
-    <a href="#entry">↗ Income / Expense</a>
-    <a href="#transactions">⇄ Transactions</a>
-    <a href="#reports">▤ Reports</a>
-    <a href="#assistant">✦ AI Assistant</a>
+    <button class="login-btn" id="googleBtn">🌐 Continue with Google</button>
+
+    <div style="margin:15px 0;color:#8993a3;font-size:13px">OR LOGIN WITH PHONE</div>
+
+    <div id="phoneArea">
+      <input type="tel" id="phoneNumber" placeholder="+977 98XXXXXXXX">
+      <button id="sendOtpBtn" style="width:100%;margin-top:8px">Send OTP</button>
+    </div>
+
+    <div id="otpArea">
+      <input type="text" id="otpCode" placeholder="Enter 6-digit OTP">
+      <button id="verifyOtpBtn" style="width:100%;margin-top:8px">Verify OTP</button>
+    </div>
+
+    <div id="recaptcha-container" style="margin-top:12px"></div>
+    <p class="error" id="loginError"></p>
+    <p class="login-note">Secure Login • Your Finance, Your Control</p>
+  </div>
+</div>
+
+<!-- ACCOUNT SELECTION -->
+<div id="accountPage">
+  <div class="account-card">
+    <div class="brand">✦ MY FINANCE AI</div>
+    <h2 style="margin:15px 0">Choose Your Account</h2>
+    <p id="welcomeUser" style="color:#7c8798"></p>
+
+    <div class="account-options">
+      <button class="account-option" data-mode="personal">
+        <strong>👤 Personal</strong>
+        <span>Personal income & expenses</span>
+      </button>
+      <button class="account-option" data-mode="business">
+        <strong>🏢 Business</strong>
+        <span>Business accounting</span>
+      </button>
+      <button class="account-option" data-mode="both">
+        <strong>📊 Both</strong>
+        <span>Manage both accounts</span>
+      </button>
+    </div>
+    <button id="accountLogout" style="margin-top:25px;background:#e45b5b">Logout</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appPage">
+<aside class="sidebar">
+  <div class="logo">✦ MY FINANCE AI</div>
+  <a href="#" class="active">▦ Dashboard</a>
+  <a href="#entry">↗ Income / Expense</a>
+  <a href="#transactions">⇄ Transactions</a>
+  <a href="#reports">▤ Reports</a>
+  <a href="#assistant">✦ AI Assistant</a>
 </aside>
 
 <main class="main">
+  <div class="top-actions">
+    <span id="userLabel" style="color:#718096;font-size:13px"></span>
+    <button class="small-btn" id="switchAccountBtn">Switch Account</button>
+    <button class="small-btn" id="logoutBtn" style="background:#e45b5b">Logout</button>
+  </div>
 
-    <div class="header">
-        <h1>Dashboard</h1>
-        <p>Welcome to your financial workspace.</p>
+  <div class="header">
+    <h1 id="dashboardTitle">Dashboard</h1>
+    <p>Welcome to your financial workspace.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><p>Total Balance</p><h2 id="balance">Rs. 0.00</h2></div>
+    <div class="card"><p>Total Income</p><h2 class="income" id="totalIncome">Rs. 0.00</h2></div>
+    <div class="card"><p>Total Expenses</p><h2 class="expense" id="totalExpense">Rs. 0.00</h2></div>
+  </div>
+
+  <div class="section" id="entry">
+    <h2>Add New Transaction</h2>
+    <form id="transactionForm">
+      <select id="type" required>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select id="accountType" required>
+        <option value="personal">Personal</option>
+        <option value="business">Business</option>
+      </select>
+      <input type="text" id="description" placeholder="Description" required>
+      <input type="number" id="amount" placeholder="Amount (NPR)" min="0.01" step="0.01" required>
+      <input type="date" id="date" required>
+      <button class="submit-btn" type="submit">+ Add Transaction</button>
+    </form>
+  </div>
+
+  <div class="section" id="transactions">
+    <h2>Recent Transactions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Description</th><th>Date</th><th>Account</th>
+          <th>Type</th><th>Amount</th><th>Action</th>
+        </tr></thead>
+        <tbody id="transactionList"></tbody>
+      </table>
     </div>
+  </div>
 
-    <div class="cards">
+  <div class="section" id="reports">
+    <h2>Financial Summary</h2>
+    <p id="summary">No transactions recorded yet.</p>
+  </div>
 
-        <div class="card">
-            <p>Total Balance</p>
-            <h2 id="balance">Rs. 0.00</h2>
-        </div>
-
-        <div class="card">
-            <p>Total Income</p>
-            <h2 class="income" id="totalIncome">Rs. 0.00</h2>
-        </div>
-
-        <div class="card">
-            <p>Total Expenses</p>
-            <h2 class="expense" id="totalExpense">Rs. 0.00</h2>
-        </div>
-
-    </div>
-
-    <div class="section" id="entry">
-        <h2>Add New Transaction</h2>
-
-        <form id="transactionForm">
-
-            <select id="type" required>
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
-
-            <select id="accountType" required>
-                <option value="personal">Personal</option>
-                <option value="business">Business</option>
-            </select>
-
-            <input type="text" id="description"
-                placeholder="Description" required>
-
-            <input type="number" id="amount"
-                placeholder="Amount (NPR)" min="0.01"
-                step="0.01" required>
-
-            <input type="date" id="date" required>
-
-            <button class="submit-btn" type="submit">
-                + Add Transaction
-            </button>
-
-        </form>
-    </div>
-
-    <div class="section" id="transactions">
-        <h2>Recent Transactions</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Date</th>
-                        <th>Account</th>
-                        <th>Type</th>
-                        <th>Amount</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="transactionList">
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="section" id="reports">
-        <h2>Financial Summary</h2>
-        <p id="summary">No transactions recorded yet.</p>
-    </div>
-
-    <div class="section" id="assistant">
-        <h2>✦ AI Financial Assistant</h2>
-        <p>Your intelligent financial assistant is coming soon!</p>
-    </div>
-
+  <div class="section" id="assistant">
+    <h2>✦ AI Financial Assistant</h2>
+    <p>Your intelligent financial assistant is coming soon!</p>
+  </div>
 </main>
+</div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup,
+  RecaptchaVerifier, signInWithPhoneNumber,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-let transactions = JSON.parse(
-    localStorage.getItem("myFinanceTransactions") || "[]"
-);
+const firebaseConfig = {
+  apiKey: "AIzaSyBX7swfFd80YGAiWeNey99u3-xTQdmtL0A",
+  authDomain: "my-finance-ai-d0b92.firebaseapp.com",
+  projectId: "my-finance-ai-d0b92",
+  storageBucket: "my-finance-ai-d0b92.firebasestorage.app",
+  messagingSenderId: "39524936687",
+  appId: "1:39524936687:web:ba32913f73759b18ac641a",
+  measurementId: "G-XRKKEGQFTF"
+};
 
-const form = document.getElementById("transactionForm");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
-const money = amount =>
-    "Rs. " + amount.toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+const loginPage = document.getElementById("loginPage");
+const accountPage = document.getElementById("accountPage");
+const appPage = document.getElementById("appPage");
+const loginError = document.getElementById("loginError");
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+let currentUser = null;
+let transactions = [];
+let accountMode = "both";
+
+function showError(message) {
+  loginError.textContent = message;
+}
+
+function showLogin() {
+  loginPage.style.display = "flex";
+  accountPage.style.display = "none";
+  appPage.style.display = "none";
+}
+
+function showAccountChoice() {
+  loginPage.style.display = "none";
+  accountPage.style.display = "flex";
+  appPage.style.display = "none";
+  document.getElementById("welcomeUser").textContent =
+    currentUser.displayName || currentUser.email || currentUser.phoneNumber || "";
+}
+
+function showApp() {
+  loginPage.style.display = "none";
+  accountPage.style.display = "none";
+  appPage.style.display = "block";
+  document.getElementById("userLabel").textContent =
+    currentUser.email || currentUser.phoneNumber || "Logged in";
+  document.getElementById("dashboardTitle").textContent =
+    accountMode === "both" ? "Combined Dashboard" :
+    accountMode === "personal" ? "Personal Dashboard" : "Business Dashboard";
+
+  const accountSelect = document.getElementById("accountType");
+  if (accountMode === "both") {
+    accountSelect.disabled = false;
+  } else {
+    accountSelect.value = accountMode;
+    accountSelect.disabled = true;
+  }
+  updateDashboard();
+}
+
+// Google Login
+document.getElementById("googleBtn").addEventListener("click", async () => {
+  showError("");
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+// Phone Login
+document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+  showError("");
+  const phone = document.getElementById("phoneNumber").value.trim();
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    showError("Enter phone number with country code, e.g. +97798XXXXXXXX");
+    return;
+  }
+
+  try {
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+        size: "normal"
+      });
+    }
+
+    confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+    document.getElementById("otpArea").style.display = "block";
+    showError("OTP sent. Please check your phone.");
+  } catch (error) {
+    showError(error.message);
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
+});
+
+document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
+  showError("");
+  const code = document.getElementById("otpCode").value.trim();
+
+  if (!confirmationResult || !code) {
+    showError("Enter the OTP sent to your phone.");
+    return;
+  }
+
+  try {
+    await confirmationResult.confirm(code);
+  } catch (error) {
+    showError("OTP verification failed. Please check the code and try again.");
+  }
+});
+
+// Load each user's transactions separately in this browser
+function loadUserData(user) {
+  const userKey = "myFinanceTransactions_" + user.uid;
+  const saved = localStorage.getItem(userKey);
+
+  if (saved !== null) {
+    transactions = JSON.parse(saved);
+  } else {
+    const oldData = localStorage.getItem("myFinanceTransactions");
+    const migratedTo = localStorage.getItem("myFinanceMigratedToUid");
+
+    if (oldData && !migratedTo) {
+      transactions = JSON.parse(oldData);
+      localStorage.setItem(userKey, JSON.stringify(transactions));
+      localStorage.setItem("myFinanceMigratedToUid", user.uid);
+    } else {
+      transactions = [];
+    }
+  }
+}
 
 function saveData() {
-    localStorage.setItem(
-        "myFinanceTransactions",
-        JSON.stringify(transactions)
-    );
+  if (!currentUser) return;
+  localStorage.setItem(
+    "myFinanceTransactions_" + currentUser.uid,
+    JSON.stringify(transactions)
+  );
+}
+
+const money = amount => "Rs. " + amount.toLocaleString("en-IN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function visibleTransactions() {
+  if (accountMode === "both") return transactions;
+  return transactions.filter(item => item.accountType === accountMode);
 }
 
 function updateDashboard() {
+  const visible = visibleTransactions();
+  let income = 0;
+  let expense = 0;
 
-    let income = 0;
-    let expense = 0;
+  visible.forEach(item => {
+    if (item.type === "income") income += item.amount;
+    else expense += item.amount;
+  });
 
-    transactions.forEach(item => {
-        if (item.type === "income") {
-            income += item.amount;
-        } else {
-            expense += item.amount;
-        }
+  document.getElementById("balance").textContent = money(income - expense);
+  document.getElementById("totalIncome").textContent = money(income);
+  document.getElementById("totalExpense").textContent = money(expense);
+
+  document.getElementById("summary").textContent =
+    "You have " + visible.length + " transactions. Net balance: " + money(income - expense);
+
+  const list = document.getElementById("transactionList");
+  list.innerHTML = "";
+
+  if (visible.length === 0) {
+    list.innerHTML = '<tr><td colspan="6" class="empty">No transactions yet.</td></tr>';
+    return;
+  }
+
+  [...visible].reverse().forEach(item => {
+    const row = document.createElement("tr");
+    const values = [
+      item.description, item.date, item.accountType, item.type,
+      (item.type === "income" ? "+ " : "- ") + money(item.amount)
+    ];
+
+    values.forEach((value, index) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (index === 3) {
+        cell.style.color = item.type === "income" ? "#159b70" : "#e45b5b";
+      }
+      row.appendChild(cell);
     });
 
-    document.getElementById("balance").textContent =
-        money(income - expense);
+    const action = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-btn";
 
-    document.getElementById("totalIncome").textContent =
-        money(income);
-
-    document.getElementById("totalExpense").textContent =
-        money(expense);
-
-    document.getElementById("summary").textContent =
-        "You have " + transactions.length +
-        " transactions. Net balance: " +
-        money(income - expense);
-
-    const list = document.getElementById("transactionList");
-
-    list.innerHTML = "";
-
-    if (transactions.length === 0) {
-        list.innerHTML =
-            '<tr><td colspan="6" class="empty">' +
-            'No transactions yet.</td></tr>';
-        return;
-    }
-
-    [...transactions].reverse().forEach(item => {
-
-        const row = document.createElement("tr");
-
-        const values = [
-            item.description,
-            item.date,
-            item.accountType,
-            item.type,
-            (item.type === "income" ? "+ " : "- ") +
-            money(item.amount)
-        ];
-
-        values.forEach((value, index) => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-
-            if (index === 3) {
-                cell.style.color =
-                    item.type === "income" ? "#159b70" : "#e45b5b";
-            }
-
-            row.appendChild(cell);
-        });
-
-        const action = document.createElement("td");
-        const deleteButton = document.createElement("button");
-
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-
-        deleteButton.addEventListener("click", () => {
-            if (confirm("Delete this transaction?")) {
-                transactions = transactions.filter(
-                    transaction => transaction.id !== item.id
-                );
-                saveData();
-                updateDashboard();
-            }
-        });
-
-        action.appendChild(deleteButton);
-        row.appendChild(action);
-        list.appendChild(row);
-
+    deleteButton.addEventListener("click", () => {
+      if (confirm("Delete this transaction?")) {
+        transactions = transactions.filter(t => t.id !== item.id);
+        saveData();
+        updateDashboard();
+      }
     });
+
+    action.appendChild(deleteButton);
+    row.appendChild(action);
+    list.appendChild(row);
+  });
 }
 
-form.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const amount = Number(
-        document.getElementById("amount").value
-    );
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid amount.");
-        return;
-    }
-
-    const transaction = {
-        id: Date.now().toString() +
-            Math.random().toString(36).slice(2),
-        type: document.getElementById("type").value,
-        accountType: document.getElementById("accountType").value,
-        description: document.getElementById("description").value.trim(),
-        amount: amount,
-        date: document.getElementById("date").value
-    };
-
-    if (!transaction.description || !transaction.date) {
-        alert("Please complete all fields.");
-        return;
-    }
-
-    transactions.push(transaction);
-
-    saveData();
-    updateDashboard();
-
-    form.reset();
-    document.getElementById("date").value =
-        new Date().toLocaleDateString("en-CA");
-
-    alert("Transaction added successfully!");
-
+// Choose Personal, Business or Both
+document.querySelectorAll(".account-option").forEach(button => {
+  button.addEventListener("click", () => {
+    accountMode = button.dataset.mode;
+    localStorage.setItem("myFinanceAccountMode_" + currentUser.uid, accountMode);
+    showApp();
+  });
 });
 
-document.getElementById("date").value =
-    new Date().toLocaleDateString("en-CA");
+document.getElementById("switchAccountBtn").addEventListener("click", showAccountChoice);
 
-updateDashboard();
+async function logout() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
+document.getElementById("logoutBtn").addEventListener("click", logout);
+document.getElementById("accountLogout").addEventListener("click", logout);
+
+// Add transaction
+const form = document.getElementById("transactionForm");
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const amount = Number(document.getElementById("amount").value);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter a valid amount.");
+    return;
+  }
+
+  const transaction = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2),
+    type: document.getElementById("type").value,
+    accountType: document.getElementById("accountType").value,
+    description: document.getElementById("description").value.trim(),
+    amount,
+    date: document.getElementById("date").value
+  };
+
+  if (!transaction.description || !transaction.date) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  transactions.push(transaction);
+  saveData();
+  updateDashboard();
+  form.reset();
+
+  document.getElementById("date").value = new Date().toLocaleDateString("en-CA");
+
+  if (accountMode !== "both") {
+    document.getElementById("accountType").value = accountMode;
+  }
+
+  alert("Transaction added successfully!");
+});
+
+document.getElementById("date").value = new Date().toLocaleDateString("en-CA");
+
+// Check login status
+onAuthStateChanged(auth, user => {
+  if (user) {
+    currentUser = user;
+    loadUserData(user);
+    accountMode = localStorage.getItem("myFinanceAccountMode_" + user.uid) || "both";
+    showAccountChoice();
+  } else {
+    currentUser = null;
+    transactions = [];
+    showLogin();
+  }
+});
 </script>
 
 </body>
