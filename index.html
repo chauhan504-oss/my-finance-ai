@@ -333,40 +333,64 @@ document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
   }
 });
 
-// Load each user's transactions separately in this browser
-function loadUserData(user) {
+
+// Load each user's transactions from Firestore
+async function loadUserData(user) {
   const userKey = "myFinanceTransactions_" + user.uid;
-  const saved = localStorage.getItem(userKey);
 
-  if (saved !== null) {
-    transactions = JSON.parse(saved);
-  } else {
-    const oldData = localStorage.getItem("myFinanceTransactions");
-    const migratedTo = localStorage.getItem("myFinanceMigratedToUid");
+  try {
+    const transactionRef = doc(
+      db, "users", user.uid, "finance", "transactions"
+    );
 
-   if (oldData && !migratedTo) {
-  transactions = JSON.parse(oldData);
+    const snapshot = await getDoc(transactionRef);
 
-  localStorage.setItem(userKey, JSON.stringify(transactions));
-  localStorage.setItem("myFinanceMigratedToUid", user.uid);
-} else {
-  transactions = [];
+    if (snapshot.exists()) {
+      transactions = snapshot.data().transactions || [];
+    } else {
+      const saved = localStorage.getItem(userKey);
+
+      if (saved !== null) {
+        transactions = JSON.parse(saved);
+      } else {
+        const oldData = localStorage.getItem("myFinanceTransactions");
+        const migratedTo = localStorage.getItem("myFinanceMigratedToUid");
+
+        if (oldData && !migratedTo) {
+          transactions = JSON.parse(oldData);
+          localStorage.setItem("myFinanceMigratedToUid", user.uid);
+        } else {
+          transactions = [];
+        }
+      }
+
+      await saveData();
+    }
+
+    localStorage.setItem(userKey, JSON.stringify(transactions));
+
+  } catch (error) {
+    console.error("Firestore Load Error:", error);
+
+    const saved = localStorage.getItem(userKey);
+    transactions = saved ? JSON.parse(saved) : [];
+
+    alert("Cloud Load Error: " + error.message);
+  }
 }
 
-}
 
+// Save transactions in LocalStorage and Firestore
 async function saveData() {
   if (!currentUser) return;
 
   const userKey = "myFinanceTransactions_" + currentUser.uid;
 
-  // Save in LocalStorage
   localStorage.setItem(
     userKey,
     JSON.stringify(transactions)
   );
 
-  // Save in Firebase Firestore
   try {
     await setDoc(
       doc(db, "users", currentUser.uid, "finance", "transactions"),
@@ -383,6 +407,7 @@ async function saveData() {
     alert("Cloud Save Error: " + error.message);
   }
 }
+
 
 const money = amount => "Rs. " + amount.toLocaleString("en-IN", {
   minimumFractionDigits: 2,
