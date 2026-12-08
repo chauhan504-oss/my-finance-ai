@@ -1,4 +1,213 @@
-```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FINANCE AI - Business Management</title>
+<style>
+:root{
+  --navy:#17243a;--navy2:#223651;--gold:#d6aa55;
+  --bg:#f4f6fa;--white:#fff;--text:#25334a;
+  --muted:#8792a4;--border:#e8ecf2;--green:#159b70;
+  --red:#df5b62;--blue:#4778bd;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;background:var(--navy);color:#fff;font-size:13px}
+button:hover{opacity:.88}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:7px;background:#fff;font-size:13px;color:var(--text)}
+label{font-size:12px;font-weight:600;color:#647187;display:block;margin-bottom:7px}
+.field{margin-bottom:13px}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#14243b,#385477)}
+.login-card,.account-card{background:white;padding:35px;border-radius:15px;width:100%;max-width:440px;text-align:center;box-shadow:0 15px 45px #0002}
+.brand{font-size:25px;font-weight:bold;color:var(--navy);margin-bottom:8px}
+.brand span{color:var(--gold)}
+.tagline{color:var(--muted);font-size:13px;margin-bottom:25px}
+.login-card h2{margin-bottom:18px}
+.login-btn{width:100%;margin:7px 0;background:#fff;color:var(--navy);border:1px solid var(--border)}
+.login-card input{margin:6px 0}
+.error{font-size:12px;color:var(--red);margin:10px 0;overflow-wrap:anywhere}
+#otpArea{display:none}
+#accountPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.account-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}
+.account-option{background:#f4f6fa;color:var(--navy);border:1px solid var(--border);padding:18px 8px}
+.account-option strong{display:block;margin-bottom:8px}
+.account-option span{font-size:11px;color:var(--muted)}
+#appPage{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--navy);color:white;padding:24px 16px;overflow-y:auto;z-index:10}
+.logo{font-size:20px;font-weight:bold;color:var(--gold);padding:8px 10px 25px;border-bottom:1px solid #ffffff18}
+.logo small{display:block;font-size:9px;color:#aab6c7;letter-spacing:2px;margin-top:7px;font-weight:normal}
+.side-label{font-size:10px;color:#8292aa;letter-spacing:1.5px;padding:22px 10px 9px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:3px 0;color:#c4cedc;text-decoration:none;border-radius:7px;font-size:13px;cursor:pointer}
+.nav:hover,.nav.active{background:#2b405e;color:var(--gold)}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:28px;border-top:1px solid #ffffff18;padding-top:14px}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-left select{width:190px}
+.top-right{display:flex;align-items:center;gap:12px}
+.user-label{font-size:12px;color:var(--muted)}
+.content{padding:28px 30px;max-width:1600px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px;flex-wrap:wrap}
+.page-heading h1{font-size:24px;color:var(--navy)}
+.page-heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:bold;margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;position:relative;overflow:hidden}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.stat-icon{width:37px;height:37px;border-radius:9px;background:#f1f4f9;display:grid;place-items:center;font-size:18px}
+.stat p{font-size:12px;color:var(--muted);margin-bottom:8px}
+.stat h2{font-size:21px;color:var(--navy);overflow-wrap:anywhere}
+.stat small{font-size:10px;color:var(--muted)}
+.green{color:var(--green)!important}.red{color:var(--red)!important}
+.panel{background:white;border:1px solid var(--border);border-radius:10px;padding:21px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.panel-head h2{font-size:16px;color:var(--navy)}
+.panel-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.grid-two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.grid-equal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{border:1px solid var(--border);border-radius:8px;padding:17px;text-align:left;background:#fff;color:var(--navy)}
+.quick b{display:block;font-size:13px;margin:9px 0 5px}
+.quick span{font-size:11px;color:var(--muted)}
+.quick .qicon{font-size:20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap}
+.btn-green{background:var(--green)}.btn-red{background:var(--red)}
+.btn-gold{background:#b88936}.btn-light{background:#eef1f6;color:var(--navy)}
+.btn-small{padding:7px 10px;font-size:11px;margin:2px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f4;font-size:12px}
+th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:#fafbfd}
+td{color:#46536a}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.badge{display:inline-block;padding:5px 8px;border-radius:5px;background:#edf3fa;color:var(--blue);font-size:10px}
+.badge.green{background:#e8f7f1}.badge.red{background:#fff0f0}
+.muted{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.filters input,.filters select{max-width:210px}
+.amount-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+.amount-line.total{font-weight:bold;font-size:14px;border-top:2px solid var(--navy);margin-top:8px}
+.business-card{border:1px solid var(--border);border-radius:9px;padding:18px;background:#fff}
+.business-card h3{font-size:15px;margin-bottom:8px}
+.business-card p{font-size:11px;color:var(--muted);margin:5px 0}
+.business-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.notice{background:#fff8e9;border:1px solid #f2e2bd;color:#886625;padding:13px;border-radius:8px;font-size:11px;line-height:1.6;margin-bottom:18px}
+.hidden{display:none!important}
+#loginPage{display:flex}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.business-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+ .sidebar{position:relative;width:100%;height:auto;padding:13px}
+ .logo{padding-bottom:13px}.side-label{padding-top:12px}
+ .nav{display:inline-flex;padding:9px;font-size:11px;margin:2px}
+ .sidebar-bottom{margin-top:10px;padding-top:8px}
+ .main{margin-left:0}.topbar{padding:12px 15px;height:auto;flex-wrap:wrap}
+ .content{padding:18px 14px}.grid-two,.grid-equal{grid-template-columns:1fr}
+ .top-left select{width:150px}
+}
+@media(max-width:520px){
+ .cards{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:13px}.stat h2{font-size:16px}
+ .quick-grid,.business-list{grid-template-columns:1fr 1fr}
+ .form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+ .account-options{grid-template-columns:1fr}
+ .page-heading h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+ <div class="login-card">
+  <div class="brand">✦ MY FINANCE <span>AI</span></div>
+  <p class="tagline">Your Money. Your Intelligence.</p>
+  <h2>Welcome Back!</h2>
+  <p class="muted" style="font-size:12px;margin-bottom:16px">Login to your financial workspace</p>
+  <button class="login-btn" id="googleBtn">🌐 Continue with Google</button>
+  <p class="muted" style="font-size:11px;margin:12px">OR LOGIN WITH PHONE</p>
+  <input id="phoneNumber" placeholder="+97798XXXXXXXX">
+  <button id="sendOtpBtn" style="width:100%;margin-top:8px">Send OTP</button>
+  <div id="otpArea">
+   <input id="otpCode" placeholder="Enter 6-digit OTP">
+   <button id="verifyOtpBtn" style="width:100%;margin-top:8px">Verify OTP</button>
+  </div>
+  <div id="recaptcha-container" style="margin-top:12px"></div>
+  <p class="error" id="loginError"></p>
+  <p class="muted" style="font-size:10px;margin-top:15px">Secure Login • Your Finance, Your Control</p>
+ </div>
+</div>
+
+<!-- ACCOUNT MODE -->
+<div id="accountPage">
+ <div class="account-card">
+  <div class="brand">✦ MY FINANCE <span>AI</span></div>
+  <h2 style="margin:18px 0 10px">Choose Your Workspace</h2>
+  <p id="welcomeUser" class="muted" style="font-size:12px"></p>
+  <div class="account-options">
+   <button class="account-option" data-mode="personal"><strong>👤 Personal</strong><span>Personal finance</span></button>
+   <button class="account-option" data-mode="business"><strong>🏢 Business</strong><span>Business accounting</span></button>
+   <button class="account-option" data-mode="both"><strong>📊 Both</strong><span>Manage everything</span></button>
+  </div>
+  <button id="accountLogout" class="btn-red" style="margin-top:22px">Logout</button>
+ </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="appPage">
+ <aside class="sidebar">
+  <div class="logo">✦ MY FINANCE AI<small>FINANCIAL MANAGEMENT SYSTEM</small></div>
+  <div class="side-label">WORKSPACE</div>
+  <a class="nav active" data-page="dashboard"><span class="ico">▦</span> Dashboard</a>
+  <a class="nav" data-page="businesses"><span class="ico">▣</span> Business Management</a>
+  <a class="nav" data-page="personal"><span class="ico">👤</span> Personal Finance</a>
+  <div class="side-label">BUSINESS OPERATIONS</div>
+  <a class="nav" data-page="products"><span class="ico">▦</span> Products & Inventory</a>
+  <a class="nav" data-page="sales"><span class="ico">↗</span> Sales & Sales Bills</a>
+  <a class="nav" data-page="purchases"><span class="ico">↙</span> Purchase Management</a>
+  <a class="nav" data-page="expenses"><span class="ico">−</span> Business Expenses</a>
+  <a class="nav" data-page="contacts"><span class="ico">♙</span> Customers & Suppliers</a>
+  <div class="side-label">ACCOUNTING & REPORTS</div>
+  <a class="nav" data-page="bills"><span class="ico">▤</span> VAT / PAN Bills</a>
+  <a class="nav" data-page="reports"><span class="ico">▥</span> Profit & Loss</a>
+  <a class="nav" data-page="balance"><span class="ico">▧</span> Balance Sheet</a>
+  <a class="nav" data-page="transactions"><span class="ico">⇄</span> Transactions</a>
+  <div class="side-label">SYSTEM</div>
+  <a class="nav" data-page="settings"><span class="ico">⚙</span> Settings & Backup</a>
+  <div class="sidebar-bottom">
+   <a class="nav" id="switchAccountBtn"><span class="ico">⇄</span> Switch Workspace</a>
+   <a class="nav" id="logoutBtn"><span class="ico">↪</span> Logout</a>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="top-left">
+    <strong style="font-size:13px">Workspace</strong>
+    <select id="businessSelect"><option value="all">All Businesses</option></select>
+   </div>
+   <div class="top-right">
+    <span id="userLabel" class="user-label"></span>
+    <span class="badge">NPR ACCOUNT</span>
+   </div>
+  </header>
+
+  <div class="content">
+
+   <!-- DASHBOARD -->
+   <section class="page active" id="page-dashboard">
+    <div class="page-heading">
+     <div><div class="eyebrow">OVERVIEW</div><h1>Business Dashboard</h1><p>Welcome to your financial management workspace.</p></div>
+     <button class="btn-gold" onclick="go('businesses')">+ Add Business</button>
+    </div>
+    <div class="cards">
+     <div class="stat"><div class="stat-top"><p>Total Sales</p><span class="stat-icon">↗</span></div><h2 id="dashSales">Rs. 0.00</h2><small>Recorded sales</small></div>
+     <div class="stat"><div class="stat-top"><p>Total Purchases</p><span class="stat-icon">↙</span></div><h2 id="dashPurchases">Rs. 0.00</h2><small>Recorded purchases</small></div>
      <div class="stat"><div class="stat-top"><p>Total Expenses</p><span class="stat-icon">−</span></div><h2 id="dashExpenses">Rs. 0.00</h2><small>Business expenses</small></div>
      <div class="stat"><div class="stat-top"><p>Net Profit / Loss</p><span class="stat-icon">▥</span></div><h2 id="dashProfit">Rs. 0.00</h2><small>Sales minus purchases and expenses</small></div>
     </div>
@@ -29,36 +238,41 @@
     <div class="grid-two">
      <div class="panel">
       <div class="panel-head"><h2 id="businessFormTitle">Add New Business</h2></div>
-      <form id="businessForm" class="form-grid">
-       <div class="field"><label>Business Name *</label><input id="bName" required></div>
-       <div class="field"><label>Business Type</label><select id="bType"><option>Private Firm</option><option>Company</option><option>Partnership</option><option>Proprietorship</option><option>Other</option></select></div>
-       <div class="field"><label>PAN Number</label><input id="bPan"></div>
-       <div class="field"><label>VAT Number</label><input id="bVat"></div>
-       <div class="field"><label>Phone</label><input id="bPhone"></div>
-       <div class="field"><label>Email</label><input id="bEmail" type="email"></div>
-       <div class="field full"><label>Address</label><input id="bAddress"></div>
+      <form id="businessForm">
+       <div class="field"><label>Business Name *</label><input id="bName" required placeholder="e.g. Chauhan Traders"></div>
+       <div class="field"><label>Business Type</label><select id="bType"><option>Trading</option><option>Service</option><option>Manufacturing</option><option>Retail</option><option>Other</option></select></div>
+       <div class="field"><label>PAN Number</label><input id="bPan" placeholder="PAN Number"></div>
+       <div class="field"><label>VAT Number (if registered)</label><input id="bVat" placeholder="VAT Number"></div>
+       <div class="field"><label>Phone</label><input id="bPhone" placeholder="Phone number"></div>
+       <div class="field"><label>Email</label><input id="bEmail" type="email" placeholder="Email"></div>
+       <div class="field full"><label>Business Address</label><input id="bAddress" placeholder="Business address"></div>
        <div class="form-actions full"><button class="btn-green" id="businessSave">+ Save Business</button><button type="button" class="btn-light" onclick="resetBusinessForm()">Clear</button></div>
       </form>
      </div>
-     <div class="panel"><div class="panel-head"><h2>Registered Businesses</h2></div><div id="businessList" class="business-list"></div></div>
+     <div class="panel">
+      <div class="panel-head"><h2>Business Information</h2></div>
+      <p class="muted" style="font-size:12px;line-height:1.8">Register each business separately. Sales, purchases, bills, expenses and reports can be linked to the selected business. You can manage multiple businesses using the selector at the top.</p>
+      <div class="notice" style="margin-top:18px">Keep your business PAN and VAT details accurate before issuing invoices.</div>
+     </div>
     </div>
+    <div class="panel"><div class="panel-head"><h2>Registered Businesses</h2></div><div class="business-list" id="businessList"></div></div>
    </section>
 
    <!-- PERSONAL FINANCE -->
    <section class="page" id="page-personal">
-    <div class="page-heading"><div><div class="eyebrow">PERSONAL MONEY</div><h1>Personal Finance</h1><p>Track your personal income and expenses separately.</p></div></div>
+    <div class="page-heading"><div><div class="eyebrow">PERSONAL ACCOUNT</div><h1>Personal Income & Expenses</h1><p>Keep your personal money separate from business accounts.</p></div></div>
     <div class="cards">
-     <div class="stat"><p>Total Income</p><h2 id="personalIncome">Rs. 0.00</h2></div>
-     <div class="stat"><p>Total Expenses</p><h2 id="personalExpense">Rs. 0.00</h2></div>
+     <div class="stat"><p>Personal Income</p><h2 class="green" id="personalIncome">Rs. 0.00</h2></div>
+     <div class="stat"><p>Personal Expenses</p><h2 class="red" id="personalExpense">Rs. 0.00</h2></div>
      <div class="stat"><p>Personal Balance</p><h2 id="personalBalance">Rs. 0.00</h2></div>
-     <div class="stat"><p>Total Records</p><h2 id="personalCount">0</h2></div>
+     <div class="stat"><p>Records</p><h2 id="personalCount">0</h2></div>
     </div>
     <div class="grid-two">
      <div class="panel"><div class="panel-head"><h2>Add Personal Record</h2></div>
-      <form id="personalForm" class="form-grid">
+      <form id="personalForm">
        <div class="field"><label>Type</label><select id="pType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-       <div class="field"><label>Category</label><input id="pCategory" required placeholder="Salary, Food, Travel..."></div>
-       <div class="field full"><label>Description</label><input id="pDescription" required></div>
+       <div class="field"><label>Category</label><input id="pCategory" required placeholder="Salary, Food, Rent..."></div>
+       <div class="field"><label>Description</label><input id="pDescription" required placeholder="Description"></div>
        <div class="field"><label>Amount (NPR)</label><input id="pAmount" type="number" min="0.01" step="0.01" required></div>
        <div class="field"><label>Date</label><input id="pDate" type="date" required></div>
        <div class="form-actions full"><button class="btn-green">Save Personal Record</button></div>
@@ -68,7 +282,8 @@
     </div>
     <div class="panel"><div class="panel-head"><h2>Personal Records</h2></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="personalList"></tbody></table></div></div>
    </section>
-      <!-- PRODUCTS & INVENTORY -->
+
+   <!-- PRODUCTS & INVENTORY -->
    <section class="page" id="page-products">
     <div class="page-heading"><div><div class="eyebrow">INVENTORY MANAGEMENT</div><h1>Products & Inventory</h1><p>Manage products, prices and stock for each business.</p></div></div>
     <div class="grid-two">
@@ -150,7 +365,8 @@
     </div>
     <div class="panel"><div class="panel-head"><h2>Purchase Register</h2></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Bill No.</th><th>Supplier</th><th>Business</th><th>Type</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="purchaseList"></tbody></table></div></div>
    </section>
-      <!-- EXPENSES -->
+
+   <!-- EXPENSES -->
    <section class="page" id="page-expenses">
     <div class="page-heading"><div><div class="eyebrow">EXPENSE CONTROL</div><h1>Business Expenses</h1><p>Track operating costs for each business.</p></div></div>
     <div class="panel"><div class="panel-head"><h2>Add Business Expense</h2></div>
@@ -199,21 +415,15 @@
     <div class="panel"><div class="panel-head"><h2>Invoice Register</h2><select id="billFilter" style="width:150px"><option value="all">All Bills</option><option value="VAT">VAT Bills</option><option value="PAN">PAN Bills</option><option value="Non VAT">Non VAT</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Party</th><th>Business</th><th>Type</th><th>Subtotal</th><th>VAT</th><th>Total</th></tr></thead><tbody id="billList"></tbody></table></div></div>
    </section>
 
-   <!-- PROFIT & LOSS -->
+   <!-- REPORTS -->
    <section class="page" id="page-reports">
-    <div class="page-heading"><div><div class="eyebrow">FINANCIAL PERFORMANCE</div><h1>Profit & Loss</h1><p>Review business performance for a selected period.</p></div></div>
-    <div class="panel">
-     <div class="filters">
-      <select id="reportBusiness"><option value="all">All Businesses</option></select>
-      <input id="reportFrom" type="date">
-      <input id="reportTo" type="date">
-     </div>
-     <div class="cards">
-      <div class="stat"><p>Sales</p><h2 id="rSales">Rs. 0.00</h2></div>
-      <div class="stat"><p>Purchases</p><h2 id="rPurchases">Rs. 0.00</h2></div>
-      <div class="stat"><p>Expenses</p><h2 id="rExpenses">Rs. 0.00</h2></div>
-      <div class="stat"><p>Net Profit / Loss</p><h2 id="rProfit">Rs. 0.00</h2></div>
-     </div>
+    <div class="page-heading"><div><div class="eyebrow">FINANCIAL ANALYSIS</div><h1>Profit & Loss Report</h1><p>Business income and expenses summary.</p></div><button class="btn-light" onclick="window.print()">Print Report</button></div>
+    <div class="filters"><select id="reportBusiness"><option value="all">All Businesses</option></select><input type="date" id="reportFrom"><input type="date" id="reportTo"><button onclick="renderAll()">Apply Filter</button></div>
+    <div class="cards">
+     <div class="stat"><p>Sales Revenue</p><h2 id="rSales">Rs. 0.00</h2></div>
+     <div class="stat"><p>Purchase Costs</p><h2 id="rPurchases">Rs. 0.00</h2></div>
+     <div class="stat"><p>Operating Expenses</p><h2 id="rExpenses">Rs. 0.00</h2></div>
+     <div class="stat"><p>Net Profit / Loss</p><h2 id="rProfit">Rs. 0.00</h2></div>
     </div>
     <div class="panel"><div class="panel-head"><h2>Profit & Loss Statement</h2></div><div id="plStatement"></div></div>
    </section>
@@ -259,6 +469,7 @@
   </div>
  </main>
 </div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -371,8 +582,7 @@ function go(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+page)?.classList.add("active");
  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
- if(page==="dashboard")renderDashboard();
- if(page==="products")renderProducts();
+ if(page==="dashboard")renderDashboard();if(page==="products")renderProducts();
 }
 window.go=go;
 
@@ -431,3 +641,182 @@ function renderDashboard(){
  if(!rows.length)emptyRow("recentList",5);
  else rows.slice(0,8).forEach(x=>addRow("recentList",[safe(x.date),`<span class="badge">${safe(x.type)}</span>`,safe(x.party),safe(x.business),money(x.amount)]));
 }
+function resetBusinessForm(){
+ editingBusiness=null;$("businessForm").reset();$("businessFormTitle").textContent="Add New Business";$("businessSave").textContent="+ Save Business";
+}
+window.resetBusinessForm=resetBusinessForm;
+$("businessForm").onsubmit=async e=>{
+ e.preventDefault();
+ const obj={id:editingBusiness||uid(),name:$("bName").value.trim(),type:$("bType").value,pan:$("bPan").value.trim(),vat:$("bVat").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),address:$("bAddress").value.trim()};
+ if(editingBusiness){const i=data.businesses.findIndex(x=>x.id===editingBusiness);if(i>=0)data.businesses[i]=obj;}
+ else data.businesses.push(obj);
+ await saveData();resetBusinessForm();renderAll();
+};
+function renderBusinesses(){
+ const el=$("businessList");el.innerHTML="";
+ if(!data.businesses.length){el.innerHTML='<p class="empty">No business added yet.</p>';return;}
+ data.businesses.forEach(b=>{
+  const div=document.createElement("div");div.className="business-card";
+  div.innerHTML=`<h3>${safe(b.name)}</h3><span class="badge">${safe(b.type)}</span><p>PAN: ${safe(b.pan||"Not added")}</p><p>VAT: ${safe(b.vat||"Not registered / not added")}</p><p>Phone: ${safe(b.phone||"—")}</p><p>${safe(b.address||"")}</p>`;
+  const edit=actionButton("Edit","btn-gold",()=>{
+   editingBusiness=b.id;$("bName").value=b.name;$("bType").value=b.type;$("bPan").value=b.pan;$("bVat").value=b.vat;$("bPhone").value=b.phone;$("bEmail").value=b.email;$("bAddress").value=b.address;$("businessFormTitle").textContent="Edit Business";$("businessSave").textContent="Update Business";$("businessForm").scrollIntoView({behavior:"smooth"});
+  });
+  const del=actionButton("Delete","btn-red",async()=>{
+   if(!confirm("Delete this business? Its related records will remain saved but will no longer be linked to a registered business. Continue?"))return;
+   data.businesses=data.businesses.filter(x=>x.id!==b.id);if(activeBusiness===b.id)activeBusiness="all";await saveData();renderAll();
+  });
+  div.append(edit,del);el.appendChild(div);
+ });
+}
+function calculateTotal(prefix){
+ const sub=Number($(prefix+"Subtotal").value||0),vat=Number($(prefix+"Vat").value||0),discount=Number($(prefix+"Discount").value||0);
+ $(prefix+"Total").value=(sub+vat-discount).toFixed(2);
+}
+["s","buy"].forEach(p=>["Subtotal","Vat","Discount"].forEach(k=>$(p+k).addEventListener("input",()=>calculateTotal(p))));
+function contactName(id){return data.contacts.find(c=>c.id===id)?.name||"";}
+function selectedProduct(id){return data.products.find(p=>p.id===id);}
+function fillProductSelectors(){
+ const business=$("sBusiness").value||$("buyBusiness").value||$("prBusiness").value;
+ ["sProduct","buyProduct","stProduct"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;const opts=data.products.filter(p=>!business||p.businessId===business).map(p=>`<option value="${safe(p.id)}">${safe(p.name)} (Stock: ${Number(p.stock||0)})</option>`).join("");el.innerHTML=(id==="stProduct"?'<option value="">Select Product</option>':'<option value="">Manual entry / No product</option>')+opts;if(old&&data.products.some(p=>p.id===old))el.value=old;});
+}
+function refreshProductSelectors(){fillProductSelectors();}
+function updateProductEntry(prefix){
+ const id=$(prefix+"Product").value,p=selectedProduct(id);if(!p)return;
+ const qty=Number($(prefix+"Qty").value||1),price=prefix==="s"?Number(p.salesPrice||0):Number(p.purchasePrice||0);
+ $(prefix+"Subtotal").value=(qty*price).toFixed(2);calculateTotal(prefix);
+}
+$("sProduct").onchange=()=>updateProductEntry("s");$("buyProduct").onchange=()=>updateProductEntry("buy");
+["sQty","buyQty"].forEach(id=>$(id).addEventListener("input",()=>updateProductEntry(id.startsWith("s")?"s":"buy")));
+["sBusiness","buyBusiness"].forEach(id=>$(id).addEventListener("change",refreshProductSelectors));
+window.quickAddContact=async type=>{
+ const name=prompt("Enter new "+type.toLowerCase()+" name:");if(!name||!name.trim())return;
+ const phone=prompt("Phone number (optional):")||"",pan=prompt("PAN number (optional):")||"",address=prompt("Address (optional):")||"";
+ const contact={id:uid(),type,name:name.trim(),phone:phone.trim(),pan:pan.trim(),address:address.trim(),email:""};data.contacts.push(contact);await saveData();fillBusinessSelectors();const target=type==="Customer"?"sParty":"buyParty";$(target).value=contact.id;renderContacts();alert(type+" added and selected.");
+};
+$("salesForm").onsubmit=async e=>{
+ e.preventDefault();const id=$("sParty").value,productId=$("sProduct").value,qty=Number($("sQty").value||1),product=selectedProduct(productId);
+ if(product&&Number(product.stock||0)<qty){alert("Insufficient stock. Available: "+product.stock);return;}
+ if(product){product.stock=Number(product.stock||0)-qty;}
+ data.sales.push({id:uid(),businessId:$("sBusiness").value,invoice:$("sInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("sBillType").value,date:$("sDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("sSubtotal").value),vat:Number($("sVat").value||0),discount:Number($("sDiscount").value||0),status:$("sStatus").value,method:$("sMethod").value,remarks:$("sRemarks").value});
+ await saveData();e.target.reset();$("sDate").value=today();$("sQty").value=1;calculateTotal("s");renderAll();alert("Sales record saved.");
+};
+$("purchaseForm").onsubmit=async e=>{
+ e.preventDefault();const id=$("buyParty").value,productId=$("buyProduct").value,qty=Number($("buyQty").value||1),product=selectedProduct(productId);
+ if(product){product.stock=Number(product.stock||0)+qty;}
+ data.purchases.push({id:uid(),businessId:$("buyBusiness").value,invoice:$("buyInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("buyBillType").value,date:$("buyDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("buySubtotal").value),vat:Number($("buyVat").value||0),discount:Number($("buyDiscount").value||0),status:$("buyStatus").value,method:$("buyMethod").value,remarks:$("buyRemarks").value});
+ await saveData();e.target.reset();$("buyDate").value=today();$("buyQty").value=1;calculateTotal("buy");renderAll();alert("Purchase record saved.");
+};
+function resetProductForm(){editingProduct=null;$("productForm").reset();$("productFormTitle").textContent="Add New Product";$("prStock").value=0;$("prLow").value=5;}
+window.resetProductForm=resetProductForm;
+$("productForm").onsubmit=async e=>{e.preventDefault();const p={id:editingProduct||uid(),businessId:$("prBusiness").value,name:$("prName").value.trim(),code:$("prCode").value.trim(),category:$("prCategory").value.trim(),purchasePrice:Number($("prPurchase").value||0),salesPrice:Number($("prSales").value||0),stock:Number($("prStock").value||0),lowStock:Number($("prLow").value||0)};if(editingProduct){const i=data.products.findIndex(x=>x.id===editingProduct);if(i>=0)data.products[i]={...data.products[i],...p,stock:data.products[i].stock};}else data.products.push(p);await saveData();resetProductForm();renderAll();};
+$("stockForm").onsubmit=async e=>{e.preventDefault();const p=selectedProduct($("stProduct").value),q=Number($("stQty").value);if(!p)return;if($("stType").value==="out"&&Number(p.stock)<q){alert("Insufficient stock.");return;}p.stock=Number(p.stock||0)+( $("stType").value==="in"?q:-q);await saveData();e.target.reset();renderAll();alert("Stock updated.");};
+$("productSearch").oninput=renderProducts;
+function renderProducts(){const el=$("productList");if(!el)return;el.innerHTML="";let arr=filtered(data.products),q=$("productSearch")?.value.toLowerCase()||"";arr=arr.filter(p=>(p.name+" "+p.code).toLowerCase().includes(q));if(!arr.length){emptyRow("productList",8);return;}arr.forEach(p=>{const status=Number(p.stock)<=Number(p.lowStock)?'<span class="badge red">Low Stock</span>':'<span class="badge green">In Stock</span>';addRow("productList",[safe(p.name),safe(p.code||"—"),safe(businessName(p.businessId)),money(p.purchasePrice),money(p.salesPrice),Number(p.stock||0),status,null],[actionButton("Edit","btn-gold",()=>{editingProduct=p.id;$("prBusiness").value=p.businessId;$("prName").value=p.name;$("prCode").value=p.code||"";$("prCategory").value=p.category||"";$("prPurchase").value=p.purchasePrice;$("prSales").value=p.salesPrice;$("prStock").value=p.stock;$("prLow").value=p.lowStock;$("productFormTitle").textContent="Edit Product";$("productForm").scrollIntoView({behavior:"smooth"});}),actionButton("Delete","btn-red",async()=>{if(!confirm("Delete this product? Historical invoices will remain."))return;data.products=data.products.filter(x=>x.id!==p.id);await saveData();renderAll();})]);});}
+function renderSales(){
+ const arr=filtered(data.sales);$("salesList").innerHTML="";
+ if(!arr.length){emptyRow("salesList",8);return;}
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("salesList",[safe(x.date),safe(x.invoice),safe(x.partyName||"Walk-in"),safe(businessName(x.businessId)),safe(x.billType),money(totalSale(x)),safe(x.status),null],[actionButton("Delete","btn-red",()=>deleteRecord("sales",x.id))]));
+}
+function renderPurchases(){
+ const arr=filtered(data.purchases);$("purchaseList").innerHTML="";
+ if(!arr.length){emptyRow("purchaseList",8);return;}
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("purchaseList",[safe(x.date),safe(x.invoice||"—"),safe(x.partyName||"—"),safe(businessName(x.businessId)),safe(x.billType),money(totalPurchase(x)),safe(x.status),null],[actionButton("Delete","btn-red",()=>deleteRecord("purchases",x.id))]));
+}
+$("expenseForm").onsubmit=async e=>{
+ e.preventDefault();data.expenses.push({id:uid(),businessId:$("eBusiness").value,category:$("eCategory").value.trim(),description:$("eDescription").value.trim(),amount:Number($("eAmount").value),date:$("eDate").value,method:$("eMethod").value});
+ await saveData();e.target.reset();$("eDate").value=today();renderAll();alert("Expense saved.");
+};
+function renderExpenses(){
+ const arr=filtered(data.expenses);$("expenseList").innerHTML="";
+ if(!arr.length){emptyRow("expenseList",6);return;}
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("expenseList",[safe(x.date),safe(businessName(x.businessId)),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("expenses",x.id))]));
+}
+$("contactForm").onsubmit=async e=>{
+ e.preventDefault();data.contacts.push({id:uid(),type:$("cType").value,name:$("cName").value.trim(),pan:$("cPan").value.trim(),phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),address:$("cAddress").value.trim()});
+ await saveData();e.target.reset();renderAll();alert("Contact saved.");
+};
+function renderContacts(){
+ $("contactList").innerHTML="";
+ if(!data.contacts.length){emptyRow("contactList",4);return;}
+ data.contacts.forEach(x=>addRow("contactList",[safe(x.name),safe(x.type),safe(x.phone||"—"),null],[actionButton("Delete","btn-red",()=>deleteRecord("contacts",x.id))]));
+}
+async function deleteRecord(key,id){
+ if(!confirm("Are you sure you want to delete this record?"))return;
+ data[key]=data[key].filter(x=>x.id!==id);await saveData();renderAll();
+}
+function renderBills(){
+ const sales=filtered(data.sales),purchases=filtered(data.purchases);
+ $("billSalesVat").textContent=money(sum(sales,x=>x.vat));
+ $("billPurchaseVat").textContent=money(sum(purchases,x=>x.vat));
+ $("billCount").textContent=sales.length;$("purchaseBillCount").textContent=purchases.length;
+ const type=$("billFilter").value;
+ let arr=[...sales.map(x=>({...x,kind:"Sales",total:totalSale(x)})),...purchases.map(x=>({...x,kind:"Purchase",total:totalPurchase(x)}))];
+ if(type!=="all")arr=arr.filter(x=>x.billType===type);
+ $("billList").innerHTML="";
+ if(!arr.length){emptyRow("billList",8);return;}
+ arr.sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("billList",[safe(x.date),safe(x.invoice||"—"),safe(x.partyName||"—"),safe(businessName(x.businessId)),safe(x.billType)+" / "+x.kind,money(x.subtotal),money(x.vat),money(x.total)]));
+}
+$("billFilter").onchange=renderBills;
+function reportArrays(){
+ const bid=$("reportBusiness").value;
+ const from=$("reportFrom").value,to=$("reportTo").value;
+ const filt=arr=>arr.filter(x=>(bid==="all"||x.businessId===bid)&&(!from||x.date>=from)&&(!to||x.date<=to));
+ return {sales:filt(data.sales),purchases:filt(data.purchases),expenses:filt(data.expenses)};
+}
+function renderReports(){
+ const a=reportArrays(),s=sum(a.sales,totalSale),p=sum(a.purchases,totalPurchase),e=sum(a.expenses,x=>x.amount),profit=s-p-e;
+ $("rSales").textContent=money(s);$("rPurchases").textContent=money(p);$("rExpenses").textContent=money(e);$("rProfit").textContent=money(profit);$("rProfit").className=profit>=0?"green":"red";
+ $("plStatement").innerHTML=`
+  <div class="amount-line"><span>Sales Revenue</span><b>${money(s)}</b></div>
+  <div class="amount-line"><span>Less: Purchase Costs</span><b>${money(p)}</b></div>
+  <div class="amount-line"><span>Gross Profit / (Loss)</span><b>${money(s-p)}</b></div>
+  <div class="amount-line"><span>Less: Operating Expenses</span><b>${money(e)}</b></div>
+  <div class="amount-line total"><span>Net Profit / (Loss)</span><b class="${profit>=0?"green":"red"}">${money(profit)}</b></div>`;
+}
+function renderBalance(){
+ const make=(arr,id)=>{const el=$(id);el.innerHTML="";if(!arr.length){el.innerHTML='<p class="muted" style="font-size:11px">No entries yet.</p>';return;}arr.forEach(x=>{const d=document.createElement("div");d.className="amount-line";d.innerHTML=`<span>${safe(x.name)}</span><b>${money(x.amount)}</b>`;d.appendChild(actionButton("×","btn-red",()=>deleteRecord(id==="assetList"?"assets":"liabilities",x.id)));el.appendChild(d);});};
+ make(data.assets,"assetList");make(data.liabilities,"liabilityList");
+ const assets=sum(data.assets,x=>x.amount),liabilities=sum(data.liabilities,x=>x.amount),difference=assets-liabilities;
+ $("balanceSummary").innerHTML=`<div class="amount-line"><span>Total Assets</span><b>${money(assets)}</b></div><div class="amount-line"><span>Total Liabilities & Capital</span><b>${money(liabilities)}</b></div><div class="amount-line total"><span>Difference (Assets − Liabilities)</span><b class="${Math.abs(difference)<.01?"green":"red"}">${money(difference)}</b></div>`;
+}
+$("assetForm").onsubmit=async e=>{e.preventDefault();data.assets.push({id:uid(),name:$("assetName").value.trim(),amount:Number($("assetAmount").value)});await saveData();e.target.reset();renderBalance();};
+$("liabilityForm").onsubmit=async e=>{e.preventDefault();data.liabilities.push({id:uid(),name:$("liabilityName").value.trim(),amount:Number($("liabilityAmount").value)});await saveData();e.target.reset();renderBalance();};
+$("personalForm").onsubmit=async e=>{
+ e.preventDefault();data.personal.push({id:uid(),type:$("pType").value,category:$("pCategory").value.trim(),description:$("pDescription").value.trim(),amount:Number($("pAmount").value),date:$("pDate").value});
+ await saveData();e.target.reset();$("pDate").value=today();renderPersonal();alert("Personal record saved.");
+};
+function renderPersonal(){
+ const inc=sum(data.personal.filter(x=>x.type==="income"),x=>x.amount),exp=sum(data.personal.filter(x=>x.type==="expense"),x=>x.amount);
+ $("personalIncome").textContent=money(inc);$("personalExpense").textContent=money(exp);$("personalBalance").textContent=money(inc-exp);$("personalCount").textContent=data.personal.length;
+ $("personalList").innerHTML="";
+ if(!data.personal.length){emptyRow("personalList",6);return;}
+ [...data.personal].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("personalList",[safe(x.date),safe(x.type),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("personal",x.id))]));
+}
+function renderLegacy(){
+ $("legacyList").innerHTML="";
+ if(!data.transactions.length){emptyRow("legacyList",7);return;}
+ [...data.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{
+  addRow("legacyList",[safe(x.date||""),safe(x.description||""),safe(x.category||"Uncategorized"),safe(x.accountType||"personal"),safe(x.type||""),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("transactions",x.id))]);
+ });
+}
+$("reportBusiness").onchange=renderReports;$("reportFrom").onchange=renderReports;$("reportTo").onchange=renderReports;
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="my-finance-ai-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);
+}
+window.downloadBackup=downloadBackup;
+["sDate","buyDate","eDate","pDate"].forEach(id=>$(id).value=today());
+
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  currentUser=user;await loadData(user);
+  accountMode=localStorage.getItem("myFinanceAccountMode_"+user.uid)||"both";
+  showAccountChoice();
+ }else{
+  currentUser=null;data={transactions:[],businesses:[],sales:[],purchases:[],expenses:[],contacts:[],assets:[],liabilities:[],personal:[],products:[]};showLogin();
+ }
+});
+</script>
+</body>
+</html>
