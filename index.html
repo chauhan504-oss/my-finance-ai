@@ -511,6 +511,58 @@ async function logout() {
 document.getElementById("logoutBtn").addEventListener("click", logout);
 document.getElementById("accountLogout").addEventListener("click", logout);
 
+
+// INCOME AND EXPENSE CATEGORIES
+
+const incomeCategories = [
+  "Salary",
+  "Bonus",
+  "Business Income",
+  "Interest",
+  "Commission",
+  "Rental Income",
+  "Other Income"
+];
+
+const expenseCategories = [
+  "Food",
+  "Clothes",
+  "Transport",
+  "Rent",
+  "Electricity",
+  "Health",
+  "Education",
+  "Shopping",
+  "Entertainment",
+  "Travel",
+  "Other Expenses"
+];
+
+const typeSelect = document.getElementById("type");
+const categorySelect = document.getElementById("category");
+
+function updateCategories() {
+  const selectedType = typeSelect.value;
+
+  const categories = selectedType === "income"
+    ? incomeCategories
+    : expenseCategories;
+
+  categorySelect.innerHTML =
+    '<option value="">Select Category</option>';
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categorySelect.appendChild(option);
+  });
+}
+
+typeSelect.addEventListener("change", updateCategories);
+
+updateCategories();
+
 // Add transaction
 const form = document.getElementById("transactionForm");
 
