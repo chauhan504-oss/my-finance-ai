@@ -4,223 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MY FINANCE AI</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f3f5f9;color:#202b40}
-button{padding:13px 20px;background:#17243a;color:white;border:0;border-radius:7px;cursor:pointer;font-size:14px}
+button{padding:12px 18px;background:#17243a;color:#fff;border:0;border-radius:7px;cursor:pointer;font-size:14px}
 button:hover{background:#293c59}
-input,select{width:100%;padding:13px;border:1px solid #dce1e9;border-radius:7px;background:white;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #dce1e9;border-radius:7px;background:#fff;font-size:14px;color:#202b40}
 .login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#17243a,#304b70)}
-.login-card{background:white;padding:35px;border-radius:16px;width:100%;max-width:430px;text-align:center;box-shadow:0 10px 35px #0002}
+.login-card,.account-card{background:#fff;padding:32px;border-radius:16px;width:100%;max-width:460px;text-align:center;box-shadow:0 10px 35px #0002}
 .brand{color:#c39432;font-size:26px;font-weight:bold;margin-bottom:8px}
-.tagline{color:#7c8798;margin-bottom:28px;font-size:14px}
-.login-card h2{margin-bottom:20px}
-.login-btn{width:100%;margin:7px 0;background:white;color:#26364e;border:1px solid #dce1e9}
+.tagline{color:#7c8798;margin-bottom:26px;font-size:14px}
+.login-card h2{margin-bottom:18px}
+.login-btn{width:100%;margin:7px 0;background:#fff;color:#26364e;border:1px solid #dce1e9}
 .login-btn:hover{background:#f3f5f9}
 .login-card input{margin:7px 0}
 .login-note{font-size:12px;color:#8993a3;margin-top:15px}
-.error{color:#d94343;font-size:13px;margin:10px 0}
+.error{color:#d94343;font-size:13px;margin:10px 0;overflow-wrap:anywhere}
 #otpArea{display:none}
 #accountPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:#f3f5f9}
-.account-card{background:white;padding:35px;border-radius:16px;width:100%;max-width:520px;text-align:center}
 .account-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
-.account-option{background:#f5f7fa;color:#17243a;border:1px solid #dce1e9;padding:22px 10px}
+.account-option{background:#f5f7fa;color:#17243a;border:1px solid #dce1e9;padding:20px 9px}
 .account-option strong{display:block;margin-bottom:8px}
 .account-option span{font-size:12px;color:#718096}
 #appPage{display:none}
-.sidebar{width:245px;height:100vh;position:fixed;background:#17243a;color:white;padding:28px 18px}
+.sidebar{width:245px;height:100vh;position:fixed;background:#17243a;color:#fff;padding:28px 18px;overflow-y:auto}
 .logo{color:#e5b957;font-size:21px;font-weight:bold;margin-bottom:35px}
-.sidebar a{display:block;padding:14px;margin-bottom:8px;color:#cbd3df;text-decoration:none;border-radius:8px}
+.sidebar a{display:block;padding:13px;margin-bottom:8px;color:#cbd3df;text-decoration:none;border-radius:8px}
 .sidebar a.active,.sidebar a:hover{background:#293c59;color:#e5b957}
-.main{margin-left:245px;padding:30px}
-.header{margin-bottom:30px}
+.main{margin-left:245px;padding:28px;max-width:1600px}
+.top-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.small-btn{padding:9px 13px;font-size:12px}
+.header{margin-bottom:26px}
 .header h1{font-size:28px}
 .header p{color:#7c8798;margin-top:8px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card,.section{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 12px #00000008}
-.card p{color:#7c8798;margin-bottom:15px}
-.card h2{font-size:25px}
+.card,.section{background:#fff;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000008}
+.card p{color:#7c8798;margin-bottom:14px}
+.card h2{font-size:24px;overflow-wrap:anywhere}
 .income{color:#159b70}.expense{color:#e45b5b}
-.section{margin-top:25px}
-.section h2{margin-bottom:20px}
-form{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.section{margin-top:24px}
+.section h2{margin-bottom:18px;font-size:21px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
 .submit-btn{background:#159b70}
 .submit-btn:hover{background:#117b59}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{padding:15px 10px;text-align:left;border-bottom:1px solid #edf0f4}
-th{color:#7c8798}
-.delete-btn{background:#e45b5b;padding:8px 12px}
+.cancel-btn{background:#7c8798}
 .table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{color:#7c8798;white-space:nowrap}
+.delete-btn{background:#e45b5b;padding:8px 11px;margin:2px}
+.edit-btn{background:#c39432;padding:8px 11px;margin:2px}
 .empty{color:#8993a3;text-align:center;padding:25px}
-.top-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
-.small-btn{padding:9px 13px;font-size:12px}
-@media(max-width:800px){
-.sidebar{position:relative;width:100%;height:auto}
-.sidebar a{display:inline-block;padding:9px}
-.main{margin-left:0;padding:18px}
-.cards{grid-template-columns:1fr}
-form{grid-template-columns:1fr}
-.account-options{grid-template-columns:1fr}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.report-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0f4}
+.muted{color:#7c8798}
+#formTitle{margin-bottom:18px}
+@media(max-width:850px){
+ .sidebar{position:relative;width:100%;height:auto;padding:18px}
+ .logo{margin-bottom:14px}
+ .sidebar a{display:inline-block;padding:9px;margin:3px}
+ .main{margin-left:0;padding:17px}
+ .cards{grid-template-columns:1fr}
+ .account-options{grid-template-columns:1fr}
+ .filters,.report-grid{grid-template-columns:1fr}
 }
+@media(max-width:560px){form{grid-template-columns:1fr}.header h1{font-size:24px}.top-actions{justify-content:flex-start}}
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN PAGE -->
+<!-- LOGIN -->
 <div class="login-page" id="loginPage">
   <div class="login-card">
     <div class="brand">✦ MY FINANCE AI</div>
     <p class="tagline">Your Money. Your Intelligence.</p>
     <h2>Welcome Back!</h2>
-    <p style="color:#7c8798;font-size:14px;margin-bottom:15px">Login to manage your finances</p>
-
+    <p class="muted" style="font-size:14px;margin-bottom:15px">Login to manage your finances</p>
     <button class="login-btn" id="googleBtn">🌐 Continue with Google</button>
-
     <div style="margin:15px 0;color:#8993a3;font-size:13px">OR LOGIN WITH PHONE</div>
-
     <div id="phoneArea">
-      <input type="tel" id="phoneNumber" placeholder="+977 98XXXXXXXX">
+      <input type="tel" id="phoneNumber" placeholder="+97798XXXXXXXX">
       <button id="sendOtpBtn" style="width:100%;margin-top:8px">Send OTP</button>
     </div>
-
     <div id="otpArea">
       <input type="text" id="otpCode" placeholder="Enter 6-digit OTP">
       <button id="verifyOtpBtn" style="width:100%;margin-top:8px">Verify OTP</button>
     </div>
-
     <div id="recaptcha-container" style="margin-top:12px"></div>
     <p class="error" id="loginError"></p>
     <p class="login-note">Secure Login • Your Finance, Your Control</p>
   </div>
 </div>
 
-<!-- ACCOUNT SELECTION -->
+<!-- ACCOUNT MODE -->
 <div id="accountPage">
   <div class="account-card">
     <div class="brand">✦ MY FINANCE AI</div>
     <h2 style="margin:15px 0">Choose Your Account</h2>
-    <p id="welcomeUser" style="color:#7c8798"></p>
-
+    <p id="welcomeUser" class="muted"></p>
     <div class="account-options">
-      <button class="account-option" data-mode="personal">
-        <strong>👤 Personal</strong>
-        <span>Personal income & expenses</span>
-      </button>
-      <button class="account-option" data-mode="business">
-        <strong>🏢 Business</strong>
-        <span>Business accounting</span>
-      </button>
-      <button class="account-option" data-mode="both">
-        <strong>📊 Both</strong>
-        <span>Manage both accounts</span>
-      </button>
+      <button class="account-option" data-mode="personal"><strong>👤 Personal</strong><span>Personal income & expenses</span></button>
+      <button class="account-option" data-mode="business"><strong>🏢 Business</strong><span>Business accounting</span></button>
+      <button class="account-option" data-mode="both"><strong>📊 Both</strong><span>Manage both accounts</span></button>
     </div>
     <button id="accountLogout" style="margin-top:25px;background:#e45b5b">Logout</button>
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- APP -->
 <div id="appPage">
-<aside class="sidebar">
-  <div class="logo">✦ MY FINANCE AI</div>
-  <a href="#" class="active">▦ Dashboard</a>
-  <a href="#entry">↗ Income / Expense</a>
-  <a href="#transactions">⇄ Transactions</a>
-  <a href="#reports">▤ Reports</a>
-  <a href="#assistant">✦ AI Assistant</a>
-</aside>
+  <aside class="sidebar">
+    <div class="logo">✦ MY FINANCE AI</div>
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+    <a href="#entry">↗ Income / Expense</a>
+    <a href="#transactions">⇄ Transactions</a>
+    <a href="#reports">▤ Reports</a>
+    <a href="#assistant">✦ AI Assistant</a>
+  </aside>
 
-<main class="main">
-  <div class="top-actions">
-    <span id="userLabel" style="color:#718096;font-size:13px"></span>
-    <button class="small-btn" id="switchAccountBtn">Switch Account</button>
-    <button class="small-btn" id="logoutBtn" style="background:#e45b5b">Logout</button>
-  </div>
-
-  <div class="header">
-    <h1 id="dashboardTitle">Dashboard</h1>
-    <p>Welcome to your financial workspace.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card"><p>Total Balance</p><h2 id="balance">Rs. 0.00</h2></div>
-    <div class="card"><p>Total Income</p><h2 class="income" id="totalIncome">Rs. 0.00</h2></div>
-    <div class="card"><p>Total Expenses</p><h2 class="expense" id="totalExpense">Rs. 0.00</h2></div>
-  </div>
-
-  <div class="section" id="entry">
-    <h2>Add New Transaction</h2>
-    <form id="transactionForm">
-     <select id="type" required>
-  <option value="income">Income</option>
-  <option value="expense">Expense</option>
-</select>
-
-<select id="category" required>
-  <option value="">Select Category</option>
-</select>
-      <select id="accountType" required>
-        <option value="personal">Personal</option>
-        <option value="business">Business</option>
-      </select>
-      <input type="text" id="description" placeholder="Description" required>
-      <input type="number" id="amount" placeholder="Amount (NPR)" min="0.01" step="0.01" required>
-      <input type="date" id="date" required>
-      <button class="submit-btn" type="submit">+ Add Transaction</button>
-    </form>
-  </div>
-
-  <div class="section" id="transactions">
-    <h2>Recent Transactions</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Description</th><th>Date</th><th>Account</th>
-          <th>Type</th><th>Amount</th><th>Action</th>
-        </tr></thead>
-        <tbody id="transactionList"></tbody>
-      </table>
+  <main class="main">
+    <div class="top-actions">
+      <span id="userLabel" class="muted" style="font-size:13px"></span>
+      <button class="small-btn" id="switchAccountBtn">Switch Account</button>
+      <button class="small-btn" id="logoutBtn" style="background:#e45b5b">Logout</button>
     </div>
-  </div>
 
-  <div class="section" id="reports">
-    <h2>Financial Summary</h2>
-    <p id="summary">No transactions recorded yet.</p>
-  </div>
+    <div class="header" id="dashboard">
+      <h1 id="dashboardTitle">Dashboard</h1>
+      <p>Welcome to your financial workspace.</p>
+    </div>
 
-  <div class="section" id="assistant">
-    <h2>✦ AI Financial Assistant</h2>
-    <p>Your intelligent financial assistant is coming soon!</p>
-  </div>
-</main>
+    <div class="cards">
+      <div class="card"><p>Total Balance</p><h2 id="balance">Rs. 0.00</h2></div>
+      <div class="card"><p>Total Income</p><h2 class="income" id="totalIncome">Rs. 0.00</h2></div>
+      <div class="card"><p>Total Expenses</p><h2 class="expense" id="totalExpense">Rs. 0.00</h2></div>
+    </div>
+
+    <div class="section" id="entry">
+      <h2 id="formTitle">Add New Transaction</h2>
+      <form id="transactionForm">
+        <select id="type" required>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <select id="category" required><option value="">Select Category</option></select>
+        <select id="accountType" required>
+          <option value="personal">Personal</option>
+          <option value="business">Business</option>
+        </select>
+        <input type="text" id="description" placeholder="Description" required>
+        <input type="number" id="amount" placeholder="Amount (NPR)" min="0.01" step="0.01" required>
+        <input type="date" id="date" required>
+        <div class="form-actions">
+          <button class="submit-btn" type="submit" id="saveTransactionBtn">+ Add Transaction</button>
+          <button type="button" class="cancel-btn" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="section" id="transactions">
+      <h2>Transactions</h2>
+      <div class="filters">
+        <select id="filterType">
+          <option value="all">All Types</option><option value="income">Income</option><option value="expense">Expense</option>
+        </select>
+        <select id="filterCategory"><option value="all">All Categories</option></select>
+        <input type="month" id="filterMonth" aria-label="Filter by month">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Description</th><th>Category</th><th>Date</th><th>Account</th><th>Type</th><th>Amount</th><th>Action</th>
+          </tr></thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section" id="reports">
+      <h2>Financial Reports</h2>
+      <p class="muted" id="reportPeriod" style="margin-bottom:14px">Summary of your visible transactions</p>
+      <div class="report-grid">
+        <div>
+          <h3 style="font-size:16px;margin-bottom:8px">Income by Category</h3>
+          <div id="incomeReport"></div>
+        </div>
+        <div>
+          <h3 style="font-size:16px;margin-bottom:8px">Expenses by Category</h3>
+          <div id="expenseReport"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="assistant">
+      <h2>✦ AI Financial Assistant</h2>
+      <p>Your intelligent financial assistant is coming soon!</p>
+    </div>
+  </main>
 </div>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
-  onAuthStateChanged,
-  signOut
+  getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier,
+  signInWithPhoneNumber, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  getDoc,
-  setDoc,
-  deleteDoc,
-  doc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, getDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBX7swfFd80YGAiWeNey99u3-xTQdmtL0A",
@@ -231,8 +222,6 @@ const firebaseConfig = {
   appId: "1:39524936687:web:ba32913f73759b18ac641a",
   measurementId: "G-XRKKEGQFTF"
 };
-
-
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -249,383 +238,325 @@ let recaptchaVerifier = null;
 let currentUser = null;
 let transactions = [];
 let accountMode = "both";
+let editingTransactionId = null;
 
-function showError(message) {
-  loginError.textContent = message;
+const incomeCategories = ["Salary","Bonus","Business Income","Interest","Commission","Rental Income","Other Income"];
+const expenseCategories = ["Food","Clothes","Transport","Rent","Electricity","Health","Education","Shopping","Entertainment","Travel","Other Expenses"];
+
+const $ = id => document.getElementById(id);
+const money = amount => "Rs. " + Number(amount || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function showError(message){ loginError.textContent = message; }
+function showLogin(){
+  loginPage.style.display="flex"; accountPage.style.display="none"; appPage.style.display="none";
 }
-
-function showLogin() {
-  loginPage.style.display = "flex";
-  accountPage.style.display = "none";
-  appPage.style.display = "none";
+function showAccountChoice(){
+  loginPage.style.display="none"; accountPage.style.display="flex"; appPage.style.display="none";
+  $("welcomeUser").textContent=currentUser?.displayName || currentUser?.email || currentUser?.phoneNumber || "";
 }
-
-function showAccountChoice() {
-  loginPage.style.display = "none";
-  accountPage.style.display = "flex";
-  appPage.style.display = "none";
-  document.getElementById("welcomeUser").textContent =
-    currentUser.displayName || currentUser.email || currentUser.phoneNumber || "";
-}
-
-function showApp() {
-  loginPage.style.display = "none";
-  accountPage.style.display = "none";
-  appPage.style.display = "block";
-  document.getElementById("userLabel").textContent =
-    currentUser.email || currentUser.phoneNumber || "Logged in";
-  document.getElementById("dashboardTitle").textContent =
-    accountMode === "both" ? "Combined Dashboard" :
-    accountMode === "personal" ? "Personal Dashboard" : "Business Dashboard";
-
-  const accountSelect = document.getElementById("accountType");
-  if (accountMode === "both") {
-    accountSelect.disabled = false;
-  } else {
-    accountSelect.value = accountMode;
-    accountSelect.disabled = true;
-  }
+function showApp(){
+  loginPage.style.display="none"; accountPage.style.display="none"; appPage.style.display="block";
+  $("userLabel").textContent=currentUser?.email || currentUser?.phoneNumber || "Logged in";
+  $("dashboardTitle").textContent=accountMode==="both"?"Combined Dashboard":accountMode==="personal"?"Personal Dashboard":"Business Dashboard";
+  const accountSelect=$("accountType");
+  accountSelect.disabled=accountMode!=="both";
+  if(accountMode!=="both") accountSelect.value=accountMode;
   updateDashboard();
 }
 
-// Google Login
-document.getElementById("googleBtn").addEventListener("click", async () => {
+$("googleBtn").addEventListener("click",async()=>{
   showError("");
-  try {
-    await signInWithPopup(auth, googleProvider);
-  } catch (error) {
-    showError(error.message);
-  }
+  try{await signInWithPopup(auth,googleProvider);}
+  catch(error){showError(error.message);}
 });
 
-// Phone Login
-document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+$("sendOtpBtn").addEventListener("click",async()=>{
   showError("");
-  const phone = document.getElementById("phoneNumber").value.trim();
-
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    showError("Enter phone number with country code, e.g. +97798XXXXXXXX");
-    return;
+  const phone=$("phoneNumber").value.trim();
+  if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+    showError("Enter phone number with country code, e.g. +97798XXXXXXXX");return;
   }
-
-  try {
-    if (!recaptchaVerifier) {
-      recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-        size: "normal"
-      });
-    }
-
-    confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-    document.getElementById("otpArea").style.display = "block";
+  try{
+    if(!recaptchaVerifier) recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+    confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+    $("otpArea").style.display="block";
     showError("OTP sent. Please check your phone.");
-  } catch (error) {
+  }catch(error){
     showError(error.message);
-    if (recaptchaVerifier) {
-      recaptchaVerifier.clear();
-      recaptchaVerifier = null;
-    }
+    if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null;}
   }
 });
 
-document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
+$("verifyOtpBtn").addEventListener("click",async()=>{
   showError("");
-  const code = document.getElementById("otpCode").value.trim();
-
-  if (!confirmationResult || !code) {
-    showError("Enter the OTP sent to your phone.");
-    return;
-  }
-
-  try {
-    await confirmationResult.confirm(code);
-  } catch (error) {
-    showError("OTP verification failed. Please check the code and try again.");
-  }
+  const code=$("otpCode").value.trim();
+  if(!confirmationResult || !code){showError("Enter the OTP sent to your phone.");return;}
+  try{await confirmationResult.confirm(code);}
+  catch(error){showError("OTP verification failed. Please check the code and try again.");}
 });
 
-
-// Load each user's transactions from Firestore
-async function loadUserData(user) {
-  const userKey = "myFinanceTransactions_" + user.uid;
-
-  try {
-    const transactionRef = doc(
-      db, "users", user.uid, "finance", "transactions"
-    );
-
-    const snapshot = await getDoc(transactionRef);
-
-    if (snapshot.exists()) {
-      transactions = snapshot.data().transactions || [];
-    } else {
-      const saved = localStorage.getItem(userKey);
-
-      if (saved !== null) {
-        transactions = JSON.parse(saved);
-      } else {
-        const oldData = localStorage.getItem("myFinanceTransactions");
-        const migratedTo = localStorage.getItem("myFinanceMigratedToUid");
-
-        if (oldData && !migratedTo) {
-          transactions = JSON.parse(oldData);
-          localStorage.setItem("myFinanceMigratedToUid", user.uid);
-        } else {
-          transactions = [];
-        }
+async function loadUserData(user){
+  const userKey="myFinanceTransactions_"+user.uid;
+  try{
+    const ref=doc(db,"users",user.uid,"finance","transactions");
+    const snapshot=await getDoc(ref);
+    if(snapshot.exists()){
+      transactions=snapshot.data().transactions || [];
+    }else{
+      const saved=localStorage.getItem(userKey);
+      if(saved!==null){
+        transactions=JSON.parse(saved);
+      }else{
+        const oldData=localStorage.getItem("myFinanceTransactions");
+        const migratedTo=localStorage.getItem("myFinanceMigratedToUid");
+        if(oldData && !migratedTo){
+          transactions=JSON.parse(oldData);
+          localStorage.setItem("myFinanceMigratedToUid",user.uid);
+        }else transactions=[];
       }
-
       await saveData();
     }
-
-    localStorage.setItem(userKey, JSON.stringify(transactions));
-
-  } catch (error) {
-    console.error("Firestore Load Error:", error);
-
-    const saved = localStorage.getItem(userKey);
-    transactions = saved ? JSON.parse(saved) : [];
-
-    alert("Cloud Load Error: " + error.message);
+    localStorage.setItem(userKey,JSON.stringify(transactions));
+  }catch(error){
+    console.error("Firestore Load Error:",error);
+    const saved=localStorage.getItem(userKey);
+    transactions=saved?JSON.parse(saved):[];
+    alert("Cloud Load Error: "+error.message);
   }
 }
 
-
-// Save transactions in LocalStorage and Firestore
-async function saveData() {
-  if (!currentUser) return;
-
-  const userKey = "myFinanceTransactions_" + currentUser.uid;
-
-  localStorage.setItem(
-    userKey,
-    JSON.stringify(transactions)
-  );
-
-  try {
-    await setDoc(
-      doc(db, "users", currentUser.uid, "finance", "transactions"),
-      {
-        transactions: transactions,
-        updatedAt: new Date().toISOString()
-      }
-    );
-
+async function saveData(){
+  if(!currentUser)return;
+  const userKey="myFinanceTransactions_"+currentUser.uid;
+  localStorage.setItem(userKey,JSON.stringify(transactions));
+  try{
+    await setDoc(doc(db,"users",currentUser.uid,"finance","transactions"),{
+      transactions,
+      updatedAt:new Date().toISOString()
+    });
     console.log("Data saved to Firestore successfully");
-
-  } catch (error) {
-    console.error("Firestore Save Error:", error);
-    alert("Cloud Save Error: " + error.message);
+  }catch(error){
+    console.error("Firestore Save Error:",error);
+    alert("Cloud Save Error: "+error.message);
   }
 }
 
-
-const money = amount => "Rs. " + amount.toLocaleString("en-IN", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
-
-function visibleTransactions() {
-  if (accountMode === "both") return transactions;
-  return transactions.filter(item => item.accountType === accountMode);
+function visibleTransactions(){
+  if(accountMode==="both")return transactions;
+  return transactions.filter(item=>item.accountType===accountMode);
 }
 
-function updateDashboard() {
-  const visible = visibleTransactions();
-  let income = 0;
-  let expense = 0;
-
-  visible.forEach(item => {
-    if (item.type === "income") income += item.amount;
-    else expense += item.amount;
+function updateCategoryOptions(){
+  const type=$("type").value;
+  const categories=type==="income"?incomeCategories:expenseCategories;
+  $("category").innerHTML='<option value="">Select Category</option>';
+  categories.forEach(category=>{
+    const option=document.createElement("option");
+    option.value=category;option.textContent=category;$("category").appendChild(option);
   });
+}
+$("type").addEventListener("change",updateCategoryOptions);
+updateCategoryOptions();
 
-  document.getElementById("balance").textContent = money(income - expense);
-  document.getElementById("totalIncome").textContent = money(income);
-  document.getElementById("totalExpense").textContent = money(expense);
+function updateFilterCategories(){
+  const all=[...new Set([...incomeCategories,...expenseCategories,...transactions.map(t=>t.category).filter(Boolean)])].sort();
+  $("filterCategory").innerHTML='<option value="all">All Categories</option>';
+  all.forEach(category=>{
+    const option=document.createElement("option");option.value=category;option.textContent=category;$("filterCategory").appendChild(option);
+  });
+}
 
-  document.getElementById("summary").textContent =
-    "You have " + visible.length + " transactions. Net balance: " + money(income - expense);
+function getFilteredTransactions(){
+  let items=visibleTransactions();
+  const type=$("filterType").value;
+  const category=$("filterCategory").value;
+  const month=$("filterMonth").value;
+  if(type!=="all")items=items.filter(item=>item.type===type);
+  if(category!=="all")items=items.filter(item=>(item.category||"Uncategorized")===category);
+  if(month)items=items.filter(item=>(item.date||"").startsWith(month));
+  return items;
+}
 
-  const list = document.getElementById("transactionList");
-  list.innerHTML = "";
+function renderCategoryReport(containerId,items,type){
+  const totals={};
+  items.filter(item=>item.type===type).forEach(item=>{
+    const category=item.category||"Uncategorized";
+    totals[category]=(totals[category]||0)+Number(item.amount||0);
+  });
+  const container=$(containerId);
+  const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  if(!entries.length){container.innerHTML='<p class="muted" style="padding:10px 0">No records yet.</p>';return;}
+  container.innerHTML="";
+  entries.forEach(([category,total])=>{
+    const line=document.createElement("div");line.className="report-item";
+    const name=document.createElement("span");name.textContent=category;
+    const value=document.createElement("strong");value.textContent=money(total);
+    line.append(name,value);container.appendChild(line);
+  });
+}
 
-  if (visible.length === 0) {
-    list.innerHTML = '<tr><td colspan="6" class="empty">No transactions yet.</td></tr>';
-    return;
-  }
+function updateDashboard(){
+  const visible=visibleTransactions();
+  let income=0,expense=0;
+  visible.forEach(item=>{
+    const amount=Number(item.amount||0);
+    if(item.type==="income")income+=amount;else expense+=amount;
+  });
+  $("balance").textContent=money(income-expense);
+  $("totalIncome").textContent=money(income);
+  $("totalExpense").textContent=money(expense);
 
-  [...visible].reverse().forEach(item => {
-    const row = document.createElement("tr");
-    const values = [
-      item.description, item.date, item.accountType, item.type,
-      (item.type === "income" ? "+ " : "- ") + money(item.amount)
-    ];
-
-    values.forEach((value, index) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      if (index === 3) {
-        cell.style.color = item.type === "income" ? "#159b70" : "#e45b5b";
-      }
-      row.appendChild(cell);
+  const filtered=getFilteredTransactions();
+  const list=$("transactionList");list.innerHTML="";
+  if(!filtered.length){
+    list.innerHTML='<tr><td colspan="7" class="empty">No transactions found.</td></tr>';
+  }else{
+    [...filtered].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(item=>{
+      const row=document.createElement("tr");
+      const values=[
+        item.description||"",item.category||"Uncategorized",item.date||"",
+        item.accountType||"",item.type||"",((item.type==="income"?"+ ":"- ")+money(item.amount))
+      ];
+      values.forEach((value,index)=>{
+        const cell=document.createElement("td");cell.textContent=value;
+        if(index===4)cell.style.color=item.type==="income"?"#159b70":"#e45b5b";
+        row.appendChild(cell);
+      });
+      const action=document.createElement("td");
+      const editButton=document.createElement("button");
+      editButton.textContent="Edit";editButton.className="edit-btn";
+      editButton.addEventListener("click",()=>startEdit(item.id));
+      const deleteButton=document.createElement("button");
+      deleteButton.textContent="Delete";deleteButton.className="delete-btn";
+      deleteButton.addEventListener("click",async()=>{
+        if(confirm("Delete this transaction?")){
+          transactions=transactions.filter(t=>t.id!==item.id);
+          if(editingTransactionId===item.id)resetForm();
+          await saveData();updateDashboard();
+        }
+      });
+      action.append(editButton,deleteButton);row.appendChild(action);list.appendChild(row);
     });
-
-    const action = document.createElement("td");
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-    deleteButton.className = "delete-btn";
-
-    deleteButton.addEventListener("click", () => {
-      if (confirm("Delete this transaction?")) {
-        transactions = transactions.filter(t => t.id !== item.id);
-        saveData();
-        updateDashboard();
-      }
-    });
-
-    action.appendChild(deleteButton);
-    row.appendChild(action);
-    list.appendChild(row);
-  });
-}
-
-// Choose Personal, Business or Both
-document.querySelectorAll(".account-option").forEach(button => {
-  button.addEventListener("click", () => {
-    accountMode = button.dataset.mode;
-    localStorage.setItem("myFinanceAccountMode_" + currentUser.uid, accountMode);
-    showApp();
-  });
-});
-
-document.getElementById("switchAccountBtn").addEventListener("click", showAccountChoice);
-
-async function logout() {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    alert(error.message);
   }
+
+  $("reportPeriod").textContent=$("filterMonth").value
+    ? "Category report for "+$("filterMonth").value
+    : "Category report for all visible transactions";
+  renderCategoryReport("incomeReport",visible,$("filterType").value==="expense"?"none":"income");
+  renderCategoryReport("expenseReport",visible,$("filterType").value==="income"?"none":"expense");
 }
 
-document.getElementById("logoutBtn").addEventListener("click", logout);
-document.getElementById("accountLogout").addEventListener("click", logout);
-
-
-// INCOME AND EXPENSE CATEGORIES
-
-const incomeCategories = [
-  "Salary",
-  "Bonus",
-  "Business Income",
-  "Interest",
-  "Commission",
-  "Rental Income",
-  "Other Income"
-];
-
-const expenseCategories = [
-  "Food",
-  "Clothes",
-  "Transport",
-  "Rent",
-  "Electricity",
-  "Health",
-  "Education",
-  "Shopping",
-  "Entertainment",
-  "Travel",
-  "Other Expenses"
-];
-
-const typeSelect = document.getElementById("type");
-const categorySelect = document.getElementById("category");
-
-function updateCategories() {
-  const selectedType = typeSelect.value;
-
-  const categories = selectedType === "income"
-    ? incomeCategories
-    : expenseCategories;
-
-  categorySelect.innerHTML =
-    '<option value="">Select Category</option>';
-
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.appendChild(option);
-  });
+function refreshReports(){
+  let items=visibleTransactions();
+  const month=$("filterMonth").value;
+  if(month)items=items.filter(item=>(item.date||"").startsWith(month));
+  $("reportPeriod").textContent=month?"Category report for "+month:"Category report for all visible transactions";
+  renderCategoryReport("incomeReport",items,"income");
+  renderCategoryReport("expenseReport",items,"expense");
 }
 
-typeSelect.addEventListener("change", updateCategories);
+function startEdit(id){
+  const item=transactions.find(t=>t.id===id);
+  if(!item)return;
+  editingTransactionId=id;
+  $("type").value=item.type||"expense";
+  updateCategoryOptions();
+  $("category").value=item.category||"";
+  $("accountType").value=item.accountType||"personal";
+  $("description").value=item.description||"";
+  $("amount").value=item.amount||"";
+  $("date").value=item.date||"";
+  $("formTitle").textContent="Edit Transaction";
+  $("saveTransactionBtn").textContent="Update Transaction";
+  $("cancelEditBtn").style.display="inline-block";
+  $("entry").scrollIntoView({behavior:"smooth"});
+}
 
-updateCategories();
+function resetForm(){
+  editingTransactionId=null;
+  $("transactionForm").reset();
+  updateCategoryOptions();
+  $("date").value=new Date().toLocaleDateString("en-CA");
+  if(accountMode!=="both")$("accountType").value=accountMode;
+  $("formTitle").textContent="Add New Transaction";
+  $("saveTransactionBtn").textContent="+ Add Transaction";
+  $("cancelEditBtn").style.display="none";
+}
 
-// Add transaction
-const form = document.getElementById("transactionForm");
-
-form.addEventListener("submit", event => {
+$("transactionForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  const amount=Number($("amount").value);
+  const description=$("description").value.trim();
+  const date=$("date").value;
+  const category=$("category").value;
+  if(!Number.isFinite(amount)||amount<=0){alert("Please enter a valid amount.");return;}
+  if(!description||!date||!category){alert("Please complete all fields.");return;}
 
-  const amount = Number(document.getElementById("amount").value);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    alert("Please enter a valid amount.");
-    return;
+  if(editingTransactionId){
+    const index=transactions.findIndex(t=>t.id===editingTransactionId);
+    if(index===-1){alert("Transaction not found.");resetForm();return;}
+    transactions[index]={
+      ...transactions[index],
+      type:$("type").value,
+      category,
+      accountType:$("accountType").value,
+      description,
+      amount,
+      date
+    };
+  }else{
+    transactions.push({
+      id:Date.now().toString()+Math.random().toString(36).slice(2),
+      type:$("type").value,
+      category,
+      accountType:$("accountType").value,
+      description,
+      amount,
+      date
+    });
   }
-
-  const transaction = {
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
-    type: document.getElementById("type").value,
-    accountType: document.getElementById("accountType").value,
-    description: document.getElementById("description").value.trim(),
-    amount,
-    date: document.getElementById("date").value
-  };
-
-  if (!transaction.description || !transaction.date) {
-    alert("Please complete all fields.");
-    return;
-  }
-
-  transactions.push(transaction);
-  saveData();
+  await saveData();
+  resetForm();
+  updateFilterCategories();
   updateDashboard();
-  form.reset();
-
-  document.getElementById("date").value = new Date().toLocaleDateString("en-CA");
-
-  if (accountMode !== "both") {
-    document.getElementById("accountType").value = accountMode;
-  }
-
-  });
-
-document.getElementById("date").value = new Date().toLocaleDateString("en-CA");
-
-
-// Check login status
-onAuthStateChanged(auth, async user => {
-  if (user) {
-    currentUser = user;
-
-    // Wait until user data is loaded
-    await loadUserData(user);
-
-    accountMode = localStorage.getItem(
-      "myFinanceAccountMode_" + user.uid
-    ) || "both";
-
-    showAccountChoice();
-
-  } else {
-    currentUser = null;
-    transactions = [];
-    showLogin();
-    }
+  refreshReports();
 });
 
+$("cancelEditBtn").addEventListener("click",resetForm);
+["filterType","filterCategory","filterMonth"].forEach(id=>{
+  $(id).addEventListener("change",()=>{updateDashboard();refreshReports();});
+});
+
+document.querySelectorAll(".account-option").forEach(button=>{
+  button.addEventListener("click",()=>{
+    accountMode=button.dataset.mode;
+    localStorage.setItem("myFinanceAccountMode_"+currentUser.uid,accountMode);
+    showApp();
+    refreshReports();
+  });
+});
+$("switchAccountBtn").addEventListener("click",showAccountChoice);
+
+async function logout(){
+  try{await signOut(auth);}
+  catch(error){alert(error.message);}
+}
+$("logoutBtn").addEventListener("click",logout);
+$("accountLogout").addEventListener("click",logout);
+
+$("date").value=new Date().toLocaleDateString("en-CA");
+
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    currentUser=user;
+    await loadUserData(user);
+    accountMode=localStorage.getItem("myFinanceAccountMode_"+user.uid)||"both";
+    updateFilterCategories();
+    showAccountChoice();
+  }else{
+    currentUser=null;transactions=[];editingTransactionId=null;showLogin();
+  }
+});
 </script>
 </body>
 </html>
