@@ -3,903 +3,771 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY FINANCE AI</title>
+<title>MY FINANCE AI | Accounting & Business Management</title>
 
 <style>
+:root{
+ --navy:#17243a;--navy2:#22344f;--gold:#b58b49;
+ --bg:#f4f6fa;--white:#fff;--text:#263247;
+ --muted:#7d8798;--border:#e6eaf0;--green:#15945b;
+ --red:#d94b4b;--shadow:0 4px 18px rgba(23,36,58,.06);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
-header{background:#172033;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h2{color:#d5ad65}
-button{border:0;padding:10px 15px;border-radius:7px;cursor:pointer;font-weight:bold;background:#b58b49;color:white}
-button:hover{opacity:.88}
-input,select{padding:11px;border:1px solid #d6dbe4;border-radius:6px;width:100%;margin:6px 0 12px;background:white}
-label{font-size:13px;font-weight:bold}
-.container{max-width:1200px;margin:25px auto;padding:0 15px}
-.panel,.card{background:white;border-radius:10px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px #1720330d}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:20px}
-.card h3{font-size:14px;color:#687386;margin-bottom:12px}
-.card p{font-size:24px;font-weight:bold}
-.green{color:#15945b}.red{color:#d44949}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{background:#e6eaf0;color:#172033}
-.tabs button.active{background:#172033;color:white}
-.section{display:none}.section.active{display:block}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
-table{width:100%;border-collapse:collapse;margin-top:12px;min-width:650px}
-th,td{padding:11px;border-bottom:1px solid #e7eaf0;text-align:left;font-size:13px}
-th{background:#f2f4f8}
-.table-wrap{overflow-x:auto}
-.small{font-size:12px;color:#778092}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.danger{background:#d94b4b}
-.secondary{background:#566579}
-.login{max-width:420px;margin:65px auto;text-align:center}
-.login button{width:100%;margin:8px 0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
-h2{margin-bottom:15px}
-h3{margin-bottom:12px}
-hr{border:0;border-top:1px solid #eee;margin:15px 0}
-.notice{padding:12px;background:#fff6df;border-radius:7px;margin:12px 0;font-size:13px}
-@media(max-width:600px){header{padding:15px}.container{margin:15px auto}.panel{padding:14px}.card p{font-size:20px}}
-
-/* ===== MY FINANCE AI SIDEBAR DESIGN ===== */
-
-.workspace {
-    display: grid;
-    grid-template-columns: 235px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-    margin-top: 20px;
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:white;padding:35px;border-radius:15px;width:100%;max-width:430px;box-shadow:var(--shadow);text-align:center}
+.logo{font-size:25px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--gold)}
+.tagline{color:var(--muted);font-size:13px;margin:9px 0 25px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;background:white;outline:none;color:var(--text);margin:6px 0 13px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{font-size:12px;font-weight:700;color:#4b5669}
+.btn{padding:11px 16px;border-radius:7px;background:var(--gold);color:white;font-weight:700}
+.btn:hover{opacity:.9}
+.btn-dark{background:var(--navy);color:white}
+.btn-light{background:#edf0f5;color:var(--navy)}
+.btn-red{background:var(--red);color:white}
+.btn-green{background:var(--green);color:white}
+.btn-small{padding:7px 10px;font-size:12px}
+.login-box .btn{width:100%;margin:7px 0}
+#loginMessage{font-size:12px;color:var(--red);margin-top:10px}
+#accountPage{max-width:700px;margin:70px auto;padding:20px}
+.account-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.account-option{border:1px solid var(--border);padding:25px 10px;border-radius:10px;background:#fff;text-align:center;cursor:pointer}
+.account-option:hover{border-color:var(--gold);background:#fffaf1}
+.account-option b{display:block;margin-bottom:8px;color:var(--navy)}
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--navy);color:white;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;z-index:20;padding:20px 13px}
+.brand{padding:5px 10px 22px;border-bottom:1px solid #ffffff20;margin-bottom:17px}
+.brand h2{font-size:20px;color:white}
+.brand h2 span{color:#e1b66c}
+.brand p{font-size:10px;color:#aeb9c9;margin-top:6px;letter-spacing:1px}
+.side-label{font-size:10px;color:#8997ab;font-weight:bold;letter-spacing:1px;padding:13px 12px 7px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:7px;background:transparent;color:#d8deea;text-align:left;font-size:13px;margin:2px 0}
+.nav-btn:hover{background:#ffffff12}
+.nav-btn.active{background:var(--gold);color:white;font-weight:bold}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:25px;border-top:1px solid #ffffff20;padding-top:15px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 27px;gap:15px;position:sticky;top:0;z-index:10}
+.topbar h3{font-size:17px;color:var(--navy)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions select{width:auto;min-width:160px;margin:0;padding:9px}
+.user-label{font-size:12px;color:var(--muted)}
+.content{padding:25px;max-width:1600px;margin:auto}
+.page{display:none}.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.page-heading h2{font-size:22px;color:var(--navy)}
+.page-heading p{font-size:12px;color:var(--muted);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.card{background:white;padding:19px;border-radius:11px;box-shadow:var(--shadow);border:1px solid #edf0f4}
+.card .card-title{font-size:12px;color:var(--muted);margin-bottom:13px}
+.card .card-value{font-size:23px;font-weight:800;color:var(--navy);word-break:break-word}
+.card .card-note{font-size:11px;color:var(--muted);margin-top:8px}
+.card.green .card-value{color:var(--green)}
+.card.red .card-value{color:var(--red)}
+.panel{background:white;padding:22px;border-radius:11px;box-shadow:var(--shadow);margin-bottom:18px;border:1px solid #edf0f4}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px;flex-wrap:wrap}
+.panel-title h3{font-size:16px;color:var(--navy)}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.form-group{min-width:0}
+.form-group.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 11px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap}
+th{background:#f5f7fa;color:#596477;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+td{color:#39465a}
+tr:hover td{background:#fcfcfd}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold;background:#edf0f5;color:#596477}
+.badge.green{background:#e7f7ef;color:var(--green)}
+.badge.red{background:#fff0f0;color:var(--red)}
+.actions{display:flex;gap:5px}
+.empty{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.notice{background:#fff8e9;border:1px solid #f3e1bd;color:#795b27;padding:12px;border-radius:8px;font-size:12px;margin-bottom:15px}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.summary-row.total{font-weight:bold;font-size:16px;color:var(--navy)}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.small-muted{font-size:11px;color:var(--muted)}
+.menu-toggle{display:none;background:transparent;color:var(--navy);font-size:23px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:.2s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .menu-toggle{display:block}
+ .topbar{padding:0 14px}
+ .content{padding:15px}
+ .form-grid{grid-template-columns:1fr 1fr}
+ .account-options{grid-template-columns:1fr}
+ .report-grid{grid-template-columns:1fr}
 }
-
-.tabs {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    background: #172033;
-    padding: 15px;
-    border-radius: 12px;
-    position: sticky;
-    top: 20px;
+@media(max-width:430px){
+ .cards{grid-template-columns:1fr 1fr;gap:9px}
+ .card{padding:13px}
+ .card .card-value{font-size:17px}
+ .form-grid{grid-template-columns:1fr}
+ .top-actions select{min-width:110px;max-width:130px}
+ .user-label{display:none}
 }
-
-.tabs button {
-    width: 100%;
-    text-align: left;
-    padding: 13px 14px;
-    background: transparent;
-    color: #e5eaf2;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 500;
+@media print{
+ .sidebar,.topbar,.no-print,.btn{display:none!important}
+ .main{margin:0;width:100%}
+ .content{padding:0}
+ .page{display:none!important}
+ .page.active{display:block!important}
+ .panel,.card{box-shadow:none}
 }
-
-.tabs button:hover {
-    background: #293750;
-}
-
-.tabs button.active {
-    background: #b58b49;
-    color: white;
-}
-
-.workspace-content {
-    min-width: 0;
-}
-
-.workspace-content .panel {
-    background: white;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 3px 14px rgba(23,32,51,0.06);
-}
-
-.workspace-content h2 {
-    color: #172033;
-    font-size: 23px;
-    margin-bottom: 20px;
-}
-
-.workspace-content input,
-.workspace-content select {
-    min-height: 43px;
-}
-
-.workspace-content table th {
-    background: #f0f2f6;
-    color: #172033;
-}
-
-@media(max-width:800px) {
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-
-    .tabs {
-        position: static;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tabs button {
-        font-size: 12px;
-        padding: 11px 8px;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
-<header>
-  <h2>MY FINANCE AI</h2>
-  <div>
-    <span id="userEmail" style="font-size:12px"></span>
-    <button id="logoutBtn" class="secondary hidden">Logout</button>
+<!-- LOGIN -->
+<div id="loginPage">
+ <div class="login-box">
+  <div class="logo">MY FINANCE <span>AI</span></div>
+  <div class="tagline">YOUR MONEY. YOUR INTELLIGENCE.</div>
+  <h3 style="margin-bottom:15px">Welcome Back</h3>
+  <button class="btn btn-dark" id="googleBtn">Continue with Google</button>
+  <p class="small-muted" style="margin:12px">OR LOGIN WITH PHONE</p>
+  <input id="phoneNumber" placeholder="+97798XXXXXXXX">
+  <div id="recaptcha-container"></div>
+  <button class="btn" id="sendOtpBtn">Send OTP</button>
+  <div id="otpArea" class="hidden">
+   <input id="otpCode" placeholder="Enter OTP">
+   <button class="btn btn-dark" id="verifyOtpBtn">Verify OTP</button>
   </div>
-</header>
-
-<div id="loginPage" class="container">
-  <div class="panel login">
-    <h2>Welcome to MY FINANCE AI</h2>
-    <p class="small">Your Money. Your Intelligence.</p>
-    <hr>
-    <button id="googleBtn">Continue with Google</button>
-    <p>OR LOGIN WITH PHONE</p>
-    <input id="phoneNumber" placeholder="+97798XXXXXXXX">
-    <div id="recaptcha-container"></div>
-    <button id="sendOtpBtn">Send OTP</button>
-    <div id="otpArea" class="hidden">
-      <input id="otpCode" placeholder="Enter OTP">
-      <button id="verifyOtpBtn">Verify OTP</button>
-    </div>
-    <p id="loginMessage" class="small"></p>
-  </div>
+  <p id="loginMessage"></p>
+ </div>
 </div>
 
-<div id="accountPage" class="container hidden">
-  <div class="panel">
-    <h2>Choose Account Type</h2>
-    <p>Select how you want to use MY FINANCE AI.</p><br>
-    <button onclick="chooseMode('personal')">Personal Account</button>
-    <button onclick="chooseMode('business')">Business Account</button>
-    <button onclick="chooseMode('both')">Both Accounts</button>
+<!-- ACCOUNT CHOICE -->
+<div id="accountPage" class="hidden">
+ <div class="panel" style="max-width:720px;margin:70px auto;padding:30px">
+  <h2 style="color:var(--navy)">Choose Your Account</h2>
+  <p class="small-muted">Select how you want to manage your finances.</p>
+  <div class="account-options">
+   <div class="account-option" onclick="chooseMode('personal')"><b>👤 Personal</b><small>Personal income and expenses</small></div>
+   <div class="account-option" onclick="chooseMode('business')"><b>🏢 Business</b><small>Manage multiple businesses</small></div>
+   <div class="account-option" onclick="chooseMode('both')"><b>📊 Both Accounts</b><small>Personal + Business</small></div>
   </div>
+ </div>
 </div>
 
-<div id="appPage" class="container hidden">
+<!-- APPLICATION -->
+<div id="appPage" class="hidden">
+ <div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+   <div class="brand">
+    <h2>MY FINANCE <span>AI</span></h2>
+    <p>ACCOUNTING & BUSINESS SUITE</p>
+   </div>
 
-  <div class="panel">
-    <div class="form-grid">
-      <div>
-        <label>Account Mode</label>
-        <select id="modeSelect" onchange="changeMode()">
-          <option value="both">Personal + Business</option>
-          <option value="personal">Personal</option>
-          <option value="business">Business</option>
-        </select>
-      </div>
-      <div id="businessSelector">
-        <label>Active Business</label>
-        <select id="activeBusiness" onchange="changeBusiness()"></select>
-      </div>
+   <div class="side-label">MAIN MENU</div>
+   <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+   <button class="nav-btn" data-page="businesses"><span class="nav-icon">▣</span>Business Management</button>
+
+   <div class="side-label">PERSONAL FINANCE</div>
+   <button class="nav-btn" data-page="personal"><span class="nav-icon">👤</span>Personal Income & Expenses</button>
+
+   <div class="side-label">BUSINESS ACCOUNTING</div>
+   <button class="nav-btn" data-page="sales"><span class="nav-icon">↗</span>Sales & Sales Bills</button>
+   <button class="nav-btn" data-page="purchases"><span class="nav-icon">↙</span>Purchase Records</button>
+   <button class="nav-btn" data-page="businessTransactions"><span class="nav-icon">⇄</span>Business Income & Expenses</button>
+   <button class="nav-btn" data-page="contacts"><span class="nav-icon">♙</span>Customers & Suppliers</button>
+
+   <div class="side-label">FINANCIAL REPORTS</div>
+   <button class="nav-btn" data-page="profitloss"><span class="nav-icon">▤</span>Profit & Loss</button>
+   <button class="nav-btn" data-page="balance"><span class="nav-icon">▥</span>Balance Sheet</button>
+
+   <div class="sidebar-bottom">
+    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+    <button class="nav-btn" id="logoutBtn"><span class="nav-icon">⇥</span>Logout</button>
+   </div>
+  </aside>
+
+  <main class="main">
+   <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+     <button class="menu-toggle" id="menuToggle">☰</button>
+     <h3 id="topTitle">Dashboard</h3>
     </div>
-    <p class="small" id="syncStatus">Data sync ready</p>
-  </div>
-
-  <div id="dashboardSection">
-    <div class="cards">
-      <div class="card"><h3>Total Income / Sales</h3><p class="green" id="totalIncome">NPR 0</p></div>
-      <div class="card"><h3>Total Expense / Purchase</h3><p class="red" id="totalExpense">NPR 0</p></div>
-      <div class="card"><h3>Net Profit</h3><p id="netProfit">NPR 0</p></div>
-      <div class="card"><h3>Total Transactions</h3><p id="totalTransactions">0</p></div>
+    <div class="top-actions">
+     <span class="user-label" id="userEmail"></span>
+     <select id="modeSelect" onchange="changeMode()">
+      <option value="both">Personal + Business</option>
+      <option value="personal">Personal Account</option>
+      <option value="business">Business Account</option>
+     </select>
+     <select id="activeBusiness" onchange="changeBusiness()"></select>
     </div>
-  </div>
+   </header>
 
-  <div class="tabs">
-    <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
-    <button onclick="showTab('businesses',this)">Businesses</button>
-    <button onclick="showTab('sales',this)">Sales</button>
-    <button onclick="showTab('purchases',this)">Purchases</button>
-    <button onclick="showTab('contacts',this)">Customers & Suppliers</button>
-    <button onclick="showTab('transactions',this)">Income & Expenses</button>
-    <button onclick="showTab('reports',this)">Profit & Loss</button>
-    <button onclick="showTab('balance',this)">Balance Sheet</button>
-  </div>
+   <div class="content">
 
-  <section id="dashboard" class="section active">
-    <div class="panel">
-      <h2>Dashboard Overview</h2>
-      <p>Welcome to your financial management system.</p>
-      <div class="notice">Select a business above to manage its sales, purchases, customers, suppliers and reports.</div>
-    </div>
-  </section>
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+     <div class="page-heading">
+      <div><h2>Dashboard Overview</h2><p>Your financial performance at a glance.</p></div>
+      <span class="badge" id="dashboardScope">All Accounts</span>
+     </div>
+     <div class="cards">
+      <div class="card"><div class="card-title">Total Income / Sales</div><div class="card-value" id="dashIncome">NPR 0</div><div class="card-note">Recorded revenue</div></div>
+      <div class="card red"><div class="card-title">Total Expenses / Purchases</div><div class="card-value" id="dashExpense">NPR 0</div><div class="card-note">Recorded outflow</div></div>
+      <div class="card green"><div class="card-title">Net Profit / Surplus</div><div class="card-value" id="dashProfit">NPR 0</div><div class="card-note">Income less expenses</div></div>
+      <div class="card"><div class="card-title">Total Records</div><div class="card-value" id="dashRecords">0</div><div class="card-note">Saved transactions</div></div>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Recent Transactions</h3><span class="small-muted">Latest records</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Details</th><th>Category</th><th>Amount</th></tr></thead><tbody id="recentList"></tbody></table></div>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Business Portfolio</h3><button class="btn btn-small" onclick="goPage('businesses')">Manage Businesses</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Business Name</th><th>PAN</th><th>VAT</th><th>Action</th></tr></thead><tbody id="dashBusinesses"></tbody></table></div>
+     </div>
+    </section>
 
-  <section id="businesses" class="section">
-    <div class="panel">
-      <h2>Multiple Business Management</h2>
+    <!-- BUSINESSES -->
+    <section class="page" id="businesses">
+     <div class="page-heading"><div><h2>Business Management</h2><p>Create and manage multiple businesses separately.</p></div></div>
+     <div class="panel">
+      <div class="panel-title"><h3>Add New Business</h3></div>
       <form id="businessForm">
-        <div class="form-grid">
-          <div><label>Business Name</label><input id="bizName" required></div>
-          <div><label>PAN Number</label><input id="bizPan"></div>
-          <div><label>VAT Number</label><input id="bizVat"></div>
-          <div><label>Address</label><input id="bizAddress"></div>
-          <div><label>Phone</label><input id="bizPhone"></div>
-        </div>
-        <button type="submit">Add Business</button>
+       <div class="form-grid">
+        <div class="form-group"><label>Business / Company Name *</label><input id="bizName" required></div>
+        <div class="form-group"><label>PAN Number</label><input id="bizPan"></div>
+        <div class="form-group"><label>VAT Number</label><input id="bizVat"></div>
+        <div class="form-group"><label>Address</label><input id="bizAddress"></div>
+        <div class="form-group"><label>Phone Number</label><input id="bizPhone"></div>
+        <div class="form-group"><label>Email</label><input id="bizEmail" type="email"></div>
+       </div>
+       <div class="form-actions"><button class="btn">+ Add Business</button></div>
       </form>
-      <div class="table-wrap">
-        <table><thead><tr><th>Business</th><th>PAN</th><th>VAT</th><th>Address</th><th>Action</th></tr></thead>
-        <tbody id="businessList"></tbody></table>
-      </div>
-    </div>
-  </section>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Registered Businesses</h3><span class="badge" id="businessCount">0 Businesses</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Business</th><th>PAN</th><th>VAT</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead><tbody id="businessList"></tbody></table></div>
+     </div>
+    </section>
 
-  <section id="sales" class="section">
-    <div class="panel">
-      <h2>Sales / Sales Invoice</h2>
+    <!-- PERSONAL -->
+    <section class="page" id="personal">
+     <div class="page-heading"><div><h2>Personal Income & Expenses</h2><p>Manage your own money separately from business accounts.</p></div></div>
+     <div class="cards">
+      <div class="card"><div class="card-title">Personal Income</div><div class="card-value green" id="personalIncomeTotal">NPR 0</div></div>
+      <div class="card red"><div class="card-title">Personal Expenses</div><div class="card-value" id="personalExpenseTotal">NPR 0</div></div>
+      <div class="card"><div class="card-title">Personal Balance</div><div class="card-value" id="personalBalance">NPR 0</div></div>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Add Personal Transaction</h3></div>
+      <form id="personalForm">
+       <div class="form-grid">
+        <div class="form-group"><label>Transaction Type</label><select id="pType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+        <div class="form-group"><label>Category</label><select id="pCategory"><option>Salary</option><option>Business Income</option><option>Bonus</option><option>Interest</option><option>Food</option><option>Transport</option><option>Rent</option><option>Shopping</option><option>Health</option><option>Education</option><option>Travel</option><option>Other</option></select></div>
+        <div class="form-group"><label>Amount (NPR) *</label><input id="pAmount" type="number" min="0.01" step="any" required></div>
+        <div class="form-group"><label>Description *</label><input id="pDescription" required></div>
+        <div class="form-group"><label>Date</label><input id="pDate" type="date" required></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Transaction</button></div>
+      </form>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Personal Transaction History</h3></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="personalList"></tbody></table></div>
+     </div>
+    </section>
+
+    <!-- SALES -->
+    <section class="page" id="sales">
+     <div class="page-heading"><div><h2>Sales & Sales Bills</h2><p>Create sales records for the selected business.</p></div></div>
+     <div class="notice">Select an active business from the top before adding sales. VAT rate and bill type should be checked before issuing an official invoice.</div>
+     <div class="panel">
+      <div class="panel-title"><h3>Create Sales Invoice</h3></div>
       <form id="salesForm">
-        <div class="form-grid">
-          <div><label>Invoice Number</label><input id="saleInvoice" required></div>
-          <div><label>Date</label><input id="saleDate" type="date" required></div>
-          <div><label>Customer</label><select id="saleCustomer"></select></div>
-          <div><label>Item / Description</label><input id="saleDescription" required></div>
-          <div><label>Quantity</label><input id="saleQty" type="number" min="0.01" step="any" value="1" required></div>
-          <div><label>Rate (NPR)</label><input id="saleRate" type="number" min="0" step="any" required></div>
-          <div><label>Bill Type</label><select id="saleBillType"><option value="PAN">PAN Bill</option><option value="VAT">VAT Bill</option></select></div>
-          <div><label>VAT Rate (%)</label><input id="saleVatRate" type="number" value="13" min="0" step="any"></div>
-        </div>
-        <button type="submit">Save Sales Invoice</button>
+       <div class="form-grid">
+        <div class="form-group"><label>Invoice Number *</label><input id="sInvoice" required></div>
+        <div class="form-group"><label>Invoice Date</label><input id="sDate" type="date" required></div>
+        <div class="form-group"><label>Customer</label><select id="sCustomer"></select></div>
+        <div class="form-group"><label>Item / Description *</label><input id="sDescription" required></div>
+        <div class="form-group"><label>Quantity *</label><input id="sQty" type="number" min="0.01" step="any" value="1" required></div>
+        <div class="form-group"><label>Rate (NPR) *</label><input id="sRate" type="number" min="0" step="any" required></div>
+        <div class="form-group"><label>Bill Type</label><select id="sBillType"><option value="PAN">PAN Bill</option><option value="VAT">VAT Bill</option></select></div>
+        <div class="form-group"><label>VAT Rate (%)</label><input id="sVatRate" type="number" value="13" min="0" step="any"></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Sales</button></div>
       </form>
-      <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Action</th></tr></thead><tbody id="salesList"></tbody></table></div>
-    </div>
-  </section>
+     </div>
+     <div class="panel"><div class="panel-title"><h3>Sales Register</h3></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Action</th></tr></thead><tbody id="salesList"></tbody></table></div></div>
+    </section>
 
-  <section id="purchases" class="section">
-    <div class="panel">
-      <h2>Purchase Records</h2>
+    <!-- PURCHASES -->
+    <section class="page" id="purchases">
+     <div class="page-heading"><div><h2>Purchase Management</h2><p>Record supplier purchases and purchase bills.</p></div></div>
+     <div class="panel">
+      <div class="panel-title"><h3>Add Purchase Record</h3></div>
       <form id="purchaseForm">
-        <div class="form-grid">
-          <div><label>Purchase Bill Number</label><input id="purchaseInvoice" required></div>
-          <div><label>Date</label><input id="purchaseDate" type="date" required></div>
-          <div><label>Supplier</label><select id="purchaseSupplier"></select></div>
-          <div><label>Item / Description</label><input id="purchaseDescription" required></div>
-          <div><label>Quantity</label><input id="purchaseQty" type="number" min="0.01" step="any" value="1" required></div>
-          <div><label>Rate (NPR)</label><input id="purchaseRate" type="number" min="0" step="any" required></div>
-          <div><label>Bill Type</label><select id="purchaseBillType"><option value="PAN">PAN Bill</option><option value="VAT">VAT Bill</option></select></div>
-          <div><label>VAT Rate (%)</label><input id="purchaseVatRate" type="number" value="13" min="0" step="any"></div>
-        </div>
-        <button type="submit">Save Purchase</button>
+       <div class="form-grid">
+        <div class="form-group"><label>Bill Number *</label><input id="bInvoice" required></div>
+        <div class="form-group"><label>Date</label><input id="bDate" type="date" required></div>
+        <div class="form-group"><label>Supplier</label><select id="bSupplier"></select></div>
+        <div class="form-group"><label>Item / Description *</label><input id="bDescription" required></div>
+        <div class="form-group"><label>Quantity *</label><input id="bQty" type="number" min="0.01" step="any" value="1" required></div>
+        <div class="form-group"><label>Rate (NPR) *</label><input id="bRate" type="number" min="0" step="any" required></div>
+        <div class="form-group"><label>Bill Type</label><select id="bBillType"><option value="PAN">PAN Bill</option><option value="VAT">VAT Bill</option></select></div>
+        <div class="form-group"><label>VAT Rate (%)</label><input id="bVatRate" type="number" value="13" min="0" step="any"></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Purchase</button></div>
       </form>
-      <div class="table-wrap"><table><thead><tr><th>Bill No.</th><th>Date</th><th>Supplier</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Action</th></tr></thead><tbody id="purchaseList"></tbody></table></div>
-    </div>
-  </section>
+     </div>
+     <div class="panel"><div class="panel-title"><h3>Purchase Register</h3></div><div class="table-wrap"><table><thead><tr><th>Bill No.</th><th>Date</th><th>Supplier</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Action</th></tr></thead><tbody id="purchaseList"></tbody></table></div></div>
+    </section>
 
-  <section id="contacts" class="section">
-    <div class="panel">
-      <h2>Customer & Supplier Records</h2>
+    <!-- BUSINESS INCOME EXPENSE -->
+    <section class="page" id="businessTransactions">
+     <div class="page-heading"><div><h2>Business Income & Expenses</h2><p>Record operating income and expenses for each business.</p></div></div>
+     <div class="panel">
+      <div class="panel-title"><h3>Add Business Transaction</h3></div>
+      <form id="businessTxForm">
+       <div class="form-grid">
+        <div class="form-group"><label>Type</label><select id="btType"><option value="income">Other Income</option><option value="expense">Expense</option></select></div>
+        <div class="form-group"><label>Category</label><select id="btCategory"><option>Office Expenses</option><option>Salary</option><option>Rent</option><option>Electricity</option><option>Transport</option><option>Repair & Maintenance</option><option>Bank Charges</option><option>Interest</option><option>Commission</option><option>Other</option></select></div>
+        <div class="form-group"><label>Amount (NPR) *</label><input id="btAmount" type="number" min="0.01" step="any" required></div>
+        <div class="form-group"><label>Description *</label><input id="btDescription" required></div>
+        <div class="form-group"><label>Date</label><input id="btDate" type="date" required></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Record</button></div>
+      </form>
+     </div>
+     <div class="panel"><div class="panel-title"><h3>Business Transaction History</h3></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="businessTxList"></tbody></table></div></div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="page" id="contacts">
+     <div class="page-heading"><div><h2>Customers & Suppliers</h2><p>Maintain separate contact records for each business.</p></div></div>
+     <div class="panel">
+      <div class="panel-title"><h3>Add Customer / Supplier</h3></div>
       <form id="contactForm">
-        <div class="form-grid">
-          <div><label>Type</label><select id="contactType"><option value="customer">Customer</option><option value="supplier">Supplier</option></select></div>
-          <div><label>Name</label><input id="contactName" required></div>
-          <div><label>Phone</label><input id="contactPhone"></div>
-          <div><label>PAN Number</label><input id="contactPan"></div>
-          <div><label>Address</label><input id="contactAddress"></div>
-          <div><label>Opening Balance (NPR)</label><input id="contactBalance" type="number" value="0"></div>
-        </div>
-        <button type="submit">Add Contact</button>
+       <div class="form-grid">
+        <div class="form-group"><label>Contact Type</label><select id="cType"><option value="customer">Customer</option><option value="supplier">Supplier</option></select></div>
+        <div class="form-group"><label>Name *</label><input id="cName" required></div>
+        <div class="form-group"><label>Phone</label><input id="cPhone"></div>
+        <div class="form-group"><label>PAN Number</label><input id="cPan"></div>
+        <div class="form-group"><label>Address</label><input id="cAddress"></div>
+        <div class="form-group"><label>Opening Balance (NPR)</label><input id="cBalance" type="number" step="any" value="0"></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Contact</button></div>
       </form>
-      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Name</th><th>Phone</th><th>PAN</th><th>Address</th><th>Opening Balance</th><th>Action</th></tr></thead><tbody id="contactList"></tbody></table></div>
-    </div>
-  </section>
+     </div>
+     <div class="panel"><div class="panel-title"><h3>Contact Register</h3></div><div class="table-wrap"><table><thead><tr><th>Type</th><th>Name</th><th>Phone</th><th>PAN</th><th>Address</th><th>Opening Balance</th><th>Action</th></tr></thead><tbody id="contactList"></tbody></table></div></div>
+    </section>
 
-  <section id="transactions" class="section">
-    <div class="panel">
-      <h2>Personal Income & Expenses</h2>
-      <form id="transactionForm">
-        <div class="form-grid">
-          <div><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-          <div><label>Description</label><input id="txDescription" required></div>
-          <div><label>Amount (NPR)</label><input id="txAmount" type="number" min="0.01" step="any" required></div>
-          <div><label>Date</label><input id="txDate" type="date" required></div>
-        </div>
-        <button type="submit">Add Transaction</button>
-      </form>
-      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="transactionList"></tbody></table></div>
-    </div>
-  </section>
+    <!-- PROFIT LOSS -->
+    <section class="page" id="profitloss">
+     <div class="page-heading"><div><h2>Profit & Loss Statement</h2><p>Financial performance of the selected business.</p></div><button class="btn no-print" onclick="window.print()">Print Report</button></div>
+     <div class="panel">
+      <div class="panel-title"><h3>Profit & Loss Summary</h3><span id="plBusiness" class="badge"></span></div>
+      <div class="summary-row"><span>Sales Revenue (excluding VAT)</span><b id="plSales">NPR 0</b></div>
+      <div class="summary-row"><span>Other Business Income</span><b id="plIncome">NPR 0</b></div>
+      <div class="summary-row"><span>Purchase Records (excluding VAT)</span><b id="plPurchases">NPR 0</b></div>
+      <div class="summary-row"><span>Operating Expenses</span><b id="plExpenses">NPR 0</b></div>
+      <div class="summary-row total"><span>Net Profit / Loss</span><b id="plNet">NPR 0</b></div>
+      <p class="small-muted" style="margin-top:15px">Basic management report. Purchases are treated as expenses here; inventory, cost of goods sold, depreciation and accrual adjustments are not automatically calculated.</p>
+     </div>
+    </section>
 
-  <section id="reports" class="section">
-    <div class="panel">
-      <h2>Profit & Loss Report</h2>
-      <p class="small">Based on saved sales, purchases and other income/expenses.</p><br>
-      <div class="cards">
-        <div class="card"><h3>Sales Revenue</h3><p class="green" id="reportSales">NPR 0</p></div>
-        <div class="card"><h3>Purchase Expenses</h3><p class="red" id="reportPurchases">NPR 0</p></div>
-        <div class="card"><h3>Other Income</h3><p id="reportIncome">NPR 0</p></div>
-        <div class="card"><h3>Other Expenses</h3><p id="reportExpenses">NPR 0</p></div>
-        <div class="card"><h3>Net Profit / Loss</h3><p id="reportNet">NPR 0</p></div>
-      </div>
-      <button onclick="window.print()">Print Report</button>
-    </div>
-  </section>
-
-  <section id="balance" class="section">
-    <div class="panel">
-      <h2>Balance Sheet</h2>
-      <p class="small">Enter balances as of the reporting date. This is a basic manual balance sheet.</p><br>
+    <!-- BALANCE SHEET -->
+    <section class="page" id="balance">
+     <div class="page-heading"><div><h2>Balance Sheet</h2><p>Enter assets, liabilities and owner's capital for the selected business.</p></div><button class="btn no-print" onclick="window.print()">Print</button></div>
+     <div class="panel">
+      <div class="notice">Enter balances as of the reporting date. The difference should be zero when the balance sheet balances.</div>
       <form id="balanceForm">
-        <div class="form-grid">
-          <div><label>Cash & Bank (NPR)</label><input id="bsCash" type="number" step="any" value="0"></div>
-          <div><label>Accounts Receivable (NPR)</label><input id="bsReceivable" type="number" step="any" value="0"></div>
-          <div><label>Inventory / Stock (NPR)</label><input id="bsInventory" type="number" step="any" value="0"></div>
-          <div><label>Fixed Assets (NPR)</label><input id="bsFixed" type="number" step="any" value="0"></div>
-          <div><label>Other Assets (NPR)</label><input id="bsOtherAssets" type="number" step="any" value="0"></div>
-          <div><label>Accounts Payable (NPR)</label><input id="bsPayable" type="number" step="any" value="0"></div>
-          <div><label>Loans / Liabilities (NPR)</label><input id="bsLoans" type="number" step="any" value="0"></div>
-          <div><label>Other Liabilities (NPR)</label><input id="bsOtherLiabilities" type="number" step="any" value="0"></div>
-          <div><label>Owner Capital (NPR)</label><input id="bsCapital" type="number" step="any" value="0"></div>
-        </div>
-        <button type="submit">Save Balance Sheet</button>
+       <div class="form-grid">
+        <div class="form-group"><label>Cash & Bank</label><input id="bsCash" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Accounts Receivable</label><input id="bsReceivable" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Inventory / Stock</label><input id="bsInventory" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Fixed Assets</label><input id="bsFixed" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Other Assets</label><input id="bsOtherAssets" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Accounts Payable</label><input id="bsPayable" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Loans / Liabilities</label><input id="bsLoans" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Other Liabilities</label><input id="bsOtherLiabilities" type="number" step="any" value="0"></div>
+        <div class="form-group"><label>Owner Capital</label><input id="bsCapital" type="number" step="any" value="0"></div>
+       </div>
+       <div class="form-actions"><button class="btn">Save Balance Sheet</button></div>
       </form>
-      <hr>
-      <h3>Balance Sheet Summary</h3>
-      <p>Total Assets: <b id="totalAssets">NPR 0</b></p>
-      <p>Total Liabilities: <b id="totalLiabilities">NPR 0</b></p>
-      <p>Owner Capital: <b id="totalCapital">NPR 0</b></p>
-      <p>Liabilities + Capital: <b id="totalLiabCapital">NPR 0</b></p>
-      <p>Difference: <b id="balanceDifference">NPR 0</b></p>
-    </div>
-  </section>
+     </div>
+     <div class="panel">
+      <div class="panel-title"><h3>Balance Sheet Summary</h3></div>
+      <div class="summary-row"><span>Total Assets</span><b id="bsTotalAssets">NPR 0</b></div>
+      <div class="summary-row"><span>Total Liabilities</span><b id="bsTotalLiabilities">NPR 0</b></div>
+      <div class="summary-row"><span>Owner Capital</span><b id="bsTotalCapital">NPR 0</b></div>
+      <div class="summary-row"><span>Liabilities + Capital</span><b id="bsTotalLC">NPR 0</b></div>
+      <div class="summary-row total"><span>Difference</span><b id="bsDifference">NPR 0</b></div>
+     </div>
+    </section>
 
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+     <div class="page-heading"><div><h2>Settings</h2><p>Account preferences and data information.</p></div></div>
+     <div class="panel">
+      <h3>Account Information</h3><br>
+      <p class="summary-row"><span>Signed in as</span><b id="settingsEmail">-</b></p>
+      <p class="summary-row"><span>Account Mode</span><b id="settingsMode">-</b></p>
+      <p class="summary-row"><span>Registered Businesses</span><b id="settingsBusinesses">0</b></p>
+      <p class="summary-row"><span>Currency</span><b>NPR - Nepalese Rupee</b></p>
+      <p class="small-muted" style="margin-top:15px">Your data is stored in your Firebase account and a local browser backup.</p>
+     </div>
+     <div class="panel">
+      <h3>Data Backup</h3><br>
+      <p class="small-muted">Download a JSON backup of your current account data.</p><br>
+      <button class="btn" onclick="downloadBackup()">Download Data Backup</button>
+     </div>
+    </section>
+
+   </div>
+  </main>
+ </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut,
-  onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber
+ getAuth,GoogleAuthProvider,signInWithPopup,signOut,
+ onAuthStateChanged,RecaptchaVerifier,signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBX7swfFd80YGAiWeNey99u3-xTQdmtL0A",
-  authDomain: "my-finance-ai-d0b92.firebaseapp.com",
-  projectId: "my-finance-ai-d0b92",
-  storageBucket: "my-finance-ai-d0b92.firebasestorage.app",
-  messagingSenderId: "39524936687",
-  appId: "1:39524936687:web:ba32913f73759b18ac641a",
-  measurementId: "G-XRKKEGQFTF"
+const firebaseConfig={
+ apiKey:"AIzaSyBX7swfFd80YGAiWeNey99u3-xTQdmtL0A",
+ authDomain:"my-finance-ai-d0b92.firebaseapp.com",
+ projectId:"my-finance-ai-d0b92",
+ storageBucket:"my-finance-ai-d0b92.firebasestorage.app",
+ messagingSenderId:"39524936687",
+ appId:"1:39524936687:web:ba32913f73759b18ac641a",
+ measurementId:"G-XRKKEGQFTF"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
 
-let currentUser = null;
-let confirmationResult = null;
-let recaptchaVerifier = null;
-let saveTimer = null;
+let currentUser=null,confirmationResult=null,recaptchaVerifier=null,saveTimer=null;
+const $=id=>document.getElementById(id);
+const money=n=>"NPR "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>new Date().toISOString().slice(0,10);
 
-const emptyData = () => ({
-  transactions: [],
-  businesses: [],
-  customers: [],
-  suppliers: [],
-  sales: [],
-  purchases: [],
-  balanceSheets: {},
-  accountMode: "both",
-  selectedBusinessId: ""
+const freshData=()=>({
+ transactions:[],businesses:[],customers:[],suppliers:[],
+ sales:[],purchases:[],businessTransactions:[],
+ balanceSheets:{},accountMode:"both",selectedBusinessId:""
 });
+let data=freshData();
 
-let data = emptyData();
+["pDate","sDate","bDate","btDate"].forEach(id=>$(id).value=today());
 
-const $ = id => document.getElementById(id);
-const money = n => "NPR " + Number(n || 0).toLocaleString("en-IN",{maximumFractionDigits:2});
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const today = () => new Date().toISOString().slice(0,10);
-
-$("txDate").value = today();
-$("saleDate").value = today();
-$("purchaseDate").value = today();
-
-function message(msg){
-  $("loginMessage").textContent = msg;
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function cacheKey(){
-  return currentUser ? "myFinanceTransactions_" + currentUser.uid : "";
-}
-
+function localKey(){return currentUser?"myFinanceTransactions_"+currentUser.uid:""}
 function localSave(){
-  if(currentUser){
-    localStorage.setItem(cacheKey(),JSON.stringify(data));
-  }
+ if(currentUser) localStorage.setItem(localKey(),JSON.stringify(data));
 }
-
 async function saveData(){
-  if(!currentUser) return;
-  localSave();
-  $("syncStatus").textContent = "Saving data...";
-  try{
-    await setDoc(doc(db,"users",currentUser.uid,"finance","transactions"),{
-      ...data,
-      updatedAt: new Date().toISOString()
-    });
-    $("syncStatus").textContent = "Firebase synced successfully";
-  }catch(error){
-    console.error(error);
-    $("syncStatus").textContent = "Saved locally. Firebase sync failed: " + error.message;
-  }
+ if(!currentUser)return;
+ localSave();
+ setSyncText("Saving...");
+ try{
+  await setDoc(doc(db,"users",currentUser.uid,"finance","transactions"),{
+   ...data,updatedAt:new Date().toISOString()
+  });
+  setSyncText("Synced with Firebase");
+ }catch(e){
+  console.error(e);setSyncText("Local backup saved. Cloud sync failed.");
+ }
 }
-
+function setSyncText(s){const e=$("settingsEmail");if(e)e.title=s}
 function scheduleSave(){
-  localSave();
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveData,700);
+ localSave();clearTimeout(saveTimer);saveTimer=setTimeout(saveData,700);
 }
-
 async function loadData(user){
-  currentUser = user;
-  data = emptyData();
-  try{
-    const ref = doc(db,"users",user.uid,"finance","transactions");
-    const snap = await getDoc(ref);
-    if(snap.exists()){
-      data = {...emptyData(),...snap.data()};
-    }else{
-      const old = localStorage.getItem(cacheKey());
-      if(old) data = {...emptyData(),...JSON.parse(old)};
-    }
-  }catch(error){
-    console.error(error);
-    const old = localStorage.getItem(cacheKey());
-    if(old){
-      try{data = {...emptyData(),...JSON.parse(old)}}catch(e){}
-    }
+ currentUser=user;data=freshData();
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid,"finance","transactions"));
+  if(snap.exists())data={...freshData(),...snap.data()};
+  else{
+   const old=localStorage.getItem(localKey());
+   if(old)data={...freshData(),...JSON.parse(old)};
   }
-  if(!Array.isArray(data.businesses)) data.businesses = [];
-  if(!Array.isArray(data.transactions)) data.transactions = [];
-  if(!Array.isArray(data.sales)) data.sales = [];
-  if(!Array.isArray(data.purchases)) data.purchases = [];
-  if(!Array.isArray(data.customers)) data.customers = [];
-  if(!Array.isArray(data.suppliers)) data.suppliers = [];
-  if(!data.balanceSheets) data.balanceSheets = {};
-  showApp();
-  renderAll();
-}
-
-function showApp(){
-  $("loginPage").classList.add("hidden");
-  $("accountPage").classList.add("hidden");
-  $("appPage").classList.remove("hidden");
-  $("logoutBtn").classList.remove("hidden");
-  $("userEmail").textContent = currentUser?.email || currentUser?.phoneNumber || "";
+ }catch(e){
+  console.error(e);
+  try{const old=localStorage.getItem(localKey());if(old)data={...freshData(),...JSON.parse(old)}}catch(err){}
+ }
+ ["transactions","businesses","customers","suppliers","sales","purchases","businessTransactions"].forEach(k=>{
+  if(!Array.isArray(data[k]))data[k]=[];
+ });
+ if(!data.balanceSheets)data.balanceSheets={};
+ if(!data.selectedBusinessId)data.selectedBusinessId="";
+ showApp();renderAll();
 }
 
 function showLogin(){
-  $("loginPage").classList.remove("hidden");
-  $("accountPage").classList.add("hidden");
-  $("appPage").classList.add("hidden");
-  $("logoutBtn").classList.add("hidden");
+ $("loginPage").classList.remove("hidden");
+ $("accountPage").classList.add("hidden");
+ $("appPage").classList.add("hidden");
 }
-
-function showTab(id,btn){
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  $(id).classList.add("active");
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
+function showApp(){
+ $("loginPage").classList.add("hidden");
+ $("accountPage").classList.add("hidden");
+ $("appPage").classList.remove("hidden");
+ $("userEmail").textContent=currentUser?.email||currentUser?.phoneNumber||"";
 }
-
-window.showTab = showTab;
-
-window.chooseMode = async function(mode){
-  data.accountMode = mode;
-  $("accountPage").classList.add("hidden");
-  showApp();
-  await saveData();
-  renderAll();
+window.chooseMode=async mode=>{
+ data.accountMode=mode;showApp();await saveData();renderAll();
 };
-
-window.changeMode = function(){
-  data.accountMode = $("modeSelect").value;
-  scheduleSave();
-  renderAll();
+window.changeMode=()=>{
+ data.accountMode=$("modeSelect").value;scheduleSave();renderAll();
 };
-
-window.changeBusiness = function(){
-  data.selectedBusinessId = $("activeBusiness").value;
-  scheduleSave();
-  renderAll();
+window.changeBusiness=()=>{
+ data.selectedBusinessId=$("activeBusiness").value;
+ scheduleSave();renderAll();
 };
-
-function activeBusiness(){
-  return data.businesses.find(b=>b.id===data.selectedBusinessId);
-}
-
-function scoped(list){
-  const b = activeBusiness();
-  return b ? list.filter(x=>x.businessId===b.id) : [];
-}
-
-function businessId(){
-  const b = activeBusiness();
-  return b ? b.id : "";
-}
-
+function activeBusiness(){return data.businesses.find(b=>b.id===data.selectedBusinessId)}
+function currentBizId(){return activeBusiness()?.id||""}
 function requireBusiness(){
-  if(!activeBusiness()){
-    alert("Please add a business first, then select it from Active Business.");
-    showTab("businesses",document.querySelectorAll(".tabs button")[1]);
-    return false;
-  }
-  return true;
+ if(!activeBusiness()){alert("Please add and select a business first.");goPage("businesses");return false}
+ return true;
 }
+function scoped(arr){const id=currentBizId();return id?arr.filter(x=>x.businessId===id):[]}
+
+const pageTitles={
+ dashboard:"Dashboard",businesses:"Business Management",personal:"Personal Income & Expenses",
+ sales:"Sales & Sales Bills",purchases:"Purchase Management",
+ businessTransactions:"Business Income & Expenses",contacts:"Customers & Suppliers",
+ profitloss:"Profit & Loss",balance:"Balance Sheet",settings:"Settings"
+};
+function goPage(id){
+ if(["sales","purchases","businessTransactions","contacts","profitloss","balance"].includes(id)&&data.accountMode==="personal"){
+  alert("Switch to Business Account or Both Accounts to use this section.");return;
+ }
+ if(id==="personal"&&data.accountMode==="business"){
+  alert("Switch to Personal or Both Accounts to use Personal Finance.");return;
+ }
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ $("topTitle").textContent=pageTitles[id]||id;
+ $("sidebar").classList.remove("open");
+}
+window.goPage=goPage;
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>btn.addEventListener("click",()=>goPage(btn.dataset.page)));
+$("menuToggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
 function renderAll(){
-  $("modeSelect").value = data.accountMode || "both";
-  $("businessSelector").classList.toggle("hidden",data.accountMode==="personal");
-
-  $("activeBusiness").innerHTML = data.businesses.map(b=>
-    `<option value="${b.id}">${escapeHTML(b.name)}</option>`).join("");
-
-  if(data.selectedBusinessId && data.businesses.some(b=>b.id===data.selectedBusinessId)){
-    $("activeBusiness").value = data.selectedBusinessId;
-  }else if(data.businesses.length){
-    data.selectedBusinessId = data.businesses[0].id;
-    $("activeBusiness").value = data.selectedBusinessId;
-  }
-
-  renderBusinesses();
-  renderContacts();
-  renderSales();
-  renderPurchases();
-  renderTransactions();
-  renderReports();
-  renderBalanceSheet();
-  updateDashboard();
-  updateContactDropdowns();
+ $("modeSelect").value=data.accountMode||"both";
+ $("activeBusiness").classList.toggle("hidden",data.accountMode==="personal");
+ $("activeBusiness").innerHTML=data.businesses.map(b=>`<option value="${b.id}">${escapeHTML(b.name)}</option>`).join("");
+ if(data.selectedBusinessId&&data.businesses.some(b=>b.id===data.selectedBusinessId))$("activeBusiness").value=data.selectedBusinessId;
+ else if(data.businesses.length){data.selectedBusinessId=data.businesses[0].id;$("activeBusiness").value=data.selectedBusinessId}
+ renderBusinesses();renderContacts();renderDropdowns();renderPersonal();renderBusinessTransactions();
+ renderSales();renderPurchases();renderDashboard();renderProfitLoss();renderBalance();
+ renderSettings();
 }
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
 function renderBusinesses(){
-  $("businessList").innerHTML = data.businesses.map(b=>`
-    <tr>
-      <td>${escapeHTML(b.name)}</td><td>${escapeHTML(b.pan)}</td>
-      <td>${escapeHTML(b.vat)}</td><td>${escapeHTML(b.address)}</td>
-      <td><div class="actions">
-        <button onclick="selectBusiness('${b.id}')">Select</button>
-        <button class="danger" onclick="deleteBusiness('${b.id}')">Delete</button>
-      </div></td>
-    </tr>`).join("");
+ const html=data.businesses.map(b=>`<tr>
+ <td><b>${escapeHTML(b.name)}</b></td><td>${escapeHTML(b.pan)}</td><td>${escapeHTML(b.vat)}</td>
+ <td>${escapeHTML(b.phone)}</td><td>${escapeHTML(b.address)}</td>
+ <td><div class="actions"><button class="btn btn-small" onclick="selectBusiness('${b.id}')">Select</button><button class="btn btn-red btn-small" onclick="deleteBusiness('${b.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No businesses added yet.</td></tr>';
+ $("businessList").innerHTML=html;$("dashBusinesses").innerHTML=data.businesses.map(b=>`<tr><td>${escapeHTML(b.name)}</td><td>${escapeHTML(b.pan)}</td><td>${escapeHTML(b.vat)}</td><td><button class="btn btn-small" onclick="selectBusiness('${b.id}')">Open</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No businesses added.</td></tr>';
+ $("businessCount").textContent=data.businesses.length+" Businesses";
 }
-
-window.selectBusiness = function(id){
-  data.selectedBusinessId = id;
-  renderAll();
-  scheduleSave();
-};
-
-window.deleteBusiness = function(id){
-  if(!confirm("Delete this business? Its linked records will remain saved but will no longer appear under an active business.")) return;
-  data.businesses = data.businesses.filter(b=>b.id!==id);
-  if(data.selectedBusinessId===id) data.selectedBusinessId="";
-  renderAll();
-  scheduleSave();
-};
-
 $("businessForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const b={
-    id:uid(),name:$("bizName").value.trim(),pan:$("bizPan").value.trim(),
-    vat:$("bizVat").value.trim(),address:$("bizAddress").value.trim(),
-    phone:$("bizPhone").value.trim()
-  };
-  data.businesses.push(b);
-  data.selectedBusinessId=b.id;
-  e.target.reset();
-  renderAll();
-  scheduleSave();
+ e.preventDefault();
+ const b={id:makeId(),name:$("bizName").value.trim(),pan:$("bizPan").value.trim(),vat:$("bizVat").value.trim(),address:$("bizAddress").value.trim(),phone:$("bizPhone").value.trim(),email:$("bizEmail").value.trim()};
+ data.businesses.push(b);data.selectedBusinessId=b.id;e.target.reset();renderAll();scheduleSave();
 });
+window.selectBusiness=id=>{data.selectedBusinessId=id;renderAll();scheduleSave();goPage("dashboard")};
+window.deleteBusiness=id=>{
+ if(!confirm("Delete this business? Its existing transaction records will be retained but will no longer be linked to an active business."))return;
+ data.businesses=data.businesses.filter(b=>b.id!==id);
+ if(data.selectedBusinessId===id)data.selectedBusinessId=data.businesses[0]?.id||"";
+ renderAll();scheduleSave();
+};
 
-function updateContactDropdowns(){
-  const customers = scoped(data.customers);
-  const suppliers = scoped(data.suppliers);
-  $("saleCustomer").innerHTML = '<option value="">Select customer</option>' +
-    customers.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
-  $("purchaseSupplier").innerHTML = '<option value="">Select supplier</option>' +
-    suppliers.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join("");
+function renderDropdowns(){
+ const customers=scoped(data.customers),suppliers=scoped(data.suppliers);
+ $("sCustomer").innerHTML='<option value="">Walk-in / Select Customer</option>'+customers.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
+ $("bSupplier").innerHTML='<option value="">Select Supplier</option>'+suppliers.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
 }
-
-function renderContacts(){
-  $("contactList").innerHTML = scoped([...data.customers,...data.suppliers]).map(c=>`
-    <tr><td>${c.type}</td><td>${escapeHTML(c.name)}</td>
-    <td>${escapeHTML(c.phone)}</td><td>${escapeHTML(c.pan)}</td>
-    <td>${escapeHTML(c.address)}</td><td>${money(c.balance)}</td>
-    <td><button class="danger" onclick="deleteContact('${c.id}','${c.type}')">Delete</button></td></tr>
-  `).join("");
-}
-
 $("contactForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!requireBusiness()) return;
-  const type=$("contactType").value;
-  const contact={
-    id:uid(),businessId:businessId(),type,
-    name:$("contactName").value.trim(),
-    phone:$("contactPhone").value.trim(),
-    pan:$("contactPan").value.trim(),
-    address:$("contactAddress").value.trim(),
-    balance:Number($("contactBalance").value||0)
-  };
-  (type==="customer"?data.customers:data.suppliers).push(contact);
-  e.target.reset();
-  renderAll();
-  scheduleSave();
+ e.preventDefault();if(!requireBusiness())return;
+ const type=$("cType").value;
+ const c={id:makeId(),businessId:currentBizId(),type,name:$("cName").value.trim(),phone:$("cPhone").value.trim(),pan:$("cPan").value.trim(),address:$("cAddress").value.trim(),balance:Number($("cBalance").value||0)};
+ (type==="customer"?data.customers:data.suppliers).push(c);
+ e.target.reset();renderAll();scheduleSave();
 });
-
-window.deleteContact = function(id,type){
-  if(!confirm("Delete this contact?")) return;
-  const key=type==="customer"?"customers":"suppliers";
-  data[key]=data[key].filter(c=>c.id!==id);
-  renderAll();
-  scheduleSave();
+function renderContacts(){
+ const all=[...scoped(data.customers),...scoped(data.suppliers)];
+ $("contactList").innerHTML=all.map(c=>`<tr><td><span class="badge">${c.type}</span></td><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.phone)}</td><td>${escapeHTML(c.pan)}</td><td>${escapeHTML(c.address)}</td><td>${money(c.balance)}</td><td><button class="btn btn-red btn-small" onclick="deleteContact('${c.id}','${c.type}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No contacts found for this business.</td></tr>';
+}
+window.deleteContact=(id,type)=>{
+ if(!confirm("Delete this contact?"))return;
+ const key=type==="customer"?"customers":"suppliers";
+ data[key]=data[key].filter(c=>c.id!==id);renderAll();scheduleSave();
 };
 
 function invoiceValues(prefix){
-  const qty=Number($(prefix+"Qty").value);
-  const rate=Number($(prefix+"Rate").value);
-  const subtotal=qty*rate;
-  const billType=$(prefix+"BillType").value;
-  const vatRate=Number($(prefix+"VatRate").value||0);
-  const vat=billType==="VAT"?subtotal*vatRate/100:0;
-  return {qty,rate,subtotal,vat,total:subtotal+vat,billType,vatRate};
+ const qty=Number($(prefix+"Qty").value),rate=Number($(prefix+"Rate").value);
+ const subtotal=qty*rate,billType=$(prefix+"BillType").value,vatRate=Number($(prefix+"VatRate").value||0);
+ const vat=billType==="VAT"?subtotal*vatRate/100:0;
+ return {qty,rate,subtotal,vat,total:subtotal+vat,billType,vatRate};
 }
+function submitInvoice(kind,e){
+ e.preventDefault();if(!requireBusiness())return;
+ const sale=kind==="sale",p=sale?"s":"b",contactId=$(p+(sale?"Customer":"Supplier")).value;
+ const list=sale?data.customers:data.suppliers,contact=list.find(c=>c.id===contactId);
+ const v=invoiceValues(p);
+ if(!Number.isFinite(v.total)||v.qty<=0||v.rate<0){alert("Enter valid quantity and rate.");return}
+ const record={id:makeId(),businessId:currentBizId(),invoice:$(p+"Invoice").value.trim(),date:$(p+"Date").value,contactId,contactName:contact?.name||(sale?"Walk-in Customer":"Unspecified Supplier"),description:$(p+"Description").value.trim(),...v};
+ (sale?data.sales:data.purchases).push(record);
+ e.target.reset();$(p+"Date").value=today();$(p+"Qty").value=1;$(p+"VatRate").value=13;
+ renderAll();scheduleSave();
+}
+$("salesForm").addEventListener("submit",e=>submitInvoice("sale",e));
+$("purchaseForm").addEventListener("submit",e=>submitInvoice("purchase",e));
 
-function saveInvoice(type,e){
+function invoiceRows(arr,kind){
+ return arr.map(r=>`<tr><td>${escapeHTML(r.invoice)}</td><td>${escapeHTML(r.date)}</td><td>${escapeHTML(r.contactName)}</td><td>${money(r.subtotal)}</td><td>${money(r.vat)}</td><td><b>${money(r.total)}</b></td><td><div class="actions"><button class="btn btn-small" onclick="printInvoice('${kind}','${r.id}')">Print</button><button class="btn btn-red btn-small" onclick="deleteInvoice('${kind}','${r.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No records available.</td></tr>';
+}
+function renderSales(){$("salesList").innerHTML=invoiceRows(scoped(data.sales),"sale")}
+function renderPurchases(){$("purchaseList").innerHTML=invoiceRows(scoped(data.purchases),"purchase")}
+window.deleteInvoice=(kind,id)=>{
+ if(!confirm("Delete this invoice record?"))return;
+ const key=kind==="sale"?"sales":"purchases";data[key]=data[key].filter(x=>x.id!==id);renderAll();scheduleSave();
+};
+window.printInvoice=(kind,id)=>{
+ const r=(kind==="sale"?data.sales:data.purchases).find(x=>x.id===id);if(!r)return;
+ const biz=data.businesses.find(x=>x.id===r.businessId)||{};
+ const title=kind==="sale"?"TAX INVOICE / SALES BILL":"PURCHASE RECORD";
+ const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print.");return}
+ w.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:Arial;padding:35px;color:#17243a}h1,h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{border:1px solid #aaa;padding:10px;text-align:left}.right{text-align:right}</style></head><body><h1>${escapeHTML(biz.name||"Business")}</h1><p class="right">${escapeHTML(biz.address||"")}</p><p class="right">PAN: ${escapeHTML(biz.pan||"")} | VAT: ${escapeHTML(biz.vat||"")}</p><h2>${title}</h2><p>Invoice No: ${escapeHTML(r.invoice)} | Date: ${escapeHTML(r.date)}</p><p>${kind==="sale"?"Customer":"Supplier"}: ${escapeHTML(r.contactName)}</p><table><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Subtotal</th></tr><tr><td>${escapeHTML(r.description)}</td><td>${r.qty}</td><td>${money(r.rate)}</td><td>${money(r.subtotal)}</td></tr><tr><td colspan="3">VAT (${r.vatRate}%)</td><td>${money(r.vat)}</td></tr><tr><th colspan="3">Grand Total</th><th>${money(r.total)}</th></tr></table><p style="margin-top:35px">Authorized Signature: __________________</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+};
+
+function addLedger(kind,form){
+ form.addEventListener("submit",e=>{
   e.preventDefault();
-  if(!requireBusiness()) return;
-  const p=type==="sale"?"sale":"purchase";
-  const customerId=$(p==="sale"?"saleCustomer":"purchaseSupplier").value;
-  const contactList=p==="sale"?data.customers:data.suppliers;
-  const contact=contactList.find(c=>c.id===customerId);
-  const v=invoiceValues(p);
-  if(!Number.isFinite(v.total)||v.qty<=0||v.rate<0){
-    alert("Please enter valid quantity and rate.");
-    return;
-  }
-  const record={
-    id:uid(),businessId:businessId(),
-    invoice:$(p==="sale"?"saleInvoice":"purchaseInvoice").value.trim(),
-    date:$(p==="sale"?"saleDate":"purchaseDate").value,
-    contactId:customerId,
-    contactName:contact?.name || "",
-    description:$(p==="sale"?"saleDescription":"purchaseDescription").value.trim(),
-    ...v
-  };
-  (type==="sale"?data.sales:data.purchases).push(record);
-  e.target.reset();
-  $(p==="sale"?"saleDate":"purchaseDate").value=today();
-  $(p==="sale"?"saleQty":"purchaseQty").value=1;
-  $(p==="sale"?"saleVatRate":"purchaseVatRate").value=13;
-  renderAll();
-  scheduleSave();
+  if(kind==="business"&&!requireBusiness())return;
+  const personal=kind==="personal";
+  const row={id:makeId(),scope:kind,businessId:personal?"":currentBizId(),type:$(personal?"pType":"btType").value,category:$(personal?"pCategory":"btCategory").value,amount:Number($(personal?"pAmount":"btAmount").value),description:$(personal?"pDescription":"btDescription").value.trim(),date:$(personal?"pDate":"btDate").value};
+  if(!Number.isFinite(row.amount)||row.amount<=0){alert("Enter a valid amount.");return}
+  data.transactions.push(row);form.reset();$(personal?"pDate":"btDate").value=today();renderAll();scheduleSave();
+ });
 }
+addLedger("personal",$("personalForm"));
+addLedger("business",$("businessTxForm"));
 
-$("salesForm").addEventListener("submit",e=>saveInvoice("sale",e));
-$("purchaseForm").addEventListener("submit",e=>saveInvoice("purchase",e));
-
-function invoiceTable(records,type){
-  return records.map(r=>`
-    <tr>
-      <td>${escapeHTML(r.invoice)}</td><td>${escapeHTML(r.date)}</td>
-      <td>${escapeHTML(r.contactName)}</td>
-      <td>${money(r.subtotal)}</td><td>${money(r.vat)}</td><td>${money(r.total)}</td>
-      <td><div class="actions">
-        <button onclick="printInvoice('${type}','${r.id}')">Print</button>
-        <button class="danger" onclick="deleteInvoice('${type}','${r.id}')">Delete</button>
-      </div></td>
-    </tr>`).join("");
+function personalRows(){
+ return data.transactions.filter(t=>!t.scope||t.scope==="personal");
 }
-
-function renderSales(){
-  $("salesList").innerHTML=invoiceTable(scoped(data.sales),"sale");
+function businessLedger(){return scoped(data.transactions.filter(t=>t.scope==="business"))}
+function renderLedgerRows(arr,id){
+ $(id).innerHTML=arr.slice().reverse().map(t=>`<tr><td>${escapeHTML(t.date)}</td><td><span class="badge ${t.type==="income"?"green":"red"}">${t.type}</span></td><td>${escapeHTML(t.category||"Other")}</td><td>${escapeHTML(t.description)}</td><td>${money(t.amount)}</td><td><button class="btn btn-red btn-small" onclick="deleteTransaction('${t.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No transactions yet.</td></tr>';
 }
-function renderPurchases(){
-  $("purchaseList").innerHTML=invoiceTable(scoped(data.purchases),"purchase");
+function renderPersonal(){
+ const rows=personalRows(),inc=rows.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),exp=rows.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+ $("personalIncomeTotal").textContent=money(inc);$("personalExpenseTotal").textContent=money(exp);$("personalBalance").textContent=money(inc-exp);
+ renderLedgerRows(rows,"personalList");
 }
-
-window.deleteInvoice=function(type,id){
-  if(!confirm("Delete this record?")) return;
-  const key=type==="sale"?"sales":"purchases";
-  data[key]=data[key].filter(r=>r.id!==id);
-  renderAll();
-  scheduleSave();
+function renderBusinessTransactions(){renderLedgerRows(businessLedger(),"businessTxList")}
+window.deleteTransaction=id=>{
+ if(!confirm("Delete this transaction?"))return;
+ data.transactions=data.transactions.filter(t=>t.id!==id);renderAll();scheduleSave();
 };
 
-window.printInvoice=function(type,id){
-  const list=type==="sale"?data.sales:data.purchases;
-  const r=list.find(x=>x.id===id);
-  if(!r) return;
-  const b=data.businesses.find(x=>x.id===r.businessId)||{};
-  const heading=type==="sale"?"SALES INVOICE":"PURCHASE RECORD";
-  const html=`<!DOCTYPE html><html><head><title>${heading}</title>
-  <style>body{font-family:Arial;padding:35px;color:#172033}
-  h1,h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:25px}
-  td,th{border:1px solid #bbb;padding:10px;text-align:left}
-  .right{text-align:right}.muted{color:#666}</style></head><body>
-  <h1>${escapeHTML(b.name||"Business")}</h1>
-  <p class="right">${escapeHTML(b.address||"")}</p>
-  <p class="right">PAN: ${escapeHTML(b.pan||"")} | VAT: ${escapeHTML(b.vat||"")}</p>
-  <h2>${heading}</h2><p>Invoice: ${escapeHTML(r.invoice)}</p>
-  <p>Date: ${escapeHTML(r.date)}</p><p>${type==="sale"?"Customer":"Supplier"}: ${escapeHTML(r.contactName)}</p>
-  <table><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Subtotal</th></tr>
-  <tr><td>${escapeHTML(r.description)}</td><td>${r.qty}</td><td>${money(r.rate)}</td><td>${money(r.subtotal)}</td></tr>
-  <tr><td colspan="3">VAT (${r.vatRate}% - ${r.billType})</td><td>${money(r.vat)}</td></tr>
-  <tr><th colspan="3">Grand Total</th><th>${money(r.total)}</th></tr></table>
-  <p class="muted">Generated by MY FINANCE AI</p><script>window.onload=()=>window.print()<\/script>
-  </body></html>`;
-  const w=window.open("","_blank");
-  if(!w){alert("Please allow pop-ups to print invoices.");return;}
-  w.document.write(html);
-  w.document.close();
-};
-
-$("transactionForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const record={
-    id:uid(),type:$("txType").value,
-    description:$("txDescription").value.trim(),
-    amount:Number($("txAmount").value),
-    date:$("txDate").value
-  };
-  if(record.amount<=0){alert("Enter a valid amount.");return;}
-  data.transactions.push(record);
-  e.target.reset();
-  $("txDate").value=today();
-  renderAll();
-  scheduleSave();
-});
-
-function renderTransactions(){
-  $("transactionList").innerHTML=data.transactions.slice().reverse().map(t=>`
-    <tr><td>${t.type}</td><td>${escapeHTML(t.description)}</td>
-    <td>${money(t.amount)}</td><td>${escapeHTML(t.date)}</td>
-    <td><button class="danger" onclick="deleteTransaction('${t.id}')">Delete</button></td></tr>
-  `).join("");
+function businessTotals(){
+ const sales=scoped(data.sales),purchases=scoped(data.purchases),ledger=businessLedger();
+ const sale=sales.reduce((s,x)=>s+x.subtotal,0);
+ const purchase=purchases.reduce((s,x)=>s+x.subtotal,0);
+ const income=ledger.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ const expense=ledger.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ return {sale,purchase,income,expense,profit:sale+income-purchase-expense,count:sales.length+purchases.length+ledger.length};
+}
+function renderDashboard(){
+ const personal=personalRows(),pi=personal.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0),pe=personal.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ const b=businessTotals();
+ let inc=0,exp=0,count=0,scope="";
+ if(data.accountMode==="personal"){inc=pi;exp=pe;count=personal.length;scope="Personal Account"}
+ else if(data.accountMode==="business"){inc=b.sale+b.income;exp=b.purchase+b.expense;count=b.count;scope=activeBusiness()?.name||"Select Business"}
+ else{inc=pi+b.sale+b.income;exp=pe+b.purchase+b.expense;count=personal.length+b.count;scope="Personal + "+(activeBusiness()?.name||"Business")}
+ $("dashIncome").textContent=money(inc);$("dashExpense").textContent=money(exp);$("dashProfit").textContent=money(inc-exp);$("dashRecords").textContent=count;$("dashboardScope").textContent=scope;
+ const recent=[
+ ...personal.map(x=>({...x,display:"Personal"})),
+ ...businessLedger().map(x=>({...x,display:"Business"})),
+ ...scoped(data.sales).map(x=>({date:x.date,description:x.description,type:"income",amount:x.total,category:"Sales"})),
+ ...scoped(data.purchases).map(x=>({date:x.date,description:x.description,type:"expense",amount:x.total,category:"Purchase"}))
+ ].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,8);
+ $("recentList").innerHTML=recent.map(x=>`<tr><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.description||x.display)}</td><td>${escapeHTML(x.category||x.display)}</td><td class="${x.type==="income"?"green":"red"}">${money(x.amount)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No recent transactions.</td></tr>';
+}
+function renderProfitLoss(){
+ const b=businessTotals();$("plBusiness").textContent=activeBusiness()?.name||"No business selected";
+ $("plSales").textContent=money(b.sale);$("plIncome").textContent=money(b.income);$("plPurchases").textContent=money(b.purchase);$("plExpenses").textContent=money(b.expense);$("plNet").textContent=money(b.profit);
 }
 
-window.deleteTransaction=function(id){
-  if(!confirm("Delete this transaction?")) return;
-  data.transactions=data.transactions.filter(t=>t.id!==id);
-  renderAll();
-  scheduleSave();
-};
-
-function sums(){
-  const sales=scoped(data.sales).reduce((s,x)=>s+x.subtotal,0);
-  const purchases=scoped(data.purchases).reduce((s,x)=>s+x.subtotal,0);
-  const income=data.transactions.filter(t=>t.type==="income").reduce((s,x)=>s+x.amount,0);
-  const expenses=data.transactions.filter(t=>t.type==="expense").reduce((s,x)=>s+x.amount,0);
-  return {sales,purchases,income,expenses,profit:sales+income-purchases-expenses};
+const bsKeys=["Cash","Receivable","Inventory","Fixed","OtherAssets","Payable","Loans","OtherLiabilities","Capital"];
+function readBalance(){
+ const obj={};bsKeys.forEach(k=>obj[k]=Number($("bs"+k).value||0));return obj;
 }
-
-function updateDashboard(){
-  const s=sums();
-  $("totalIncome").textContent=money(s.sales+s.income);
-  $("totalExpense").textContent=money(s.purchases+s.expenses);
-  $("netProfit").textContent=money(s.profit);
-  $("netProfit").className=s.profit>=0?"green":"red";
-  $("totalTransactions").textContent=data.transactions.length+scoped(data.sales).length+scoped(data.purchases).length;
-}
-
-function renderReports(){
-  const s=sums();
-  $("reportSales").textContent=money(s.sales);
-  $("reportPurchases").textContent=money(s.purchases);
-  $("reportIncome").textContent=money(s.income);
-  $("reportExpenses").textContent=money(s.expenses);
-  $("reportNet").textContent=money(s.profit);
-  $("reportNet").className=s.profit>=0?"green":"red";
-}
-
-const bsFields=["Cash","Receivable","Inventory","Fixed","OtherAssets","Payable","Loans","OtherLiabilities","Capital"];
-
-function renderBalanceSheet(){
-  const id=businessId();
-  const bs=data.balanceSheets[id]||{};
-  bsFields.forEach(k=>{
-    const el=$("bs"+k);
-    if(el) el.value=bs[k]??0;
-  });
-  calculateBalance();
-}
-
 function calculateBalance(){
-  const v=k=>Number($("bs"+k).value||0);
-  const assets=v("Cash")+v("Receivable")+v("Inventory")+v("Fixed")+v("OtherAssets");
-  const liabilities=v("Payable")+v("Loans")+v("OtherLiabilities");
-  const capital=v("Capital");
-  $("totalAssets").textContent=money(assets);
-  $("totalLiabilities").textContent=money(liabilities);
-  $("totalCapital").textContent=money(capital);
-  $("totalLiabCapital").textContent=money(liabilities+capital);
-  $("balanceDifference").textContent=money(assets-liabilities-capital);
+ const v=readBalance(),assets=v.Cash+v.Receivable+v.Inventory+v.Fixed+v.OtherAssets;
+ const liabilities=v.Payable+v.Loans+v.OtherLiabilities,lc=liabilities+v.Capital;
+ $("bsTotalAssets").textContent=money(assets);$("bsTotalLiabilities").textContent=money(liabilities);$("bsTotalCapital").textContent=money(v.Capital);$("bsTotalLC").textContent=money(lc);$("bsDifference").textContent=money(assets-lc);
 }
-
-$("balanceForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!requireBusiness()) return;
-  const bs={};
-  bsFields.forEach(k=>bs[k]=Number($("bs"+k).value||0));
-  data.balanceSheets[businessId()]=bs;
-  calculateBalance();
-  scheduleSave();
-  alert("Balance Sheet saved.");
-});
-
+function renderBalance(){
+ const b=data.balanceSheets[currentBizId()]||{};
+ bsKeys.forEach(k=>$("bs"+k).value=b[k]??0);calculateBalance();
+}
 $("balanceForm").addEventListener("input",calculateBalance);
+$("balanceForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!requireBusiness())return;
+ data.balanceSheets[currentBizId()]=readBalance();calculateBalance();scheduleSave();alert("Balance Sheet saved.");
+});
+function renderSettings(){
+ $("settingsEmail").textContent=currentUser?.email||currentUser?.phoneNumber||"-";
+ $("settingsMode").textContent=data.accountMode;$("settingsBusinesses").textContent=data.businesses.length;
+}
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="my-finance-ai-backup.json";a.click();URL.revokeObjectURL(url);
+}
 
 $("googleBtn").addEventListener("click",async()=>{
-  try{
-    await signInWithPopup(auth,provider);
-  }catch(error){
-    message(error.message);
-  }
+ try{await signInWithPopup(auth,provider)}catch(e){$("loginMessage").textContent=e.message}
 });
-
 $("sendOtpBtn").addEventListener("click",async()=>{
-  try{
-    if(!recaptchaVerifier){
-      recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
-    }
-    const phone=$("phoneNumber").value.trim();
-    if(!phone){message("Enter your phone number with country code.");return;}
-    confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
-    $("otpArea").classList.remove("hidden");
-    message("OTP sent. Please check your phone.");
-  }catch(error){
-    message(error.message);
-    if(recaptchaVerifier){
-      try{await recaptchaVerifier.clear()}catch(e){}
-      recaptchaVerifier=null;
-    }
-  }
+ try{
+  if(!recaptchaVerifier)recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  const phone=$("phoneNumber").value.trim();if(!phone)throw new Error("Enter phone number with country code.");
+  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+  $("otpArea").classList.remove("hidden");$("loginMessage").textContent="OTP sent. Check your phone.";
+ }catch(e){
+  $("loginMessage").textContent=e.message;
+  if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(err){}recaptchaVerifier=null}
+ }
 });
-
 $("verifyOtpBtn").addEventListener("click",async()=>{
-  try{
-    if(!confirmationResult){message("Please request OTP first.");return;}
-    await confirmationResult.confirm($("otpCode").value.trim());
-  }catch(error){
-    message(error.message);
-  }
+ try{if(!confirmationResult)throw new Error("Please request OTP first.");await confirmationResult.confirm($("otpCode").value.trim())}
+ catch(e){$("loginMessage").textContent=e.message}
 });
-
-$("logoutBtn").addEventListener("click",async()=>{
-  await signOut(auth);
-});
-
+$("logoutBtn").addEventListener("click",async()=>{await signOut(auth)});
 onAuthStateChanged(auth,async user=>{
-  if(user){
-    currentUser=user;
-    await loadData(user);
-  }else{
-    currentUser=null;
-    showLogin();
-  }
+ if(user)await loadData(user);else{currentUser=null;showLogin()}
 });
 </script>
-
 </body>
 </html>
