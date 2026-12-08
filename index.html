@@ -153,10 +153,14 @@ form{grid-template-columns:1fr}
   <div class="section" id="entry">
     <h2>Add New Transaction</h2>
     <form id="transactionForm">
-      <select id="type" required>
-        <option value="income">Income</option>
-        <option value="expense">Expense</option>
-      </select>
+     <select id="type" required>
+  <option value="income">Income</option>
+  <option value="expense">Expense</option>
+</select>
+
+<select id="category" required>
+  <option value="">Select Category</option>
+</select>
       <select id="accountType" required>
         <option value="personal">Personal</option>
         <option value="business">Business</option>
