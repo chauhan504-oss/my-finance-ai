@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KHATA.AI - Smart Business Management</title>
+<meta name="theme-color" content="#17243a">
+<meta name="description" content="KHATA.AI - Smart Business Management">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KHATA.AI">
 <style>
 :root{
   --navy:#17243a;--navy2:#223651;--gold:#d6aa55;
@@ -102,15 +110,13 @@ td{color:#46536a}
 #loginPage{display:flex}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.business-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){
- .sidebar{position:relative;width:100%;height:auto;max-height:220px;padding:12px;overflow-y:auto}
- .logo{padding:5px 8px 12px}.side-label{padding:12px 8px 6px}
- .sidebar .nav{display:inline-flex;white-space:nowrap;padding:10px 12px;font-size:12px;margin:2px}
- .sidebar-bottom{margin-top:8px;padding-top:8px}
- .main{margin-left:0}.topbar{padding:12px 14px;height:auto;flex-wrap:wrap}
- .content{padding:16px 12px}.grid-two,.grid-equal{grid-template-columns:1fr}
- .top-left{width:100%;justify-content:space-between}.top-left select{width:min(65%,220px)}
- .top-right{width:100%;justify-content:space-between}
- .panel{padding:15px}
+ .sidebar{position:relative;width:100%;height:auto;padding:13px}
+ .logo{padding-bottom:13px}.side-label{padding-top:12px}
+ .nav{display:inline-flex;padding:9px;font-size:11px;margin:2px}
+ .sidebar-bottom{margin-top:10px;padding-top:8px}
+ .main{margin-left:0}.topbar{padding:12px 15px;height:auto;flex-wrap:wrap}
+ .content{padding:18px 14px}.grid-two,.grid-equal{grid-template-columns:1fr}
+ .top-left select{width:150px}
 }
 @media(max-width:520px){
  .cards{grid-template-columns:1fr 1fr;gap:9px}
@@ -120,17 +126,14 @@ td{color:#46536a}
  .account-options{grid-template-columns:1fr}
  .page-heading h1{font-size:20px}
 }
+
+/* KHATA.AI app installation */
+.download-app-btn{width:100%;margin-top:13px;background:linear-gradient(135deg,#d6aa55,#b88936);color:#17243a;font-weight:700;border:1px solid #c99a43;padding:13px 16px;border-radius:9px;box-shadow:0 5px 14px #17243a22}
+.install-help{margin-top:12px;padding:13px;border:1px solid #e8ecf2;border-radius:9px;background:#f7f9fc;text-align:left;color:#46536a;font-size:12px;line-height:1.65}
+.install-help strong{color:#17243a}
+.install-help button{margin-top:9px;padding:7px 12px;font-size:11px}
+
 </style>
-
-<meta name="theme-color" content="#17243a">
-<meta name="description" content="KHATA.AI - Smart Business Management">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KHATA.AI">
-
 </head>
 <body>
 
@@ -152,6 +155,12 @@ td{color:#46536a}
   <div id="recaptcha-container" style="margin-top:12px"></div>
   <p class="error" id="loginError"></p>
   <p class="muted" style="font-size:10px;margin-top:15px">Secure Login • Your Finance, Your Control</p>
+  <button type="button" id="downloadAppBtn" class="download-app-btn">⬇ Download KHATA.AI App</button>
+  <div id="installHelp" class="install-help hidden" aria-live="polite">
+   <strong>Install KHATA.AI on your phone</strong>
+   <p id="installHelpText" style="margin-top:6px">If the install prompt does not appear, open this website in Chrome, tap the browser menu (⋮), then choose “Install app” or “Add to Home screen”.</p>
+   <button type="button" id="closeInstallHelp" class="btn-light">Close</button>
+  </div>
  </div>
 </div>
 
@@ -833,14 +842,6 @@ function downloadBackup(){
 window.downloadBackup=downloadBackup;
 ["sDate","buyDate","eDate","pDate"].forEach(id=>$(id).value=today());
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error =>
-      console.warn("KHATA.AI service worker registration failed:", error)
-    );
-  });
-}
-
 onAuthStateChanged(auth,async user=>{
  if(user){
   currentUser=user;await loadData(user);
@@ -851,5 +852,66 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 </script>
+
+<script>
+// KHATA.AI PWA installation button
+let khataDeferredInstallPrompt = null;
+const khataInstallButton = document.getElementById('downloadAppBtn');
+const khataInstallHelp = document.getElementById('installHelp');
+const khataInstallHelpText = document.getElementById('installHelpText');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  khataDeferredInstallPrompt = event;
+  if (khataInstallButton) khataInstallButton.textContent = '⬇ Install KHATA.AI App';
+});
+
+window.addEventListener('appinstalled', () => {
+  khataDeferredInstallPrompt = null;
+  if (khataInstallButton) {
+    khataInstallButton.textContent = '✓ KHATA.AI Installed';
+    khataInstallButton.disabled = true;
+  }
+  if (khataInstallHelp) khataInstallHelp.classList.add('hidden');
+});
+
+if (khataInstallButton) {
+  khataInstallButton.addEventListener('click', async () => {
+    if (khataDeferredInstallPrompt) {
+      khataDeferredInstallPrompt.prompt();
+      await khataDeferredInstallPrompt.userChoice;
+      khataDeferredInstallPrompt = null;
+      return;
+    }
+
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isInStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isInStandalone) {
+      khataInstallHelpText.textContent = 'KHATA.AI is already installed on this device.';
+    } else if (isIOS) {
+      khataInstallHelpText.textContent = 'On iPhone: open this page in Safari, tap the Share button, choose “Add to Home Screen”, then tap “Add”.';
+    } else {
+      khataInstallHelpText.textContent = 'On Android: open this page in Chrome, tap the three-dot menu (⋮), then choose “Install app” or “Add to Home screen”. If those options are missing, refresh the page and try again after the website finishes loading.';
+    }
+    khataInstallHelp.classList.remove('hidden');
+  });
+}
+
+if (document.getElementById('closeInstallHelp')) {
+  document.getElementById('closeInstallHelp').addEventListener('click', () => {
+    khataInstallHelp.classList.add('hidden');
+  });
+}
+
+// Register the service worker for the installable app experience.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.warn('KHATA.AI service worker registration failed:', error);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
