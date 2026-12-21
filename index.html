@@ -102,13 +102,15 @@ td{color:#46536a}
 #loginPage{display:flex}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.business-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){
- .sidebar{position:relative;width:100%;height:auto;padding:13px}
- .logo{padding-bottom:13px}.side-label{padding-top:12px}
- .nav{display:inline-flex;padding:9px;font-size:11px;margin:2px}
- .sidebar-bottom{margin-top:10px;padding-top:8px}
- .main{margin-left:0}.topbar{padding:12px 15px;height:auto;flex-wrap:wrap}
- .content{padding:18px 14px}.grid-two,.grid-equal{grid-template-columns:1fr}
- .top-left select{width:150px}
+ .sidebar{position:relative;width:100%;height:auto;max-height:220px;padding:12px;overflow-y:auto}
+ .logo{padding:5px 8px 12px}.side-label{padding:12px 8px 6px}
+ .sidebar .nav{display:inline-flex;white-space:nowrap;padding:10px 12px;font-size:12px;margin:2px}
+ .sidebar-bottom{margin-top:8px;padding-top:8px}
+ .main{margin-left:0}.topbar{padding:12px 14px;height:auto;flex-wrap:wrap}
+ .content{padding:16px 12px}.grid-two,.grid-equal{grid-template-columns:1fr}
+ .top-left{width:100%;justify-content:space-between}.top-left select{width:min(65%,220px)}
+ .top-right{width:100%;justify-content:space-between}
+ .panel{padding:15px}
 }
 @media(max-width:520px){
  .cards{grid-template-columns:1fr 1fr;gap:9px}
@@ -119,6 +121,16 @@ td{color:#46536a}
  .page-heading h1{font-size:20px}
 }
 </style>
+
+<meta name="theme-color" content="#17243a">
+<meta name="description" content="KHATA.AI - Smart Business Management">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KHATA.AI">
+
 </head>
 <body>
 
@@ -820,6 +832,14 @@ function downloadBackup(){
 }
 window.downloadBackup=downloadBackup;
 ["sDate","buyDate","eDate","pDate"].forEach(id=>$(id).value=today());
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error =>
+      console.warn("KHATA.AI service worker registration failed:", error)
+    );
+  });
+}
 
 onAuthStateChanged(auth,async user=>{
  if(user){
