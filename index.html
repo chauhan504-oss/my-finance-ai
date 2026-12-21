@@ -639,7 +639,8 @@ $("profilePhotoInput").onchange=async e=>{
   };img.src=reader.result;
  };reader.readAsDataURL(file);
 };
-\n$("googleBtn").onclick=async()=>{showError("");try{await signInWithPopup(auth,googleProvider);}catch(e){showError(e.message);}};
+
+$("googleBtn").onclick=async()=>{showError("");try{await signInWithPopup(auth,googleProvider);}catch(e){showError(e.message);}};
 $("sendOtpBtn").onclick=async()=>{
  showError("");const phone=$("phoneNumber").value.trim();
  if(!/^\+[1-9]\d{7,14}$/.test(phone)){showError("Enter phone number with country code, e.g. +97798XXXXXXXX");return;}
