@@ -127,6 +127,17 @@ td{color:#46536a}
  .page-heading h1{font-size:20px}
 }
 
+/* Transaction editor */
+#recordEditDialog{width:min(620px,calc(100% - 28px));max-height:85vh;margin:auto;border:0;border-radius:14px;padding:0;box-shadow:0 20px 70px #101d3540}
+#recordEditDialog::backdrop{background:#101d3580}
+.edit-dialog-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#101d35;color:#fff}
+.edit-dialog-head h2{font-size:16px}
+.edit-dialog-body{padding:20px;overflow:auto;max-height:65vh}
+.edit-dialog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.edit-dialog-field label{display:block;font-size:12px;font-weight:600;color:#647187;margin-bottom:6px}
+.edit-dialog-field input,.edit-dialog-field select{width:100%;padding:11px;border:1px solid #e1e6ef;border-radius:7px;font-size:13px}
+.edit-dialog-actions{display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid #e8ecf2}
+@media(max-width:520px){.edit-dialog-grid{grid-template-columns:1fr}}
 /* KHATA.AI app installation */
 .download-app-btn{width:100%;margin-top:13px;background:linear-gradient(135deg,#d6aa55,#b88936);color:#17243a;font-weight:700;border:1px solid #c99a43;padding:13px 16px;border-radius:9px;box-shadow:0 5px 14px #17243a22}
 .install-help{margin-top:12px;padding:13px;border:1px solid #e8ecf2;border-radius:9px;background:#f7f9fc;text-align:left;color:#46536a;font-size:12px;line-height:1.65}
@@ -554,6 +565,12 @@ td{color:#46536a}
  </main>
 </div>
 
+<dialog id="recordEditDialog">
+ <div class="edit-dialog-head"><h2 id="recordEditTitle">Edit Transaction</h2><button type="button" class="btn-light btn-small" id="recordEditClose">✕</button></div>
+ <div class="edit-dialog-body"><div class="edit-dialog-grid" id="recordEditFields"></div></div>
+ <div class="edit-dialog-actions"><button type="button" class="btn-light" id="recordEditCancel">Cancel</button><button type="button" class="btn-green" id="recordEditSave">Update Transaction</button></div>
+</dialog>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -706,6 +723,54 @@ function addRow(tbody,values,actions=[]){
 function actionButton(label,cls,fn){
  const b=document.createElement("button");b.textContent=label;b.className="btn-small "+cls;b.onclick=fn;return b;
 }
+let editingRecord=null;
+const recordEditDialog=$("recordEditDialog");
+const editFieldConfig={
+ sales:{title:"Edit Sales Transaction",fields:[["date","Date","date"],["invoice","Invoice Number","text"],["partyName","Customer Name","text"],["billType","Bill Type","select",["PAN","VAT","Non VAT"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
+ purchases:{title:"Edit Purchase Transaction",fields:[["date","Date","date"],["invoice","Bill Number","text"],["partyName","Supplier Name","text"],["billType","Bill Type","select",["PAN","VAT","Non VAT / Other"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
+ expenses:{title:"Edit Business Expense",fields:[["date","Date","date"],["category","Category","text"],["description","Description","text"],["amount","Amount (NPR)","number"],["method","Payment Method","select",["Cash","Bank","QR / Online"]]]},
+ personal:{title:"Edit Personal Transaction",fields:[["date","Date","date"],["type","Type","select",["income","expense"]],["category","Category","text"],["description","Description","text"],["amount","Amount (NPR)","number"]]},
+ transactions:{title:"Edit Transaction",fields:[["date","Date","date"],["description","Description","text"],["category","Category","text"],["accountType","Account","text"],["type","Type","text"],["amount","Amount (NPR)","number"]]}
+};
+function editRecord(key,id){
+ const record=data[key]?.find(x=>x.id===id),config=editFieldConfig[key];
+ if(!record||!config)return;
+ editingRecord={key,id};$("recordEditTitle").textContent=config.title;
+ const wrap=$("recordEditFields");wrap.innerHTML="";
+ config.fields.forEach(([name,label,type,options])=>{
+  const holder=document.createElement("div");holder.className="edit-dialog-field";
+  const lab=document.createElement("label");lab.textContent=label;holder.appendChild(lab);
+  let control;
+  if(type==="select"){
+   control=document.createElement("select");
+   options.forEach(option=>{const opt=document.createElement("option");opt.value=option;opt.textContent=option;control.appendChild(opt);});
+  }else{control=document.createElement("input");control.type=type;}
+  control.dataset.field=name;control.value=record[name]??(type==="number"?"0":"");
+  holder.appendChild(control);wrap.appendChild(holder);
+ });
+ recordEditDialog.showModal();
+}
+async function saveRecordEdit(){
+ if(!editingRecord)return;
+ const {key,id}=editingRecord,record=data[key]?.find(x=>x.id===id);
+ if(!record)return;
+ const updates={};
+ $("recordEditFields").querySelectorAll("[data-field]").forEach(input=>{
+  const name=input.dataset.field;
+  updates[name]=input.type==="number"?Number(input.value):input.value.trim();
+ });
+ if(Object.entries(updates).some(([k,v])=>["amount","subtotal","vat","discount"].includes(k)&&(!Number.isFinite(v)||v<0))){
+  alert("Please enter valid non-negative amounts.");return;
+ }
+ Object.assign(record,updates);
+ await saveData();
+ recordEditDialog.close();editingRecord=null;renderAll();
+ alert("Transaction updated successfully.");
+}
+$("recordEditSave").onclick=saveRecordEdit;
+$("recordEditClose").onclick=()=>{recordEditDialog.close();editingRecord=null;};
+$("recordEditCancel").onclick=()=>{recordEditDialog.close();editingRecord=null;};
+recordEditDialog.addEventListener("click",e=>{if(e.target===recordEditDialog){recordEditDialog.close();editingRecord=null;}});
 function emptyRow(id,cols,msg="No records yet"){
  $(id).innerHTML=`<tr><td colspan="${cols}" class="empty">${msg}</td></tr>`;
 }
@@ -857,12 +922,12 @@ function renderProducts(){const el=$("productList");if(!el)return;el.innerHTML="
 function renderSales(){
  const arr=filtered(data.sales);$("salesList").innerHTML="";
  if(!arr.length){emptyRow("salesList",8);return;}
- [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("salesList",[safe(x.date),safe(x.invoice),safe(x.partyName||"Walk-in"),safe(businessName(x.businessId)),safe(x.billType),money(totalSale(x)),safe(x.status),null],[actionButton("Delete","btn-red",()=>deleteRecord("sales",x.id))]));
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("salesList",[safe(x.date),safe(x.invoice),safe(x.partyName||"Walk-in"),safe(businessName(x.businessId)),safe(x.billType),money(totalSale(x)),safe(x.status),null],[actionButton("Edit","btn-gold",()=>editRecord("sales",x.id)),actionButton("Delete","btn-red",()=>deleteRecord("sales",x.id))]));
 }
 function renderPurchases(){
  const arr=filtered(data.purchases);$("purchaseList").innerHTML="";
  if(!arr.length){emptyRow("purchaseList",8);return;}
- [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("purchaseList",[safe(x.date),safe(x.invoice||"—"),safe(x.partyName||"—"),safe(businessName(x.businessId)),safe(x.billType),money(totalPurchase(x)),safe(x.status),null],[actionButton("Delete","btn-red",()=>deleteRecord("purchases",x.id))]));
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("purchaseList",[safe(x.date),safe(x.invoice||"—"),safe(x.partyName||"—"),safe(businessName(x.businessId)),safe(x.billType),money(totalPurchase(x)),safe(x.status),null],[actionButton("Edit","btn-gold",()=>editRecord("purchases",x.id)),actionButton("Delete","btn-red",()=>deleteRecord("purchases",x.id))]));
 }
 $("expenseForm").onsubmit=async e=>{
  e.preventDefault();data.expenses.push({id:uid(),businessId:$("eBusiness").value,category:$("eCategory").value.trim(),description:$("eDescription").value.trim(),amount:Number($("eAmount").value),date:$("eDate").value,method:$("eMethod").value});
@@ -871,7 +936,7 @@ $("expenseForm").onsubmit=async e=>{
 function renderExpenses(){
  const arr=filtered(data.expenses);$("expenseList").innerHTML="";
  if(!arr.length){emptyRow("expenseList",6);return;}
- [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("expenseList",[safe(x.date),safe(businessName(x.businessId)),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("expenses",x.id))]));
+ [...arr].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("expenseList",[safe(x.date),safe(businessName(x.businessId)),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Edit","btn-gold",()=>editRecord("expenses",x.id)),actionButton("Delete","btn-red",()=>deleteRecord("expenses",x.id))]));
 }
 $("contactForm").onsubmit=async e=>{
  e.preventDefault();data.contacts.push({id:uid(),type:$("cType").value,name:$("cName").value.trim(),pan:$("cPan").value.trim(),phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),address:$("cAddress").value.trim()});
@@ -932,13 +997,13 @@ function renderPersonal(){
  $("personalIncome").textContent=money(inc);$("personalExpense").textContent=money(exp);$("personalBalance").textContent=money(inc-exp);$("personalCount").textContent=data.personal.length;
  $("personalList").innerHTML="";
  if(!data.personal.length){emptyRow("personalList",6);return;}
- [...data.personal].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("personalList",[safe(x.date),safe(x.type),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("personal",x.id))]));
+ [...data.personal].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>addRow("personalList",[safe(x.date),safe(x.type),safe(x.category),safe(x.description),money(x.amount),null],[actionButton("Edit","btn-gold",()=>editRecord("personal",x.id)),actionButton("Delete","btn-red",()=>deleteRecord("personal",x.id))]));
 }
 function renderLegacy(){
  $("legacyList").innerHTML="";
  if(!data.transactions.length){emptyRow("legacyList",7);return;}
  [...data.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{
-  addRow("legacyList",[safe(x.date||""),safe(x.description||""),safe(x.category||"Uncategorized"),safe(x.accountType||"personal"),safe(x.type||""),money(x.amount),null],[actionButton("Delete","btn-red",()=>deleteRecord("transactions",x.id))]);
+  addRow("legacyList",[safe(x.date||""),safe(x.description||""),safe(x.category||"Uncategorized"),safe(x.accountType||"personal"),safe(x.type||""),money(x.amount),null],[actionButton("Edit","btn-gold",()=>editRecord("transactions",x.id)),actionButton("Delete","btn-red",()=>deleteRecord("transactions",x.id))]);
  });
 }
 $("reportBusiness").onchange=renderReports;$("reportFrom").onchange=renderReports;$("reportTo").onchange=renderReports;
