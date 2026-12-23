@@ -919,8 +919,13 @@ function calculateTotal(prefix){
 function contactName(id){return data.contacts.find(c=>c.id===id)?.name||"";}
 function selectedProduct(id){return data.products.find(p=>p.id===id);}
 function fillProductSelectors(){
- const business=$("sBusiness").value||$("buyBusiness").value||$("prBusiness").value;
- ["sProduct","buyProduct","stProduct"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;const opts=data.products.filter(p=>!business||p.businessId===business).map(p=>`<option value="${safe(p.id)}">${safe(p.name)} (Stock: ${Number(p.stock||0)})</option>`).join("");el.innerHTML=(id==="stProduct"?'<option value="">Select Product</option>':'<option value="">Manual entry / No product</option>')+opts;if(old&&data.products.some(p=>p.id===old))el.value=old;});
+ ["sProduct","buyProduct","stProduct"].forEach(id=>{
+  const el=$(id);if(!el)return;const old=el.value;
+  const business=id==="sProduct"?$("sBusiness").value:id==="buyProduct"?$("buyBusiness").value:($("stBusiness")?.value||activeBusiness);
+  const opts=data.products.filter(p=>!business||business==="all"||p.businessId===business).map(p=>`<option value="${safe(p.id)}">${safe(p.name)} (Stock: ${Number(p.stock||0)})</option>`).join("");
+  el.innerHTML=(id==="stProduct"?'<option value="">Select Product</option>':'<option value="">Manual entry / No product</option>')+opts;
+  if(old&&data.products.some(p=>p.id===old))el.value=old;
+ });
 }
 function refreshProductSelectors(){fillProductSelectors();}
 window.quickAddProduct=async prefix=>{
