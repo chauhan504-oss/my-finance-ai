@@ -404,7 +404,7 @@ td{color:#46536a}
      <div class="panel-head"><h2>Create Sales Record</h2></div>
      <form id="salesForm" class="form-grid">
       <div class="field"><label>Business *</label><select id="sBusiness" required></select></div>
-      <div class="field"><label>Invoice Number *</label><input id="sInvoice" required placeholder="INV-001"></div>
+      <div class="field"><label>Invoice Number *</label><input id="sInvoice" required placeholder="SI-01" readonly></div>
       <div class="field"><label>Customer</label><div style="display:flex;gap:7px"><select id="sParty" style="flex:1"><option value="">Walk-in Customer</option></select><button type="button" class="btn-gold" onclick="quickAddContact('Customer')">+ New</button></div></div>
       <div class="field"><label>Product</label><div style="display:flex;gap:7px"><select id="sProduct" style="flex:1"><option value="">Manual entry / No product</option></select><button type="button" class="btn-gold" onclick="quickAddProduct('s')">+ New</button></div></div>
       <div class="field"><label>Quantity</label><input id="sQty" type="number" min=".01" step=".01" value="1"></div>
@@ -430,7 +430,7 @@ td{color:#46536a}
     <div class="panel"><div class="panel-head"><h2>Add Purchase Record</h2></div>
      <form id="purchaseForm" class="form-grid">
       <div class="field"><label>Business *</label><select id="buyBusiness" required></select></div>
-      <div class="field"><label>Purchase Bill Number</label><input id="buyInvoice" placeholder="PUR-001"></div>
+      <div class="field"><label>Purchase Bill Number</label><input id="buyInvoice" placeholder="PI-01" readonly></div>
       <div class="field"><label>Supplier</label><div style="display:flex;gap:7px"><select id="buyParty" style="flex:1"><option value="">Select Supplier</option></select><button type="button" class="btn-gold" onclick="quickAddContact('Supplier')">+ New</button></div></div>
       <div class="field"><label>Product</label><div style="display:flex;gap:7px"><select id="buyProduct" style="flex:1"><option value="">Manual entry / No product</option></select><button type="button" class="btn-gold" onclick="quickAddProduct('buy')">+ New</button></div></div>
       <div class="field"><label>Quantity</label><input id="buyQty" type="number" min=".01" step=".01" value="1"></div>
@@ -848,7 +848,7 @@ function fillBusinessSelectors(){
  fillProductSelectors();
 }
 function renderAll(){
- fillBusinessSelectors();renderDashboard();renderBusinesses();renderProducts();renderSales();renderPurchases();renderExpenses();renderContacts();renderBills();renderReports();renderBalance();renderPersonal();renderLegacy();
+ fillBusinessSelectors();refreshBillNumbers();renderDashboard();renderBusinesses();renderProducts();renderSales();renderPurchases();renderExpenses();renderContacts();renderBills();renderReports();renderBalance();renderPersonal();renderLegacy();
 }
 function renderDashboard(){
  const personalMode=accountMode==="personal"||activeBusiness==="personal";
@@ -950,23 +950,36 @@ function updateProductEntry(prefix){
 $("sProduct").onchange=()=>updateProductEntry("s");$("buyProduct").onchange=()=>updateProductEntry("buy");
 ["sQty","buyQty"].forEach(id=>$(id).addEventListener("input",()=>updateProductEntry(id.startsWith("s")?"s":"buy")));
 ["sBusiness","buyBusiness"].forEach(id=>$(id).addEventListener("change",refreshProductSelectors));
+$("sBusiness").addEventListener("change",()=>{$("sInvoice").value=nextBillNumber("sales");});
+$("buyBusiness").addEventListener("change",()=>{$("buyInvoice").value=nextBillNumber("purchases");});
 window.quickAddContact=async type=>{
  const name=prompt("Enter new "+type.toLowerCase()+" name:");if(!name||!name.trim())return;
  const phone=prompt("Phone number (optional):")||"",pan=prompt("PAN number (optional):")||"",address=prompt("Address (optional):")||"";
  const contact={id:uid(),type,name:name.trim(),phone:phone.trim(),pan:pan.trim(),address:address.trim(),email:""};data.contacts.push(contact);await saveData();fillBusinessSelectors();const target=type==="Customer"?"sParty":"buyParty";$(target).value=contact.id;renderContacts();alert(type+" added and selected.");
 };
+function nextBillNumber(kind){
+ const prefix=kind==="sales"?"SI":"PI",records=kind==="sales"?data.sales:data.purchases;
+ const pattern=new RegExp("^"+prefix+"-(\\d+)$","i");
+ const max=records.reduce((highest,record)=>{const match=String(record.invoice||"").trim().match(pattern);return match?Math.max(highest,Number(match[1])):highest;},0);
+ return prefix+"-"+String(max+1).padStart(2,"0");
+}
+function refreshBillNumbers(){
+ const salesInput=$("sInvoice"),purchaseInput=$("buyInvoice");
+ if(salesInput&&!salesInput.dataset.editing)salesInput.value=nextBillNumber("sales");
+ if(purchaseInput&&!purchaseInput.dataset.editing)purchaseInput.value=nextBillNumber("purchases");
+}
 $("salesForm").onsubmit=async e=>{
  e.preventDefault();const id=$("sParty").value,productId=$("sProduct").value,qty=Number($("sQty").value||1),product=selectedProduct(productId);
  if(product&&Number(product.stock||0)<qty){alert("Insufficient stock. Available: "+product.stock);return;}
  if(product){product.stock=Number(product.stock||0)-qty;}
  data.sales.push({id:uid(),businessId:$("sBusiness").value,invoice:$("sInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("sBillType").value,date:$("sDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("sSubtotal").value),vatMode:$("sVatMode").value,vat:Number($("sVat").value||0),discount:Number($("sDiscount").value||0),status:$("sStatus").value,method:$("sMethod").value,remarks:$("sRemarks").value});
- await saveData();e.target.reset();$("sDate").value=today();$("sQty").value=1;calculateTotal("s");renderAll();alert("Sales record saved.");
+ await saveData();e.target.reset();$("sDate").value=today();$("sQty").value=1;calculateTotal("s");renderAll();refreshBillNumbers();alert("Sales record saved.");
 };
 $("purchaseForm").onsubmit=async e=>{
  e.preventDefault();const id=$("buyParty").value,productId=$("buyProduct").value,qty=Number($("buyQty").value||1),product=selectedProduct(productId);
  if(product){product.stock=Number(product.stock||0)+qty;}
  data.purchases.push({id:uid(),businessId:$("buyBusiness").value,invoice:$("buyInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("buyBillType").value,date:$("buyDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("buySubtotal").value),vatMode:$("buyVatMode").value,vat:Number($("buyVat").value||0),discount:Number($("buyDiscount").value||0),status:$("buyStatus").value,method:$("buyMethod").value,remarks:$("buyRemarks").value});
- await saveData();e.target.reset();$("buyDate").value=today();$("buyQty").value=1;calculateTotal("buy");renderAll();alert("Purchase record saved.");
+ await saveData();e.target.reset();$("buyDate").value=today();$("buyQty").value=1;calculateTotal("buy");renderAll();refreshBillNumbers();alert("Purchase record saved.");
 };
 function resetProductForm(){editingProduct=null;$("productForm").reset();$("productFormTitle").textContent="Add New Product";$("prStock").value=0;$("prLow").value=5;}
 window.resetProductForm=resetProductForm;
