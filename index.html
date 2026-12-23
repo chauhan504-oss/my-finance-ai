@@ -726,8 +726,8 @@ function actionButton(label,cls,fn){
 let editingRecord=null;
 const recordEditDialog=$("recordEditDialog");
 const editFieldConfig={
- sales:{title:"Edit Sales Transaction",fields:[["date","Date","date"],["invoice","Invoice Number","text"],["partyName","Customer Name","text"],["billType","Bill Type","select",["PAN","VAT","Non VAT"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
- purchases:{title:"Edit Purchase Transaction",fields:[["date","Date","date"],["invoice","Bill Number","text"],["partyName","Supplier Name","text"],["billType","Bill Type","select",["PAN","VAT","Non VAT / Other"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
+ sales:{title:"Edit Sales Transaction",fields:[["date","Date","date"],["invoice","Invoice Number","text"],["partyName","Customer Name","text"],["productId","Product","product"],["quantity","Quantity","number"],["billType","Bill Type","select",["PAN","VAT","Non VAT"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
+ purchases:{title:"Edit Purchase Transaction",fields:[["date","Date","date"],["invoice","Bill Number","text"],["partyName","Supplier Name","text"],["productId","Product","product"],["quantity","Quantity","number"],["billType","Bill Type","select",["PAN","VAT","Non VAT / Other"]],["subtotal","Subtotal (NPR)","number"],["vat","VAT (NPR)","number"],["discount","Discount (NPR)","number"],["status","Payment Status","select",["Paid","Unpaid","Partial"]],["method","Payment Method","select",["Cash","Bank","QR / Online","Credit"]],["remarks","Remarks","text"]]},
  expenses:{title:"Edit Business Expense",fields:[["date","Date","date"],["category","Category","text"],["description","Description","text"],["amount","Amount (NPR)","number"],["method","Payment Method","select",["Cash","Bank","QR / Online"]]]},
  personal:{title:"Edit Personal Transaction",fields:[["date","Date","date"],["type","Type","select",["income","expense"]],["category","Category","text"],["description","Description","text"],["amount","Amount (NPR)","number"]]},
  transactions:{title:"Edit Transaction",fields:[["date","Date","date"],["description","Description","text"],["category","Category","text"],["accountType","Account","text"],["type","Type","text"],["amount","Amount (NPR)","number"]]}
@@ -744,6 +744,10 @@ function editRecord(key,id){
   if(type==="select"){
    control=document.createElement("select");
    options.forEach(option=>{const opt=document.createElement("option");opt.value=option;opt.textContent=option;control.appendChild(opt);});
+  }else if(type==="product"){
+   control=document.createElement("select");
+   const manual=document.createElement("option");manual.value="";manual.textContent="Manual entry / No product";control.appendChild(manual);
+   data.products.forEach(product=>{const opt=document.createElement("option");opt.value=product.id;opt.textContent=product.name+" (Stock: "+Number(product.stock||0)+")";control.appendChild(opt);});
   }else{control=document.createElement("input");control.type=type;}
   control.dataset.field=name;control.value=record[name]??(type==="number"?"0":"");
   holder.appendChild(control);wrap.appendChild(holder);
@@ -759,8 +763,33 @@ async function saveRecordEdit(){
   const name=input.dataset.field;
   updates[name]=input.type==="number"?Number(input.value):input.value.trim();
  });
- if(Object.entries(updates).some(([k,v])=>["amount","subtotal","vat","discount"].includes(k)&&(!Number.isFinite(v)||v<0))){
+ if(Object.entries(updates).some(([k,v])=>["amount","subtotal","vat","discount","quantity"].includes(k)&&(!Number.isFinite(v)||v<0))){
   alert("Please enter valid non-negative amounts.");return;
+ }
+ if((key==="sales"||key==="purchases")&&(updates.productId||record.productId)){
+  if(updates.productId&&(!Number.isFinite(updates.quantity)||updates.quantity<=0)){
+   alert("Enter a quantity greater than zero for the selected product.");return;
+  }
+  const stockChanges={};
+  const addStockChange=(productId,delta)=>{if(productId)stockChanges[productId]=(stockChanges[productId]||0)+delta;};
+  const oldQty=Number(record.quantity||0),newQty=updates.productId?Number(updates.quantity||0):0;
+  if(key==="sales"){addStockChange(record.productId,oldQty);addStockChange(updates.productId,-newQty);}
+  else{addStockChange(record.productId,-oldQty);addStockChange(updates.productId,newQty);}
+  for(const [productId,delta] of Object.entries(stockChanges)){
+   const product=selectedProduct(productId);
+   if(product&&Number(product.stock||0)+delta<0){
+    alert("This edit would make stock negative for "+product.name+". Available stock after adjustment: "+(Number(product.stock||0)+delta)+". Please check the product and quantity.");return;
+   }
+  }
+  for(const [productId,delta] of Object.entries(stockChanges)){
+   const product=selectedProduct(productId);
+   if(product)product.stock=Number(product.stock||0)+delta;
+  }
+  const chosenProduct=selectedProduct(updates.productId);
+  updates.productName=chosenProduct?.name||"";
+  updates.quantity=updates.productId?newQty:0;
+ }else if(key==="sales"||key==="purchases"){
+  updates.productId="";updates.productName="";updates.quantity=0;
  }
  Object.assign(record,updates);
  await saveData();
