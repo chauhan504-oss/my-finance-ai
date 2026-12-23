@@ -229,6 +229,7 @@ td{color:#46536a}
   <div class="side-label">ACCOUNTING & REPORTS</div>
   <a class="nav" data-page="bills"><span class="ico">▤</span> VAT / PAN Bills</a>
   <a class="nav" data-page="reports"><span class="ico">▥</span> Profit & Loss</a>
+  <a class="nav" data-page="detailedReports"><span class="ico">▦</span> Detailed Reports</a>
   <a class="nav" data-page="balance"><span class="ico">▧</span> Balance Sheet</a>
   <a class="nav" data-page="transactions"><span class="ico">⇄</span> Transactions</a>
   <div class="side-label">SYSTEM</div>
@@ -512,6 +513,39 @@ td{color:#46536a}
     <div class="panel"><div class="panel-head"><h2>Profit & Loss Statement</h2></div><div id="plStatement"></div></div>
    </section>
 
+   <!-- DETAILED REPORTS -->
+   <section class="page" id="page-detailedReports">
+    <div class="page-heading"><div><div class="eyebrow">ACCOUNTING & ANALYTICS</div><h1>Detailed Reports</h1><p>Stock, product movement, income and category-wise expense reports.</p></div><button class="btn-light" onclick="window.print()">Print Reports</button></div>
+    <div class="filters">
+     <select id="detailBusiness"><option value="all">All Businesses</option></select>
+     <input type="date" id="detailFrom" aria-label="From date">
+     <input type="date" id="detailTo" aria-label="To date">
+     <button class="btn-gold" onclick="renderDetailedReports()">Apply Filter</button>
+    </div>
+    <div class="cards">
+     <div class="stat"><p>Total Stock Quantity</p><h2 id="detailStockQty">0</h2></div>
+     <div class="stat"><p>Total Stock Value (Cost)</p><h2 id="detailStockValue">Rs. 0.00</h2></div>
+     <div class="stat"><p>Total Income (Sales)</p><h2 id="detailIncome">Rs. 0.00</h2></div>
+     <div class="stat"><p>Total Expenses</p><h2 id="detailExpense">Rs. 0.00</h2></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Stock Summary — Product-wise</h2></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Business</th><th>Current Qty</th><th>Purchase Price</th><th>Stock Value</th><th>Sales Qty</th><th>Purchase Qty</th></tr></thead><tbody id="detailStockList"></tbody></table></div></div>
+    <div class="grid-two">
+     <div class="panel"><div class="panel-head"><h2>Income Summary</h2></div><div id="detailIncomeSummary"></div></div>
+     <div class="panel"><div class="panel-head"><h2>Expense Summary — Category-wise</h2></div><div id="detailExpenseSummary"></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Product-specific Report</h2></div>
+     <div class="filters"><select id="detailProduct"><option value="all">All Products</option></select></div>
+     <div class="cards">
+      <div class="stat"><p>Current Stock</p><h2 id="detailProductStock">0</h2></div>
+      <div class="stat"><p>Purchased Quantity</p><h2 id="detailProductPurchased">0</h2></div>
+      <div class="stat"><p>Sold Quantity</p><h2 id="detailProductSold">0</h2></div>
+      <div class="stat"><p>Sales Amount</p><h2 id="detailProductSales">Rs. 0.00</h2></div>
+     </div>
+     <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Bill No.</th><th>Product</th><th>Quantity</th><th>Amount</th></tr></thead><tbody id="detailProductList"></tbody></table></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Expense Transactions</h2></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Business</th><th>Amount</th></tr></thead><tbody id="detailExpenseList"></tbody></table></div></div>
+   </section>
+
    <!-- BALANCE SHEET -->
    <section class="page" id="page-balance">
     <div class="page-heading"><div><div class="eyebrow">FINANCIAL POSITION</div><h1>Balance Sheet</h1><p>Enter assets and liabilities to prepare a basic balance sheet.</p></div></div>
@@ -611,7 +645,7 @@ function applyWorkspaceMode(){
  const businessOnly=accountMode==="business";
  document.querySelectorAll(".nav[data-page]").forEach(n=>{
   const page=n.dataset.page;
-  const businessPages=["businesses","products","sales","purchases","expenses","contacts","bills","reports","balance"];
+  const businessPages=["businesses","products","sales","purchases","expenses","contacts","bills","reports","detailedReports","balance"];
   if(personalOnly && businessPages.includes(page)) n.style.display="none";
   else if(businessOnly && page==="personal") n.style.display="none";
   else n.style.display="";
@@ -806,7 +840,7 @@ function emptyRow(id,cols,msg="No records yet"){
  $(id).innerHTML=`<tr><td colspan="${cols}" class="empty">${msg}</td></tr>`;
 }
 function go(page){
- if(accountMode==="personal"&&["businesses","products","sales","purchases","expenses","contacts","bills","reports","balance"].includes(page)){page="personal";}
+ if(accountMode==="personal"&&["businesses","products","sales","purchases","expenses","contacts","bills","reports","detailedReports","balance"].includes(page)){page="personal";}
  if(accountMode==="business"&&page==="personal")page="dashboard";
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+page)?.classList.add("active");
@@ -838,6 +872,9 @@ function fillBusinessSelectors(){
   if(old&&data.businesses.some(b=>b.id===old))$(id).value=old;
   else if(activeBusiness!=="all")$(id).value=activeBusiness;
  });
+ const detailOld=$("detailBusiness").value;
+ $("detailBusiness").innerHTML='<option value="all">All Businesses</option>'+opts;
+ $("detailBusiness").value=detailOld||"all";
  const reportOld=$("reportBusiness").value;
  $("reportBusiness").innerHTML='<option value="all">All Businesses</option>'+opts;
  $("reportBusiness").value=reportOld||"all";
@@ -848,7 +885,7 @@ function fillBusinessSelectors(){
  fillProductSelectors();
 }
 function renderAll(){
- fillBusinessSelectors();refreshBillNumbers();renderDashboard();renderBusinesses();renderProducts();renderSales();renderPurchases();renderExpenses();renderContacts();renderBills();renderReports();renderBalance();renderPersonal();renderLegacy();
+ fillBusinessSelectors();refreshBillNumbers();renderDashboard();renderBusinesses();renderProducts();renderSales();renderPurchases();renderExpenses();renderContacts();renderBills();renderReports();renderDetailedReports();renderBalance();renderPersonal();renderLegacy();
 }
 function renderDashboard(){
  const personalMode=accountMode==="personal"||activeBusiness==="personal";
@@ -1048,6 +1085,41 @@ function renderReports(){
   <div class="amount-line"><span>Less: Operating Expenses</span><b>${money(e)}</b></div>
   <div class="amount-line total"><span>Net Profit / (Loss)</span><b class="${profit>=0?"green":"red"}">${money(profit)}</b></div>`;
 }
+function renderDetailedReports(){
+ const bid=$("detailBusiness").value||"all",from=$("detailFrom").value,to=$("detailTo").value;
+ const inRange=x=>(!from||String(x.date||"")>=from)&&(!to||String(x.date||"")<=to);
+ const businessMatch=x=>bid==="all"||x.businessId===bid;
+ const sales=data.sales.filter(x=>businessMatch(x)&&inRange(x));
+ const purchases=data.purchases.filter(x=>businessMatch(x)&&inRange(x));
+ const expenses=data.expenses.filter(x=>businessMatch(x)&&inRange(x));
+ const products=data.products.filter(p=>bid==="all"||p.businessId===bid);
+ const qtyFor=(arr,p)=>arr.filter(x=>(p.id&&x.productId===p.id)||(!x.productId&&p.name&&x.productName===p.name)).reduce((n,x)=>n+Number(x.quantity||0),0);
+ const stockQty=sum(products,p=>p.stock),stockValue=sum(products,p=>Number(p.stock||0)*Number(p.purchasePrice||0));
+ $("detailStockQty").textContent=stockQty.toLocaleString();
+ $("detailStockValue").textContent=money(stockValue);
+ $("detailIncome").textContent=money(sum(sales,totalSale));
+ $("detailExpense").textContent=money(sum(expenses,x=>x.amount));
+ $("detailStockList").innerHTML=products.length?products.map(p=>{const sq=qtyFor(sales,p),pq=qtyFor(purchases,p),qty=Number(p.stock||0);return '<tr><td>'+safe(p.name)+'</td><td>'+safe(businessName(p.businessId))+'</td><td>'+qty+'</td><td>'+money(p.purchasePrice)+'</td><td>'+money(qty*Number(p.purchasePrice||0))+'</td><td>'+sq+'</td><td>'+pq+'</td></tr>';}).join(""):'<tr><td colspan="7" class="empty">No products found.</td></tr>';
+ const incomeGroups={};sales.forEach(x=>{const key="Sales Income";incomeGroups[key]=(incomeGroups[key]||0)+totalSale(x);});
+ $("detailIncomeSummary").innerHTML=Object.keys(incomeGroups).length?Object.entries(incomeGroups).map(([k,v])=>'<div class="amount-line"><span>'+safe(k)+'</span><b>'+money(v)+'</b></div>').join(""):'<p class="muted">No income records for this period.</p>';
+ const expenseGroups={};expenses.forEach(x=>{const key=String(x.category||"Uncategorized").trim()||"Uncategorized";expenseGroups[key]=(expenseGroups[key]||0)+Number(x.amount||0);});
+ const expenseEntries=Object.entries(expenseGroups).sort((a,b)=>b[1]-a[1]);
+ $("detailExpenseSummary").innerHTML=expenseEntries.length?expenseEntries.map(([k,v])=>'<div class="amount-line"><span>'+safe(k)+'</span><b>'+money(v)+'</b></div>').join("")+'<div class="amount-line total"><span>Total Expenses</span><b>'+money(sum(expenses,x=>x.amount))+'</b></div>':'<p class="muted">No expense records for this period.</p>';
+ const productSelect=$("detailProduct"),old=productSelect.value;
+ productSelect.innerHTML='<option value="all">All Products</option>'+products.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join("");
+ productSelect.value=products.some(p=>p.id===old)?old:"all";
+ const chosen=products.find(p=>p.id===productSelect.value);
+ const productSales=chosen?sales.filter(x=>x.productId===chosen.id||( !x.productId&&x.productName===chosen.name)):sales.filter(x=>x.productId||x.productName);
+ const productPurchases=chosen?purchases.filter(x=>x.productId===chosen.id||(!x.productId&&x.productName===chosen.name)):purchases.filter(x=>x.productId||x.productName);
+ $("detailProductStock").textContent=chosen?Number(chosen.stock||0):stockQty;
+ $("detailProductPurchased").textContent=sum(productPurchases,x=>x.quantity);
+ $("detailProductSold").textContent=sum(productSales,x=>x.quantity);
+ $("detailProductSales").textContent=money(sum(productSales,totalSale));
+ const movement=[...productSales.map(x=>({...x,kind:"Sale",amount:totalSale(x)})),...productPurchases.map(x=>({...x,kind:"Purchase",amount:totalPurchase(x)}))].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+ $("detailProductList").innerHTML=movement.length?movement.map(x=>'<tr><td>'+safe(x.date)+'</td><td>'+safe(x.kind)+'</td><td>'+safe(x.invoice||"—")+'</td><td>'+safe(x.productName||chosen?.name||"—")+'</td><td>'+Number(x.quantity||0)+'</td><td>'+money(x.amount)+'</td></tr>').join(""):'<tr><td colspan="6" class="empty">No product movements found.</td></tr>';
+ $("detailExpenseList").innerHTML=expenses.length?[...expenses].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(x=>'<tr><td>'+safe(x.date)+'</td><td>'+safe(x.category||"Uncategorized")+'</td><td>'+safe(x.description)+'</td><td>'+safe(businessName(x.businessId))+'</td><td>'+money(x.amount)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">No expense records found.</td></tr>';
+}
+$("detailProduct").addEventListener("change",renderDetailedReports);
 function renderBalance(){
  const make=(arr,id)=>{const el=$(id);el.innerHTML="";if(!arr.length){el.innerHTML='<p class="muted" style="font-size:11px">No entries yet.</p>';return;}arr.forEach(x=>{const d=document.createElement("div");d.className="amount-line";d.innerHTML=`<span>${safe(x.name)}</span><b>${money(x.amount)}</b>`;d.appendChild(actionButton("×","btn-red",()=>deleteRecord(id==="assetList"?"assets":"liabilities",x.id)));el.appendChild(d);});};
  make(data.assets,"assetList");make(data.liabilities,"liabilityList");
