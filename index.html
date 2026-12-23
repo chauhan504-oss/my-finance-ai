@@ -316,6 +316,65 @@ td{color:#46536a}
   .top-right .badge{font-size:9px}
 }
 
+
+/* Force the compact touch layout even when a mobile browser reports a
+   desktop-sized CSS viewport. This is the dedicated phone layout. */
+@media screen and (max-device-width: 900px), screen and (pointer: coarse) {
+  html, body { width:100%!important; min-width:0!important; overflow-x:hidden!important; }
+  #appPage { display:flex; flex-direction:column; width:100%!important; min-width:0!important; overflow-x:hidden!important; }
+  #appPage > .sidebar {
+    position:fixed!important; inset:0 auto 0 0!important;
+    width:min(300px,86vw)!important; height:100dvh!important;
+    max-height:none!important; padding:18px 14px 24px!important;
+    overflow-y:auto!important; overflow-x:hidden!important;
+    display:block!important; z-index:100!important;
+    transform:translateX(-110%)!important;
+    transition:transform .24s ease!important;
+    box-shadow:8px 0 30px #07132635!important;
+  }
+  body.mobile-menu-open #appPage > .sidebar { transform:translateX(0)!important; }
+  #appPage > .sidebar .logo {font-size:20px!important;padding:9px 10px 20px!important;border-bottom:1px solid #ffffff22!important}
+  #appPage > .sidebar .logo small,#appPage > .sidebar .side-label {display:block!important}
+  #appPage > .sidebar .side-label {padding:19px 10px 7px!important;font-size:10px!important}
+  #appPage > .sidebar > .nav,#appPage > .sidebar .sidebar-bottom .nav {
+    display:flex!important;width:100%!important;min-height:46px!important;
+    white-space:normal!important;padding:11px 12px!important;margin:3px 0!important;
+    font-size:14px!important;border-radius:9px!important
+  }
+  #appPage > .sidebar .sidebar-bottom {display:block!important;margin-top:18px!important;padding-top:12px!important;border-top:1px solid #ffffff22!important}
+  #appPage > .sidebar .profile-mini {display:flex!important}
+  .mobile-menu-toggle {display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;padding:10px 14px!important;flex:0 0 auto!important}
+  .mobile-menu-backdrop {display:block!important;position:fixed!important;inset:0!important;background:#07132699!important;z-index:90!important;opacity:0!important;visibility:hidden!important}
+  body.mobile-menu-open .mobile-menu-backdrop {opacity:1!important;visibility:visible!important}
+  #appPage > .main {margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important}
+  #appPage .topbar {height:auto!important;min-height:60px!important;display:flex!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 12px!important}
+  #appPage .top-left {flex:1 1 180px!important;min-width:0!important}
+  #appPage .top-left select {width:100%!important;max-width:100%!important;min-width:0!important}
+  #appPage .top-right {flex:1 1 100%!important;justify-content:flex-end!important;min-width:0!important}
+  #appPage .content {width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:16px 12px 30px!important}
+  #page-dashboard .page-heading {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;margin-bottom:16px!important}
+  #page-dashboard .page-heading h1 {font-size:23px!important}
+  #page-dashboard .page-heading>button {width:100%!important;min-height:48px!important}
+  #page-dashboard .cards {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #page-dashboard .stat {min-width:0!important;padding:14px 10px!important}
+  #page-dashboard .stat h2 {font-size:clamp(15px,4.3vw,19px)!important;overflow-wrap:anywhere!important}
+  #page-dashboard .grid-two {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #page-dashboard .panel {min-width:0!important;padding:15px 12px!important}
+  #page-dashboard .quick-grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #page-dashboard .quick {min-height:108px!important;padding:13px 9px!important}
+  #appPage input,#appPage select,#appPage textarea {font-size:16px!important;min-height:48px!important;max-width:100%}
+  #appPage button {min-height:44px}
+  #appPage .form-grid,#appPage .edit-dialog-grid {grid-template-columns:minmax(0,1fr)!important}
+  #appPage .table-wrap {max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  #appPage table {min-width:650px}
+}
+@media screen and (max-device-width: 420px) {
+  #appPage .content {padding:13px 10px 25px!important}
+  #page-dashboard .cards {gap:8px!important}
+  #page-dashboard .stat {padding:12px 9px!important}
+  #page-dashboard .stat h2 {font-size:15px!important}
+}
+
 </style>
 </head>
 <body>
