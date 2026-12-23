@@ -406,12 +406,13 @@ td{color:#46536a}
       <div class="field"><label>Business *</label><select id="sBusiness" required></select></div>
       <div class="field"><label>Invoice Number *</label><input id="sInvoice" required placeholder="INV-001"></div>
       <div class="field"><label>Customer</label><div style="display:flex;gap:7px"><select id="sParty" style="flex:1"><option value="">Walk-in Customer</option></select><button type="button" class="btn-gold" onclick="quickAddContact('Customer')">+ New</button></div></div>
-      <div class="field"><label>Product (Optional)</label><select id="sProduct"><option value="">Manual entry / No product</option></select></div>
+      <div class="field"><label>Product</label><div style="display:flex;gap:7px"><select id="sProduct" style="flex:1"><option value="">Manual entry / No product</option></select><button type="button" class="btn-gold" onclick="quickAddProduct('s')">+ New</button></div></div>
       <div class="field"><label>Quantity</label><input id="sQty" type="number" min=".01" step=".01" value="1"></div>
       <div class="field"><label>Invoice Type</label><select id="sBillType"><option value="PAN">PAN Bill</option><option value="VAT">VAT Bill</option><option value="Non VAT">Non VAT / Other</option></select></div>
       <div class="field"><label>Sales Date</label><input id="sDate" type="date" required></div>
-      <div class="field"><label>Subtotal (NPR)</label><input id="sSubtotal" type="number" min="0" step=".01" required></div>
-      <div class="field"><label>VAT Amount (NPR)</label><input id="sVat" type="number" min="0" step=".01" value="0"></div>
+      <div class="field"><label>Amount (Excluding VAT) NPR</label><input id="sSubtotal" type="number" min="0" step=".01" required></div>
+      <div class="field"><label>VAT Option</label><select id="sVatMode"><option value="vat13">13% VAT</option><option value="free">VAT Free</option></select></div>
+      <div class="field"><label>VAT Amount (13%) NPR</label><input id="sVat" type="number" readonly value="0"></div>
       <div class="field"><label>Discount (NPR)</label><input id="sDiscount" type="number" min="0" step=".01" value="0"></div>
       <div class="field"><label>Payment Status</label><select id="sStatus"><option>Paid</option><option>Unpaid</option><option>Partial</option></select></div>
       <div class="field"><label>Payment Method</label><select id="sMethod"><option>Cash</option><option>Bank</option><option>QR / Online</option><option>Credit</option></select></div>
@@ -431,12 +432,13 @@ td{color:#46536a}
       <div class="field"><label>Business *</label><select id="buyBusiness" required></select></div>
       <div class="field"><label>Purchase Bill Number</label><input id="buyInvoice" placeholder="PUR-001"></div>
       <div class="field"><label>Supplier</label><div style="display:flex;gap:7px"><select id="buyParty" style="flex:1"><option value="">Select Supplier</option></select><button type="button" class="btn-gold" onclick="quickAddContact('Supplier')">+ New</button></div></div>
-      <div class="field"><label>Product (Optional)</label><select id="buyProduct"><option value="">Manual entry / No product</option></select></div>
+      <div class="field"><label>Product</label><div style="display:flex;gap:7px"><select id="buyProduct" style="flex:1"><option value="">Manual entry / No product</option></select><button type="button" class="btn-gold" onclick="quickAddProduct('buy')">+ New</button></div></div>
       <div class="field"><label>Quantity</label><input id="buyQty" type="number" min=".01" step=".01" value="1"></div>
       <div class="field"><label>Bill Type</label><select id="buyBillType"><option>PAN</option><option>VAT</option><option>Non VAT / Other</option></select></div>
       <div class="field"><label>Purchase Date</label><input id="buyDate" type="date" required></div>
-      <div class="field"><label>Subtotal (NPR)</label><input id="buySubtotal" type="number" min="0" step=".01" required></div>
-      <div class="field"><label>VAT Amount (NPR)</label><input id="buyVat" type="number" min="0" step=".01" value="0"></div>
+      <div class="field"><label>Amount (Excluding VAT) NPR</label><input id="buySubtotal" type="number" min="0" step=".01" required></div>
+      <div class="field"><label>VAT Option</label><select id="buyVatMode"><option value="vat13">13% VAT</option><option value="free">VAT Free</option></select></div>
+      <div class="field"><label>VAT Amount (13%) NPR</label><input id="buyVat" type="number" readonly value="0"></div>
       <div class="field"><label>Discount (NPR)</label><input id="buyDiscount" type="number" min="0" step=".01" value="0"></div>
       <div class="field"><label>Payment Status</label><select id="buyStatus"><option>Paid</option><option>Unpaid</option><option>Partial</option></select></div>
       <div class="field"><label>Payment Method</label><select id="buyMethod"><option>Cash</option><option>Bank</option><option>QR / Online</option><option>Credit</option></select></div>
@@ -905,10 +907,15 @@ function renderBusinesses(){
  });
 }
 function calculateTotal(prefix){
- const sub=Number($(prefix+"Subtotal").value||0),vat=Number($(prefix+"Vat").value||0),discount=Number($(prefix+"Discount").value||0);
+ const sub=Number($(prefix+"Subtotal").value||0),discount=Number($(prefix+"Discount").value||0);
+ const vat=$(prefix+"VatMode").value==="vat13"?Number((sub*0.13).toFixed(2)):0;
+ $(prefix+"Vat").value=vat.toFixed(2);
  $(prefix+"Total").value=(sub+vat-discount).toFixed(2);
 }
-["s","buy"].forEach(p=>["Subtotal","Vat","Discount"].forEach(k=>$(p+k).addEventListener("input",()=>calculateTotal(p))));
+["s","buy"].forEach(p=>{
+ ["Subtotal","Discount"].forEach(k=>$(p+k).addEventListener("input",()=>calculateTotal(p)));
+ $(p+"VatMode").addEventListener("change",()=>calculateTotal(p));
+});
 function contactName(id){return data.contacts.find(c=>c.id===id)?.name||"";}
 function selectedProduct(id){return data.products.find(p=>p.id===id);}
 function fillProductSelectors(){
@@ -916,6 +923,20 @@ function fillProductSelectors(){
  ["sProduct","buyProduct","stProduct"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;const opts=data.products.filter(p=>!business||p.businessId===business).map(p=>`<option value="${safe(p.id)}">${safe(p.name)} (Stock: ${Number(p.stock||0)})</option>`).join("");el.innerHTML=(id==="stProduct"?'<option value="">Select Product</option>':'<option value="">Manual entry / No product</option>')+opts;if(old&&data.products.some(p=>p.id===old))el.value=old;});
 }
 function refreshProductSelectors(){fillProductSelectors();}
+window.quickAddProduct=async prefix=>{
+ const businessId=$(prefix==="s"?"sBusiness":"buyBusiness").value;
+ if(!businessId){alert("Please select a business first.");return;}
+ const name=prompt("Enter product name:");if(!name||!name.trim())return;
+ const code=prompt("Product code (optional):")||"";
+ const purchasePrice=Number(prompt("Purchase price excluding VAT (NPR):","0")||0);
+ const salesPrice=Number(prompt("Sales price excluding VAT (NPR):","0")||0);
+ if(!Number.isFinite(purchasePrice)||purchasePrice<0||!Number.isFinite(salesPrice)||salesPrice<0){alert("Please enter valid prices.");return;}
+ const product={id:uid(),businessId,name:name.trim(),code:code.trim(),category:"",purchasePrice,salesPrice,stock:0,lowStock:5};
+ data.products.push(product);await saveData();fillProductSelectors();
+ $(prefix==="s"?"sProduct":"buyProduct").value=product.id;
+ updateProductEntry(prefix);renderProducts();
+ alert("Product added and selected. Stock starts at 0; purchases will increase it.");
+};
 function updateProductEntry(prefix){
  const id=$(prefix+"Product").value,p=selectedProduct(id);if(!p)return;
  const qty=Number($(prefix+"Qty").value||1),price=prefix==="s"?Number(p.salesPrice||0):Number(p.purchasePrice||0);
@@ -933,13 +954,13 @@ $("salesForm").onsubmit=async e=>{
  e.preventDefault();const id=$("sParty").value,productId=$("sProduct").value,qty=Number($("sQty").value||1),product=selectedProduct(productId);
  if(product&&Number(product.stock||0)<qty){alert("Insufficient stock. Available: "+product.stock);return;}
  if(product){product.stock=Number(product.stock||0)-qty;}
- data.sales.push({id:uid(),businessId:$("sBusiness").value,invoice:$("sInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("sBillType").value,date:$("sDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("sSubtotal").value),vat:Number($("sVat").value||0),discount:Number($("sDiscount").value||0),status:$("sStatus").value,method:$("sMethod").value,remarks:$("sRemarks").value});
+ data.sales.push({id:uid(),businessId:$("sBusiness").value,invoice:$("sInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("sBillType").value,date:$("sDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("sSubtotal").value),vatMode:$("sVatMode").value,vat:Number($("sVat").value||0),discount:Number($("sDiscount").value||0),status:$("sStatus").value,method:$("sMethod").value,remarks:$("sRemarks").value});
  await saveData();e.target.reset();$("sDate").value=today();$("sQty").value=1;calculateTotal("s");renderAll();alert("Sales record saved.");
 };
 $("purchaseForm").onsubmit=async e=>{
  e.preventDefault();const id=$("buyParty").value,productId=$("buyProduct").value,qty=Number($("buyQty").value||1),product=selectedProduct(productId);
  if(product){product.stock=Number(product.stock||0)+qty;}
- data.purchases.push({id:uid(),businessId:$("buyBusiness").value,invoice:$("buyInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("buyBillType").value,date:$("buyDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("buySubtotal").value),vat:Number($("buyVat").value||0),discount:Number($("buyDiscount").value||0),status:$("buyStatus").value,method:$("buyMethod").value,remarks:$("buyRemarks").value});
+ data.purchases.push({id:uid(),businessId:$("buyBusiness").value,invoice:$("buyInvoice").value.trim(),partyId:id,partyName:contactName(id),billType:$("buyBillType").value,date:$("buyDate").value,productId:productId||"",productName:product?.name||"",quantity:product?qty:0,subtotal:Number($("buySubtotal").value),vatMode:$("buyVatMode").value,vat:Number($("buyVat").value||0),discount:Number($("buyDiscount").value||0),status:$("buyStatus").value,method:$("buyMethod").value,remarks:$("buyRemarks").value});
  await saveData();e.target.reset();$("buyDate").value=today();$("buyQty").value=1;calculateTotal("buy");renderAll();alert("Purchase record saved.");
 };
 function resetProductForm(){editingProduct=null;$("productForm").reset();$("productFormTitle").textContent="Add New Product";$("prStock").value=0;$("prLow").value=5;}
