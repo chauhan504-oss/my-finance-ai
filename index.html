@@ -1223,7 +1223,6 @@ function renderDashboard(){
  $("recentList").innerHTML="";
  if(!rows.length)emptyRow("recentList",5);
  else rows.slice(0,8).forEach(x=>addRow("recentList",[safe(x.date),`<span class="badge">${safe(x.type)}</span>`,safe(x.party),safe(x.business),money(x.amount)]));
-}
  // Keep the separate mobile home screen in sync with the same saved workspace data.
  $("mobileGreeting").textContent=personalMode?"Personal Overview":"Business Overview";
  $("mobileWorkspaceName").textContent=personalMode?"Personal Finance":($("businessSelect").selectedOptions[0]?.textContent||"All Businesses");
@@ -1234,6 +1233,7 @@ function renderDashboard(){
  $("mDashContacts").textContent=personalMode?data.personal.length:data.contacts.length;
  const mobileRows=personalMode?recentPersonal.map(x=>({title:x.category||x.type,sub:(x.date||"")+" · "+(x.description||""),amount:money(x.amount)})):rows.slice(0,6).map(x=>({title:x.type+" · "+(x.party||"—"),sub:(x.date||"")+" · "+(x.business||""),amount:money(x.amount)}));
  $("mobileRecentList").innerHTML=mobileRows.length?mobileRows.map(x=>'<div class="mobile-activity-item"><div><strong>'+safe(x.title)+'</strong><small>'+safe(x.sub)+'</small></div><b>'+safe(x.amount)+'</b></div>').join(""):'<p class="muted" style="padding:12px 2px">No records yet.</p>';
+}
 
 function resetBusinessForm(){
  editingBusiness=null;$("businessForm").reset();$("businessFormTitle").textContent="Add New Business";$("businessSave").textContent="+ Save Business";
